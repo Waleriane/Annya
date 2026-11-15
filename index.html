@@ -1499,6 +1499,23 @@ details.mais .campos{margin-top:16px}
   .fd-tela{border-radius:24px}
   .fd-resumo{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+#cfg-convites .cv-linha{padding:16px 0;border-top:1px solid var(--linha)}
+#cfg-convites .cv-linha:first-of-type{border-top:none;padding-top:6px}
+.cv-cab{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cv-cab b{display:block;font-weight:600}
+.cv-cab small{font-size:.84rem;color:var(--texto-2)}
+.cv-ic{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--verde-claro);color:var(--verde)}
+.cv-ic.cliente{background:#FBF0DA;color:var(--ambar)}
+.cv-acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cv-acoes .btn{height:38px;font-size:.86rem}
+.cv-aviso{font-size:.8rem;color:var(--cinza);margin-top:8px;line-height:1.45}
+.cv-boas{display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:10px;border-radius:18px;background:var(--verde-claro)}
+.cv-boas img,.cv-boas>span{width:48px;height:48px;flex:none;border-radius:14px;object-fit:contain;background:#fff;display:grid;place-items:center;font-weight:700;color:var(--verde)}
+.cv-boas>span{background:var(--verde);color:#fff}
+.cv-boas small{display:block;font-size:.8rem;color:var(--verde-escuro)}
+.cv-boas b{display:block;font-size:1.1rem;color:var(--verde-escuro)}
+.cv-dica{font-size:.86rem;margin-bottom:14px}
+.aviso-erro{background:#FBE5E2;color:#9E2A1F}
 </style>
 </head>
 <body>
@@ -1946,7 +1963,7 @@ async function enviarLogin(form){
       const { error } = await sb.auth.signInWithPassword({ email:d.email.trim(), password:d.senha });
       if (error) throw error;
     } else {
-      const { data, error } = await sb.auth.signUp({ email:d.email.trim(), password:d.senha, options:{ data:{ nome:d.nome.trim() }, emailRedirectTo:location.origin + location.pathname } });
+      const { data, error } = await sb.auth.signUp({ email:d.email.trim(), password:d.senha, options:{ data:{ nome:d.nome.trim() }, emailRedirectTo:location.origin + location.pathname + (window.CONVITE_ATUAL ? '?convite=' + window.CONVITE_ATUAL : '') } });
       if (error) throw error;
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('already registered');
       if (!data.session){ state.loginModo = 'entrar'; state.emailDigitado = d.email.trim(); state.erro = ''; state.aguardaConfirmacao = true; renderAuth(); return; }
@@ -6892,6 +6909,120 @@ document.addEventListener('submit', e => { if (e.target.id === 'form-insta'){ e.
   else if (tipo === 'dragleave'){ if (!z.contains(e.relatedTarget)) z.classList.remove('alvo'); }
   else { z.classList.remove('alvo'); adicionarArtes(e.dataTransfer.files, false); }
 }));
+
+/* =====================================================================
+   LINKS DE CONVITE (equipe e clientes)
+   ===================================================================== */
+const linkEquipe = () => {
+  const t = state.org?.convite_equipe || (MODO_DEMO ? 'demonstracao' : null); if (!t) return null;
+  const u = new URL(location.href); u.search = ''; u.hash = ''; u.searchParams.set('convite', t); return u.href;
+};
+const linkClientes = () => urlPortal();
+function msgConvite(tipo){
+  const ag = state.org?.nome || 'nossa agência';
+  return tipo === 'equipe'
+    ? `Oi! Este é o seu convite para entrar na equipe da ${ag} na ANYA. Abra o link, clique em "Criar conta" e pronto:\n${linkEquipe()}`
+    : `Olá! Este é o seu acesso ao portal da ${ag}. Por ali você aprova os conteúdos, vê os arquivos e fala com a gente. Abra o link e clique em "Criar conta":\n${linkClientes()}`;
+}
+function cardConvites(){
+  const dona = state.membro?.papel === 'dono';
+  const eq = linkEquipe();
+  const linha = (tipo, titulo, sub, link, aviso) => `<div class="cv-linha">
+      <div class="cv-cab"><span class="cv-ic ${tipo}">${icone(tipo === 'equipe' ? 'clientes' : 'portal')}</span><div><b>${titulo}</b><small>${sub}</small></div></div>
+      ${link ? `<div class="linha-copiar"><input readonly value="${esc(link)}" aria-label="${esc(titulo)}"><button type="button" class="btn btn-claro" data-acao="cv-copiar" data-tipo="${tipo}">${icone('copiar')}Copiar</button></div>
+      <div class="cv-acoes"><a class="btn btn-fantasma" href="https://wa.me/?text=${encodeURIComponent(msgConvite(tipo))}" target="_blank" rel="noopener">${icone('whatsapp')}Enviar pelo WhatsApp</a>
+        ${tipo === 'equipe' && dona ? `<button type="button" class="btn btn-fantasma" data-acao="cv-novo">${icone('aprovacoes')}Gerar link novo</button>` : ''}</div>
+      ${aviso ? `<p class="cv-aviso">${aviso}</p>` : ''}`
+      : `<p class="cv-aviso">Para ativar este link, rode o arquivo <b>anya-convites.sql</b> no Supabase.</p>`}
+    </div>`;
+  return `<section class="card cfg entra" id="cfg-convites" style="--i:2">
+    <h2>Links de convite</h2><p class="sub">Mande o link e a pessoa só faz o cadastro. Não precisa liberar nada antes.</p>
+    ${linha('equipe', 'Para colaboradores', 'Entra na equipe e vê o sistema da agência.', eq, 'Quem tiver este link entra na equipe e vê todos os clientes. Mande só para quem trabalha com vocês. Se o link vazar, clique em "Gerar link novo" e o antigo para de funcionar.')}
+    ${linha('cliente', 'Para clientes', 'Entra no portal do cliente para aprovar e conversar.', linkClientes(), 'Se a pessoa usar o mesmo e-mail cadastrado no cliente, cai direto nele. Com outro e-mail, vira um cliente novo em "Pendentes".')}
+  </section>`;
+}
+const renderConfigAntesConvites = renderConfig;
+renderConfig = function(){
+  renderConfigAntesConvites();
+  const alvo = document.getElementById('cfg'); if (!alvo) return;
+  const secoes = alvo.querySelectorAll(':scope > section');
+  const equipe = [...secoes].find(s => /Equipe/.test(s.querySelector('h2')?.textContent || ''));
+  if (equipe){
+    equipe.insertAdjacentHTML('afterend', cardConvites());
+    if (state.membro?.papel === 'dono'){
+      equipe.querySelectorAll('.membro').forEach((el, i) => {
+        const m = cfg.membros[i];
+        if (m && m.papel === 'equipe' && m.user_id && m.user_id !== state.user?.id)
+          el.insertAdjacentHTML('beforeend', `<button class="btn-icone" data-acao="cv-remover" data-id="${esc(m.user_id)}" data-nome="${esc(m.nome || m.email || '')}" aria-label="Remover da equipe" title="Remover da equipe">${icone('x')}</button>`);
+      });
+    }
+  } else alvo.insertAdjacentHTML('beforeend', cardConvites());
+};
+
+/* ---------- quem chega pelo link da equipe ---------- */
+const CONVITE = (() => {
+  const q = new URLSearchParams(location.search).get('convite');
+  try { if (q) localStorage.setItem('anya-convite', q); return q || localStorage.getItem('anya-convite'); } catch { return q; }
+})();
+window.CONVITE_ATUAL = CONVITE;
+const limparConvite = () => { try { localStorage.removeItem('anya-convite'); } catch {} if (/[?&]convite=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash); };
+if (CONVITE && !MODO_DEMO){
+  state.loginModo = 'criar';
+  sb.rpc('convite_equipe_info', { p_token:CONVITE }).then(({ data }) => {
+    const info = Array.isArray(data) ? data[0] : data;
+    state.conviteInfo = info || { invalido:true };
+    if (info?.logo_path) sb.storage.from('arquivos').createSignedUrl(info.logo_path, 3600).then(r => { if (r.data?.signedUrl){ state.conviteInfo.logo = r.data.signedUrl; if (state.tela === 'login') renderAuth(); } }).catch(() => {});
+    if (state.tela === 'login') renderAuth();
+  }).catch(() => {});
+}
+const renderAuthAntesConvite = renderAuth;
+renderAuth = function(){
+  renderAuthAntesConvite();
+  if (!CONVITE || MODO_DEMO || state.tela !== 'login') return;
+  const caixa = document.querySelector('.login-caixa'); if (!caixa) return;
+  caixa.querySelector('.escolha-acesso')?.remove();
+  const info = state.conviteInfo;
+  const html = info?.invalido
+    ? `<div class="aviso aviso-erro">Este link de convite não vale mais. Peça um link novo para a agência.</div>`
+    : `<div class="cv-boas">${info?.logo ? `<img src="${esc(info.logo)}" alt="">` : `<span>${esc(iniciais(info?.nome || 'ANYA'))}</span>`}<div><small>Convite para entrar na equipe</small><b>${esc(info?.nome || 'da agência')}</b></div></div>
+       <p class="sub cv-dica">${state.loginModo === 'criar' ? 'Crie sua conta abaixo. Já tem conta? Clique em "Já tenho conta".' : 'Entre com sua conta para entrar na equipe.'}</p>`;
+  caixa.insertAdjacentHTML('afterbegin', html);
+};
+const aoSessaoAntesConvite = aoSessao;
+aoSessao = async function(session){
+  if (CONVITE && session?.user && !MODO_DEMO){
+    const { error } = await sb.rpc('entrar_na_equipe', { p_token:CONVITE });
+    if (error) state.erro = error.message || 'Não foi possível usar o convite.';
+    else { limparConvite(); setTimeout(() => avisar('Boas-vindas à equipe!'), 1200); }
+  }
+  return aoSessaoAntesConvite(session);
+};
+
+/* ---------- ações ---------- */
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-acao]'); if (!el) return;
+  switch (el.dataset.acao){
+    case 'cv-copiar': copiarTexto(el.dataset.tipo === 'equipe' ? linkEquipe() : linkClientes(), 'Link copiado.'); break;
+    case 'cv-novo': {
+      if (!confirm('Gerar um link novo para a equipe?\n\nO link antigo para de funcionar na hora. Quem já entrou continua na equipe.')) break;
+      try {
+        if (MODO_DEMO) state.org.convite_equipe = Math.random().toString(36).slice(2, 14);
+        else { const { data, error } = await sb.rpc('novo_link_equipe'); if (error) throw error; state.org.convite_equipe = data; }
+        renderConfig(); avisar('Link novo gerado. O antigo não funciona mais.');
+      } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'cv-remover': {
+      if (!confirm(`Remover ${el.dataset.nome || 'esta pessoa'} da equipe?\n\nEla perde o acesso ao sistema da agência na hora.`)) break;
+      try {
+        if (!MODO_DEMO){ const { error } = await sb.rpc('remover_da_equipe', { p_user:el.dataset.id }); if (error) throw error; }
+        cfg.membros = cfg.membros.filter(m => m.user_id !== el.dataset.id);
+        renderConfig(); avisar('Pessoa removida da equipe.');
+      } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+  }
+});
 
 iniciar();
 </script>
