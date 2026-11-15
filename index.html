@@ -1122,6 +1122,296 @@ details.mais .campos{margin-top:16px}
 .lateral-app + .lateral-rodape{margin-top:0}
 .notif-ativar{display:flex;align-items:center;gap:10px;margin:4px 8px 8px;padding:10px 12px;border-radius:13px;background:var(--verde-claro);font-size:.82rem;color:var(--verde-escuro)}
 .notif-ativar .btn{height:32px;padding:0 12px;font-size:.8rem;margin-left:auto}
+
+/* ================================================================
+   FASE 6 — IA DA ANYA
+   ================================================================ */
+.ia-pagina{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;height:calc(100vh - 96px);min-height:520px}
+.ia-lista{display:flex;flex-direction:column;gap:10px;min-height:0}
+.ia-nova{width:100%}
+#ia-conversas{flex:1;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.ia-conv{display:flex;align-items:center;gap:10px;padding:8px 6px 8px 8px;border-radius:12px;cursor:pointer;transition:background .2s}
+.ia-conv:hover{background:var(--branco)}
+.ia-conv.ativa{background:var(--branco);box-shadow:var(--sombra)}
+.ia-conv .avatar.mini{width:28px;height:28px;border-radius:9px;font-size:.66rem}
+.ia-conv .avatar.mini .i{width:14px;height:14px}
+.ia-conv-t{flex:1;min-width:0;line-height:1.25}
+.ia-conv-t b{display:block;font-size:.84rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ia-conv-t small{display:block;font-size:.72rem;color:var(--cinza)}
+.ia-conv .btn-icone{width:30px;height:30px;opacity:0;transition:opacity .2s}
+.ia-conv:hover .btn-icone{opacity:1}
+.ia-conv .btn-icone .i{width:15px;height:15px}
+.ia-chat{display:flex;flex-direction:column;min-height:0;height:100%;border-radius:24px;background:var(--branco);box-shadow:var(--sombra);overflow:hidden}
+.ia-topo{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--linha)}
+.ia-marca{display:inline-flex;align-items:center;gap:7px;font-weight:700;letter-spacing:.12em;font-size:.86rem;color:var(--verde);margin-right:auto}
+.ia-hist{display:none}
+.ia-cliente{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 4px 0 12px;border-radius:12px;background:var(--fundo);color:var(--verde);max-width:260px;transition:box-shadow .3s}
+.ia-cliente select{border:none;background:none;height:36px;font-weight:600;font-size:.86rem;color:var(--texto);outline:none;min-width:0;max-width:210px;cursor:pointer}
+.ia-cliente.pisca{box-shadow:0 0 0 3px rgba(15,118,110,.35)}
+.ia-web{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:.84rem;color:var(--texto-2);cursor:pointer;white-space:nowrap}
+.ia-marca~.ia-cliente{margin-left:0}
+.ia-marca~.ia-web{margin-left:0}
+.ia-web input{position:absolute;opacity:0;pointer-events:none}
+.ia-web .trilho{width:32px;height:19px;border-radius:99px;background:rgba(23,26,25,.15);position:relative;transition:background .3s}
+.ia-web .trilho::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .35s var(--mola)}
+.ia-web input:checked+.trilho{background:var(--verde)}
+.ia-web input:checked+.trilho::after{transform:translateX(13px)}
+.ia-web input:focus-visible+.trilho{outline:2px solid var(--verde);outline-offset:2px}
+.ia-msgs{flex:1;overflow:auto;padding:22px clamp(14px,3vw,34px);display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}
+.ia-ola{margin:auto;max-width:640px;width:100%;text-align:center;padding:10px 0}
+.ia-selo{width:56px;height:56px;margin:0 auto 14px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#14968C,var(--verde));color:#fff;box-shadow:0 16px 34px -16px rgba(15,118,110,.9)}
+.ia-selo .i{width:28px;height:28px}
+.ia-ola h2{font-size:1.6rem;letter-spacing:-.03em}
+.ia-ola>.sub{margin:6px auto 22px;max-width:460px;font-size:.93rem}
+.ia-atalhos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}
+.ia-atalho{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:none;border-radius:18px;cursor:pointer;text-align:left}
+.ia-atalho .i{width:20px;height:20px;color:var(--verde);margin-bottom:6px}
+.ia-atalho b{font-size:.93rem;font-weight:600}
+.ia-atalho small{font-size:.8rem;color:var(--texto-2)}
+.ia-sugs{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.ia-sugs .chip{max-width:100%;white-space:normal;text-align:left;height:auto;min-height:36px;padding:7px 14px}
+.ia-sugs .chip .i{width:14px;height:14px;flex:none}
+.ia-msg{display:flex;gap:10px;max-width:100%}
+.ia-msg.eu{justify-content:flex-end}
+.ia-msg.eu .ia-balao{max-width:78%;padding:11px 15px;border-radius:18px 18px 6px 18px;background:var(--verde);color:#fff;font-size:.93rem;line-height:1.5;animation:sobe .35s var(--mola) both}
+.ia-av{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#14968C,var(--verde));color:#fff;margin-top:2px}
+.ia-av .i{width:16px;height:16px}
+.ia-msg.anya .ia-balao{flex:1;min-width:0;animation:sobe .4s var(--mola) both}
+.ia-balao.pensando{display:flex;align-items:center;gap:10px;color:var(--texto-2);font-size:.88rem;padding-top:5px}
+.pontos{display:inline-flex;gap:4px}
+.pontos i{width:7px;height:7px;border-radius:50%;background:var(--verde);animation:ponto 1.1s infinite ease-in-out}
+.pontos i:nth-child(2){animation-delay:.15s}.pontos i:nth-child(3){animation-delay:.3s}
+@keyframes ponto{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+.md{font-size:.94rem;line-height:1.62;color:var(--texto)}
+.md>*:first-child{margin-top:0}
+.md p{margin:0 0 10px}
+.md h3,.md h4,.md h5{margin:16px 0 6px;font-weight:600;letter-spacing:-.01em}
+.md h3{font-size:1.08rem}.md h4{font-size:.98rem}.md h5{font-size:.92rem}
+.md ul,.md ol{margin:0 0 10px;padding-left:22px}
+.md li{margin:3px 0}
+.md code{padding:1px 6px;border-radius:6px;background:var(--fundo);font-size:.86em}
+.md blockquote{margin:10px 0;padding:10px 14px;border-radius:12px;background:var(--fundo);color:var(--texto-2);font-size:.86rem}
+.md hr{border:none;border-top:1px solid var(--linha);margin:14px 0}
+.md a{color:var(--verde)}
+.md-tabela{overflow-x:auto;margin:6px 0 12px;border-radius:14px;box-shadow:0 0 0 1px var(--linha)}
+.md table{border-collapse:collapse;width:100%;font-size:.86rem}
+.md th{background:var(--fundo);text-align:left;font-weight:600;padding:9px 12px;white-space:nowrap}
+.md td{padding:9px 12px;border-top:1px solid var(--linha);vertical-align:top}
+.ia-fontes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fonte{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:99px;background:var(--fundo);font-size:.76rem;color:var(--texto-2);text-decoration:none;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .2s,color .2s}
+.fonte:hover{background:var(--verde-claro);color:var(--verde)}
+.fonte img{width:14px;height:14px;border-radius:3px}
+.fonte .i{width:13px;height:13px}
+.fonte.sis{background:var(--verde-claro);color:var(--verde)}
+.ia-acoes{display:flex;gap:16px;margin-top:10px;opacity:.75;transition:opacity .2s}
+.ia-msg:hover .ia-acoes{opacity:1}
+.ia-acoes .link{display:inline-flex;align-items:center;gap:5px;border:none;background:none;cursor:pointer;font-size:.8rem;color:var(--texto-2)}
+.ia-acoes .link:hover{color:var(--verde)}
+.ia-acoes .i{width:14px;height:14px}
+.ia-erro{color:var(--vermelho);font-size:.9rem}
+.ia-compor{display:flex;align-items:flex-end;gap:8px;margin:0 clamp(12px,3vw,30px);padding:8px 8px 8px 16px;border-radius:20px;background:var(--fundo);box-shadow:inset 0 0 0 1px rgba(23,26,25,.08);transition:box-shadow .2s,background .2s}
+.ia-compor:focus-within{background:#fff;box-shadow:inset 0 0 0 1.5px var(--verde),0 0 0 5px rgba(15,118,110,.08)}
+.ia-compor textarea{flex:1;border:none;background:none;outline:none;resize:none;min-height:24px;max-height:180px;padding:9px 0;font-size:.95rem;line-height:1.45}
+.ia-enviar{width:42px;height:42px;padding:0;border-radius:14px;flex:none}
+.ia-enviar .i{transform:rotate(-90deg)}
+.ia-rodape{text-align:center;font-size:.72rem;color:var(--cinza);padding:8px 12px 12px}
+#ia-gaveta{position:fixed;inset:0;z-index:60;pointer-events:none}
+.ia-g-fundo{position:absolute;inset:0;background:rgba(23,26,25,.18);opacity:0;transition:opacity .3s;pointer-events:auto}
+.ia-g-painel{position:absolute;top:10px;right:10px;bottom:10px;width:min(500px,calc(100% - 20px));transform:translateX(110%);transition:transform .45s var(--mola);pointer-events:auto}
+.ia-g-painel .ia-chat{box-shadow:0 30px 80px -30px rgba(23,26,25,.45),0 0 0 1px var(--linha)}
+#ia-gaveta.aberta .ia-g-fundo{opacity:1}
+#ia-gaveta.aberta .ia-g-painel{transform:none}
+.ia-g-painel .ia-atalhos{grid-template-columns:1fr 1fr}
+.ia-g-painel .ia-ola h2{font-size:1.3rem}
+.ficha-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ficha-topo h2{font-size:1.15rem}
+.ficha-topo .sub{font-size:.88rem;max-width:560px}
+.ficha-botoes{display:flex;gap:8px;flex-wrap:wrap}
+.ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ficha-item{padding:18px 20px;border-radius:20px}
+.ficha-item b{display:block;font-size:.8rem;font-weight:600;color:var(--verde);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.ficha-item p{font-size:.92rem;line-height:1.55}
+.ficha-item.vazia{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(23,26,25,.08)}
+.ficha-item .link{border:none;background:none;cursor:pointer;margin-top:8px}
+@media (max-width:900px){
+  .ia-pagina{grid-template-columns:1fr;height:calc(100vh - 150px)}
+  .ia-lista{display:none;position:fixed;inset:70px 12px 90px;z-index:30;padding:14px;border-radius:22px;background:var(--fundo);box-shadow:0 30px 80px -30px rgba(23,26,25,.45)}
+  .ia-pagina.ver-lista .ia-lista{display:flex}
+  .ia-hist{display:grid}
+  .ia-web{margin-left:0}
+  .ia-cliente{flex:1;max-width:none}
+  .ia-atalhos{grid-template-columns:1fr 1fr}
+  .ia-msg.eu .ia-balao{max-width:88%}
+  .ia-g-painel{top:0;right:0;bottom:0;width:100%}
+  .ia-g-painel .ia-chat{border-radius:0}
+}
+
+/* ================================================================
+   AJUSTE DO MENU LATERAL (cartão do usuário e botões do app)
+   ================================================================ */
+.lateral{overflow:hidden}
+.lateral .nav{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.lateral .nav::-webkit-scrollbar{display:none}
+.lateral-app{display:flex;gap:6px;margin-top:10px;padding:0}
+.lateral-app .btn-app{flex:1;min-width:0;height:34px;margin:0;padding:0 8px;font-size:.76rem;border-radius:11px;gap:5px;white-space:nowrap}
+.lateral-app .btn-app .i{width:15px;height:15px}
+.lateral-app:not(:has(.btn-app:not([hidden]))){display:none}
+.lateral-rodape{margin-top:10px!important;display:flex;align-items:center;gap:2px;padding:5px!important;border-radius:16px;background:var(--branco);box-shadow:var(--sombra)}
+.lateral-app+.lateral-rodape{margin-top:8px!important}
+.lateral-rodape .cartao-eu{background:none;box-shadow:none;padding:4px 6px 4px 4px;border-radius:12px}
+.lateral-rodape .cartao-eu:hover{background:var(--fundo);box-shadow:none;transform:none}
+.lateral-rodape .eu-sair{width:36px;height:36px;border-radius:11px}
+
+.ia-topo>*{flex:none}
+.ia-cliente{flex:0 1 auto;min-width:0}
+.ia-cliente select{width:100%;max-width:none;text-overflow:ellipsis}
+.ia-g-painel .ia-topo{gap:6px;padding:10px 10px 10px 14px}
+.ia-g-painel .ia-cliente{flex:1 1 auto;max-width:none}
+.ia-g-painel .ia-marca{margin-right:4px}
+.logo-mobile{letter-spacing:0!important;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:1rem}
+@media (max-width:900px){.ia-web{font-size:0;gap:0}.ia-web .trilho{margin-left:2px}.ia-web::before{content:"Web";font-size:.8rem;margin-right:6px}}
+
+.ag-logo.mini{width:36px;height:36px;border-radius:11px;font-size:.78rem;box-shadow:none}
+.logo-mobile{max-width:none;flex:none;overflow:visible;width:auto}
+.logo-mobile img{height:36px;width:36px;object-fit:contain;border-radius:11px;background:#fff}
+
+@media (max-width:900px){.logo-mobile{display:flex!important;align-items:center;align-self:center;height:36px}}
+.logo-mobile .ag-logo.mini{display:grid;place-items:center;width:36px;height:36px;min-height:0;line-height:1;padding:0;margin:0;align-self:center}
+
+/* ================================================================
+   DOCUMENTOS INTERNOS E CONTRATO
+   ================================================================ */
+.doc-soltar{display:flex;align-items:center;gap:16px;padding:20px 22px;margin:4px 0 8px;border:1.5px dashed rgba(15,118,110,.35);border-radius:22px;background:rgba(15,118,110,.04);cursor:pointer;transition:border-color .2s,background .2s,transform .3s var(--mola)}
+.doc-soltar:hover,.doc-soltar.alvo{border-color:var(--verde);background:rgba(15,118,110,.08)}
+.doc-soltar.alvo{transform:scale(1.01)}
+.doc-soltar>span:nth-child(2){flex:1;min-width:0}
+.doc-soltar b{display:block;font-weight:600}
+.doc-soltar small{color:var(--texto-2);font-size:.84rem}
+.ds-ic{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:15px;background:var(--verde);color:#fff}
+.doc-soltar.compacto{padding:14px 18px}
+.doc-soltar.compacto .ds-ic{width:38px;height:38px;border-radius:12px;background:var(--verde-claro);color:var(--verde)}
+.sec-cab-docs{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 14px}
+.txt-ambar{color:var(--ambar);font-weight:600}
+.txt-erro{color:var(--vermelho);font-size:.8rem}
+.doc-linhas{display:flex;flex-direction:column;border-radius:20px;background:var(--branco);box-shadow:var(--sombra);overflow:hidden}
+.doc-linha{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.doc-linha+.doc-linha{border-top:1px solid var(--linha)}
+.doc-ic{position:relative;width:42px;height:48px;flex:none;display:grid;place-items:center;border-radius:10px;background:#FBE5E2;color:var(--vermelho)}
+.doc-ic.img{background:var(--verde-claro);color:var(--verde)}
+.doc-ic em{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);padding:1px 5px;border-radius:5px;background:#fff;box-shadow:var(--sombra);font-style:normal;font-size:.56rem;font-weight:700;color:var(--texto-2)}
+.doc-txt{flex:1;min-width:0}
+.doc-txt b{display:block;font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-txt small{font-size:.76rem;color:var(--cinza)}
+.doc-txt p{font-size:.82rem;color:var(--texto-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.doc-acoes{display:flex;align-items:center;gap:4px;flex:none}
+.doc-acoes .btn-p{height:34px;padding:0 12px;font-size:.8rem}
+.doc-mover{height:34px;max-width:130px;padding:0 8px;border:none;border-radius:10px;background:var(--fundo);font-size:.78rem;color:var(--texto-2);cursor:pointer}
+.tom-azul{background:#E3EEFB;color:#1E5FA8}
+.giro{width:11px;height:11px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gira .8s linear infinite;margin-right:2px}
+.pill .giro::before{display:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+.modal-revisao{width:min(760px,100%)}
+.rv-cab{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.rv-cab>div{flex:1;min-width:0}
+.rv-cab h2{font-size:1.25rem}
+.rv-cab .sub{font-size:.86rem;margin-top:2px}
+.rv-selo{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#14968C,var(--verde));color:#fff}
+.rv-tipo{display:flex;flex-direction:column;gap:2px;font-size:.72rem;color:var(--cinza)}
+.rv-tipo select{height:34px;border:none;border-radius:10px;background:var(--fundo);padding:0 8px;font-weight:600;font-size:.84rem;color:var(--texto)}
+.rv-corpo{max-height:none}
+.ct-sub{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;margin:22px 0 10px}
+.ct-sub .i{width:17px;height:17px;color:var(--verde)}
+.ct-linha{display:grid;grid-template-columns:minmax(0,1fr) 70px 120px 120px 34px;gap:6px;margin-bottom:6px;align-items:center}
+.ct-linha.regra{grid-template-columns:130px minmax(0,1fr) 34px}
+.ct-linha input,.ct-linha select{height:40px;border:none;border-radius:10px;background:var(--fundo);padding:0 10px;font-size:.86rem;box-shadow:inset 0 0 0 1px rgba(23,26,25,.1);min-width:0;width:100%}
+.ct-linha input:focus,.ct-linha select:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 1.5px var(--verde)}
+.ct-linha .btn-icone{width:34px;height:34px}
+.ct-add{display:inline-flex;align-items:center;gap:6px;border:none;background:none;cursor:pointer;margin-top:4px}
+.ct-add .i{width:15px;height:15px}
+.rv-fontes{margin-top:16px;padding:12px 14px;border-radius:14px;background:var(--fundo);font-size:.84rem}
+.rv-fontes summary{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:var(--texto-2);list-style:none}
+.rv-fontes summary::-webkit-details-marker{display:none}
+.rv-fontes summary .i{width:15px;height:15px}
+.rv-fontes>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:8px 0 0}
+.rv-fontes b{font-weight:600}
+.rv-fontes span{font-size:.74rem;color:var(--cinza)}
+.rv-fontes q{flex-basis:100%;color:var(--texto-2);font-style:italic}
+.destinos{display:grid;gap:8px}
+.destino{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:15px;background:var(--fundo);cursor:pointer;transition:background .2s,box-shadow .2s}
+.destino:has(input:checked){background:var(--verde-claro);box-shadow:inset 0 0 0 1.5px rgba(15,118,110,.35)}
+.destino input{margin-top:4px;accent-color:var(--verde);width:17px;height:17px;flex:none}
+.destino>span{display:grid;grid-template-columns:22px 1fr;column-gap:8px}
+.destino .i{width:18px;height:18px;color:var(--verde);grid-row:span 2;margin-top:1px}
+.destino b{font-size:.9rem;font-weight:600}
+.destino small{font-size:.8rem;color:var(--texto-2)}
+.ct-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ct-topo h2{font-size:1.15rem}
+.ct-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ct-card{padding:20px 22px;border-radius:22px}
+.ct-tit{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:14px}
+.ct-tit .i{width:18px;height:18px;color:var(--verde)}
+.ct-vig-cab{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ct-vig-cab b{font-weight:600}
+.ct-datas{display:flex;justify-content:space-between;margin:16px 0 6px;font-size:.86rem;color:var(--texto-2);font-variant-numeric:tabular-nums}
+.ct-barra{height:8px;border-radius:99px;background:var(--fundo);overflow:hidden}
+.ct-barra span{display:block;height:100%;border-radius:99px;background:var(--verde);transition:width 1s var(--mola)}
+.ct-barra span.tom-ambar{background:var(--ambar)}
+.ct-barra span.tom-vermelho{background:var(--vermelho)}
+.ct-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.ct-kpis>div{padding:12px 14px;border-radius:14px;background:var(--fundo)}
+.ct-kpis small{display:block;font-size:.76rem;color:var(--cinza)}
+.ct-kpis b{font-size:1.15rem;font-weight:600;letter-spacing:-.02em}
+.ct-servs{display:flex;flex-direction:column;gap:12px}
+.ct-serv{display:flex;flex-direction:column;gap:6px}
+.ct-serv-l{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ct-serv-l span{font-weight:500;font-size:.92rem}
+.ct-serv-l small{color:var(--cinza);font-size:.78rem;white-space:nowrap}
+.ct-uso{display:flex;align-items:center;gap:10px}
+.ct-uso-n{font-size:.76rem;color:var(--texto-2);white-space:nowrap;min-width:108px}
+.ct-uso-n.passou{color:var(--vermelho);font-weight:600}
+.ct-uso-b{flex:1;height:6px;border-radius:99px;background:var(--fundo);overflow:hidden}
+.ct-uso-b span{display:block;height:100%;border-radius:99px;background:var(--verde)}
+.ct-uso-b span.passou{background:var(--vermelho)}
+.ct-regra-g{margin-bottom:12px}
+.ct-regra-g small{display:flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--verde);margin-bottom:4px}
+.ct-regra-g small .i{width:14px;height:14px}
+.ct-regra-g p{font-size:.9rem;line-height:1.5;padding:2px 0}
+.ct-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:.88rem}
+.ct-dl dt{color:var(--cinza)}
+.ct-dl dd{margin:0}
+.ct-vazio{max-width:560px;margin:10px auto;padding:36px 30px;border-radius:24px;text-align:center}
+.ct-vazio-ic{width:64px;height:64px;margin:0 auto 16px;display:grid;place-items:center;border-radius:20px;background:var(--verde-claro);color:var(--verde)}
+.ct-vazio-ic .i{width:30px;height:30px}
+.ct-vazio .sub{margin:6px auto 20px;max-width:420px}
+.ct-vazio-bt{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (max-width:900px){
+  .ct-grade{grid-template-columns:1fr}
+  .doc-linha{flex-wrap:wrap}
+  .doc-acoes{width:100%;justify-content:flex-end}
+  .ct-linha{grid-template-columns:minmax(0,1fr) 64px 34px}
+  .ct-linha select[data-k="periodicidade"],.ct-linha select[data-k="formato"]{grid-column:span 1}
+  .ct-linha.regra{grid-template-columns:minmax(0,1fr) 34px}
+  .ct-linha.regra select{grid-column:1/-1}
+  .doc-soltar{flex-wrap:wrap}
+}
+#popups{position:fixed;top:16px;right:16px;z-index:120;display:flex;flex-direction:column;gap:10px;width:min(370px,calc(100% - 32px));pointer-events:none}
+.popup-aviso{pointer-events:auto;display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 14px;border:none;border-radius:18px;background:#fff;text-align:left;cursor:pointer;box-shadow:0 22px 50px -18px rgba(23,26,25,.45),0 0 0 1px rgba(23,26,25,.06);animation:paEntra .45s cubic-bezier(.2,.8,.2,1) both;font:inherit;color:inherit}
+.popup-aviso.saindo{animation:paSai .3s ease forwards}
+@keyframes paEntra{from{opacity:0;transform:translateX(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes paSai{to{opacity:0;transform:translateX(30px)}}
+.pa-ic{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:#0F766E;color:#fff}
+.pa-ic .i{width:19px;height:19px}
+.pa-txt{flex:1;min-width:0}
+.pa-txt b{display:block;font-size:.9rem;font-weight:600}
+.pa-txt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.82rem;color:#4B5250;margin-top:2px}
+.pa-x{color:#8B9290;font-size:1.2rem;line-height:1;padding:0 2px}
+.pede-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:110;display:flex;gap:14px;width:min(460px,calc(100% - 24px));padding:16px 18px;border-radius:20px;background:#fff;box-shadow:0 30px 70px -24px rgba(23,26,25,.5),0 0 0 1px rgba(23,26,25,.06);animation:paSobe .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes paSobe{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+.pede-aviso b{display:block;font-weight:600}
+.pede-aviso small{display:block;font-size:.84rem;color:#4B5250;margin-top:2px}
+.pede-bt{display:flex;gap:8px;margin-top:12px}
+.pede-bt .btn{height:40px}
+@media (max-width:900px){#popups{top:10px;right:12px;left:12px;width:auto}.pede-aviso{bottom:calc(84px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -1931,7 +2221,7 @@ function paginaClientes(){
 /* =====================================================================
    PÁGINA DO CLIENTE
    ===================================================================== */
-const ABAS = [['visao','Visão geral'],['projetos','Projetos'],['conteudos','Conteúdos'],['arquivos','Arquivos'],['aprovacoes','Aprovações'],['insights','Insights'],['financeiro','Financeiro'],['acessos','Acessos']];
+const ABAS = [['visao','Visão geral'],['estrategia','Estratégia'],['contrato','Contrato'],['documentos','Documentos'],['projetos','Projetos'],['conteudos','Conteúdos'],['arquivos','Arquivos'],['aprovacoes','Aprovações'],['insights','Insights'],['financeiro','Financeiro'],['acessos','Acessos']];
 
 async function abrirCliente(id, aba){
   const main = document.getElementById('main');
@@ -2404,7 +2694,7 @@ document.addEventListener('click', e => {
       case 'voltar-login': state.loginModo = 'entrar'; state.erro = ''; state.okRecuperar = false; renderAuth(); break;
       case 'sair': sair(); break;
       case 'criar': abrirCriar(); break;
-      case 'anya': avisar(state.cli ? `A IA chega na Fase 6, já sabendo que o cliente atual é ${state.cli.cliente.nome}.` : 'A IA chega na Fase 6.'); break;
+      case 'anya': if (window.abrirGavetaIA) abrirGavetaIA(); else avisar('A IA ainda está carregando.'); break;
       case 'fase': fecharCriar(); avisar(`Isso chega na ${el.dataset.fase}.`); break;
       case 'novo-cliente': fecharCriar(); modalCliente(); break;
       case 'nova-tarefa': fecharCriar(); modalTarefa(); break;
@@ -4121,7 +4411,7 @@ Object.assign(ICONES, {
   portal:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>'
 });
 if (!CONFIG.PORTAL_URL) CONFIG.PORTAL_URL = 'anya-portal.html';
-const urlPortal = () => { try { return new URL(CONFIG.PORTAL_URL, location.href).href; } catch { return CONFIG.PORTAL_URL; } };
+const urlPortal = () => { let u; try { u = new URL(CONFIG.PORTAL_URL, location.href); } catch { return CONFIG.PORTAL_URL; } if (state.org?.id && !MODO_DEMO) u.searchParams.set('ag', state.org.id); return u.href; };
 
 const ROT_VERSAO = { aguardando:'Aguardando aprovação', alteracao_solicitada:'Alteração solicitada', reprovada:'Substituída', aprovada:'Aprovada' };
 const TOM_VERSAO = { aguardando:'tom-ambar', alteracao_solicitada:'tom-vermelho', reprovada:'', aprovada:'tom-verde' };
@@ -4631,10 +4921,10 @@ async function enviarChat(form){
 }
 function modalPortal(){
   const c = state.cli.cliente;
-  const msg = encodeURIComponent(`Olá, ${primeiroNome(c.nome)}! Seu portal está pronto: ${urlPortal()}\n\nNo primeiro acesso, clique em "Primeiro acesso" e crie sua senha com o e-mail ${c.email_portal || c.email || ''}.`);
+  const msg = encodeURIComponent(`Olá, ${primeiroNome(c.nome)}! Seu portal está pronto: ${urlPortal()}\n\nClique em "Criar conta" e use o e-mail ${c.email_portal || c.email || ''}.`);
   abrirModal(`<form class="modal" id="form-portal" role="dialog" aria-modal="true" aria-labelledby="mt">
     <h2 id="mt">Portal de ${esc(c.nome)}</h2>
-    <p class="sub">${c.email_portal ? `Liberado para <b>${esc(c.email_portal)}</b>.` : 'Ainda não liberado.'} O cliente cria a própria senha em "Primeiro acesso" com este e-mail.</p>
+    <p class="sub">Qualquer pessoa com o link pode criar a conta sozinha. Se usar o e-mail abaixo, cai direto neste cliente${c.email_portal ? ` (<b>${esc(c.email_portal)}</b>)` : ''}; com outro e-mail, vira um cliente novo em "Pendentes".</p>
     <div class="campos">
       <div class="campo largo"><label for="pt-email">E-mail de acesso ao portal</label><input id="pt-email" name="email_portal" type="email" value="${esc(c.email_portal || c.email || '')}" placeholder="email@cliente.com"></div>
       <div class="campo largo"><label for="pt-recado">Recado da agência</label><textarea id="pt-recado" name="recado_agencia" placeholder="Ex.: Neste mês vamos priorizar conteúdos educativos.">${esc(c.recado_agencia || '')}</textarea><small class="sub" style="font-size:.8rem">Aparece em destaque no início do portal.</small></div>
@@ -4670,7 +4960,7 @@ async function iniciarNotificacoes(){
   if (!MODO_DEMO && !notif.canal && state.user){
     notif.canal = sb.channel('notif-' + state.user.id)
       .on('postgres_changes', { event:'INSERT', schema:'public', table:'notificacoes', filter:`user_id=eq.${state.user.id}` }, p => {
-        notif.itens.unshift(p.new); atualizarSino(true); avisar(p.new.titulo);
+        notif.itens.unshift(p.new); atualizarSino(true); popupAviso(p.new);
         window.RECARREGAR?.[state.rota.pagina]?.();
       }).subscribe();
   }
@@ -4704,7 +4994,7 @@ Object.assign(window.APOS_RENDER, { aprovacoes: async () => { try { await carreg
 window.RECARREGAR.aprovacoes = () => carregarAprovacoes().then(renderAprovacoes).catch(() => {});
 
 const entrarFase2 = entrarNoApp;
-entrarNoApp = async function(){ await entrarFase2(); iniciarNotificacoes(); };
+entrarNoApp = async function(){ await entrarFase2(); iniciarNotificacoes(); setTimeout(() => window.perguntarAvisos?.(), 3000); };
 const sairFase4 = sair;
 sair = async function(){
   if (notif.canal){ try { sb.removeChannel(notif.canal); } catch {} notif.canal = null; }
@@ -4810,7 +5100,7 @@ function cartaoUsuarioHTML(){
 function atualizarMarcaNaTela(){
   const lg = document.querySelector('.lateral .logo'); if (lg) lg.innerHTML = marcaHTML();
   const rod = document.querySelector('.lateral-rodape'); if (rod) rod.innerHTML = cartaoUsuarioHTML();
-  const mob = document.querySelector('.logo-mobile'); if (mob) mob.innerHTML = urlLogo() ? `<img src="${esc(urlLogo())}" alt="">` : esc(state.org?.nome || 'ANYA');
+  const mob = document.querySelector('.logo-mobile'); if (mob){ mob.innerHTML = urlLogo() ? `<img src="${esc(urlLogo())}" alt="">` : `<span class="ag-logo mini">${esc(iniciais(state.org?.nome || 'ANYA'))}</span>`; mob.title = state.org?.nome || ''; }
   const sd = document.querySelector('.saudacao'); if (sd && state.rota?.pagina === 'inicio') sd.outerHTML = saudacaoHTML();
 }
 function saudacaoHTML(){
@@ -5186,8 +5476,8 @@ document.addEventListener('click', e => {
 
 /* ---- encaixe no sistema da agência ---- */
 function botoesAppHTML(){
-  return `<button class="btn-app" data-app-instalar data-acao="instalar-app" hidden>${icone('baixar') || ''}Instalar app</button>
-    <button class="btn-app" data-app-notif data-acao="ativar-notificacoes" hidden>${icone('sino')}Ativar notificações</button>`;
+  return `<button class="btn-app" data-app-instalar data-acao="instalar-app" hidden title="Instalar a ANYA como aplicativo">${icone('baixar') || ''}Instalar</button>
+    <button class="btn-app" data-app-notif data-acao="ativar-notificacoes" hidden title="Receber avisos no celular e no computador">${icone('sino')}Notificações</button>`;
 }
 const entrarAntesApp = entrarNoApp;
 entrarNoApp = async function(){
@@ -5224,6 +5514,968 @@ renderConfig = function(){
   atualizarBotoesApp();
 };
 
+Object.assign(ICONES, { menu:'<path d="M4 7h16M4 12h16M4 17h10"/>' });
+/* =====================================================================
+   FASE 6 — A IA DA ANYA
+   ===================================================================== */
+const iaP = { conversas:null, atual:null, msgs:[], cliente:null, web:true, enviando:false, gaveta:false, verLista:false, status:'' };
+const ATALHOS_IA = [
+  { id:'conteudo', ic:'conteudos', titulo:'Criar conteúdo', sub:'3 ideias com gancho, roteiro e legenda', precisa:true,
+    prompt:c => `Crie 3 ideias de conteúdo para ${c}. Para cada uma traga: formato, gancho (primeira frase), roteiro curto e legenda pronta com CTA. Siga o briefing, o público, o tom de voz e as restrições do cliente, e não repita temas dos conteúdos recentes.` },
+  { id:'estrategia', ic:'projetos', titulo:'Estratégia', sub:'Plano de 30 dias com tendências atuais', precisa:true,
+    prompt:c => `Monte uma estratégia de conteúdo para os próximos 30 dias para ${c}: objetivo principal, 3 a 4 pilares de conteúdo, frequência por formato e 2 ideias de campanha. Pesquise tendências atuais do segmento na internet e mostre as fontes.` },
+  { id:'mes', ic:'agenda', titulo:'Planejar o mês', sub:'Calendário com datas, formatos e temas', precisa:true,
+    prompt:c => `Planeje o calendário de publicações do próximo mês para ${c}. Traga uma tabela com data, dia da semana, formato, tema e objetivo de cada post. Mantenha uma frequência realista e inclua datas comemorativas que façam sentido para o segmento.` },
+  { id:'dados', ic:'financeiro', titulo:'Analisar dados', sub:'O que funciona, o que trava e o que fazer', precisa:true,
+    prompt:c => `Analise os dados de ${c} no sistema: conteúdos aprovados e publicados, pedidos de alteração, o que o cliente costuma pedir, insights, tarefas e pendências. Diga o que está funcionando, o que está travando e termine com 3 ações práticas para esta semana.` }
+];
+
+/* ---------- conversar com a função ---------- */
+apiDemo.iaPerguntar = async corpo => {
+  await new Promise(r => setTimeout(r, 1300));
+  const r = respostaDemoIA(corpo);
+  if (!corpo.conversa_id){
+    const c = { id:novoId(), cliente_id:corpo.cliente_id, titulo:(corpo.titulo || corpo.mensagens.at(-1).conteudo).slice(0, 70), criado_em:new Date().toISOString() };
+    demo.ia_conversas.unshift(c); corpo.conversa_id = c.id;
+  }
+  const agora = Date.now();
+  demo.ia_mensagens.push({ id:novoId(), conversa_id:corpo.conversa_id, papel:'usuario', conteudo:corpo.mensagens.at(-1).conteudo, criado_em:new Date(agora).toISOString() });
+  demo.ia_mensagens.push({ id:novoId(), conversa_id:corpo.conversa_id, papel:'assistente', conteudo:r.texto, fontes:{ web:[], sistema:r.sistema }, criado_em:new Date(agora + 1).toISOString() });
+  return { conversa_id:corpo.conversa_id, texto:r.texto, fontes:[], sistema:r.sistema };
+};
+apiSupabase.iaPerguntar = async corpo => {
+  const { data, error } = await sb.functions.invoke('anya-ia', { body:corpo });
+  if (error) throw new Error('Não consegui falar com a IA. Confira se a função "anya-ia" foi publicada no Supabase.');
+  if (data?.erro === 'sem_chave') throw new Error('Falta a chave da Anthropic. No Supabase: Edge Functions → Secrets → ANTHROPIC_API_KEY.');
+  if (data?.erro === 'api') throw new Error('A IA respondeu com erro: ' + (data.detalhe || ''));
+  if (data?.erro) throw new Error('A IA não conseguiu responder agora (' + (data.detalhe || data.erro) + ').');
+  return data;
+};
+
+function respostaDemoIA({ mensagens, cliente_id, atalho }){
+  const q = mensagens.at(-1).conteudo.toLowerCase();
+  const citado = (state.base?.clientes || []).find(x => (x.nome + ' ' + (x.empresa || '')).toLowerCase().split(/\s+/).some(w => w.length >= 3 && !['dra.','dr.','da','de','do'].includes(w) && q.includes(w)));
+  const c = citado || clientePorId(cliente_id);
+  const nota = '\n\n> Modo demonstração: esta é uma resposta de exemplo. Com o Supabase ligado, a ANYA lê os dados reais e pesquisa na internet com fontes.';
+  if (/decid|combin|pediu|falamos|conversa|ficou/.test(q)){
+    const alvo = c || clientePorId('c2');
+    const coms = (demo.comentarios || []).filter(m => m.cliente_id === alvo.id);
+    const decs = (demo.aprovacoes || []).filter(d => (demo.conteudos.find(k => k.id === d.conteudo_id) || {}).cliente_id === alvo.id);
+    const linhas = [...coms.map(m => `- **${dataCurta(m.criado_em)}**, ${m.autor_nome}${m.interno ? ' (interno)' : ''}: “${m.texto}”`),
+      ...decs.map(d => { const k = demo.conteudos.find(x => x.id === d.conteudo_id); return `- **${dataCurta(d.criado_em)}**, conteúdo #${k.numero}: o cliente ${d.decisao === 'aprovado' ? 'aprovou' : `pediu alteração (“${d.mensagem}”)`}`; })];
+    return { sistema:true, texto:`## O que ficou combinado com ${alvo.nome}\n\n${linhas.join('\n') || '- Não encontrei conversas registradas.'}\n\n**Resumo:** a equipe combinou atender o pedido e mandar uma nova versão. Vale conferir se o ajuste já foi enviado.${nota}` };
+  }
+  const nome = c?.nome || 'o cliente';
+  if (atalho === 'conteudo') return { sistema:false, texto:`## 3 ideias para ${nome}\n\n### 1. Reels: “O erro que quase todo mundo comete”\n**Gancho:** Você faz isso todo dia e nem percebe.\n**Roteiro:** mostre o erro comum, explique em 1 frase por que prejudica e mostre o jeito certo.\n**Legenda:** Salve para lembrar depois! 💚 Quer ajuda? Chame no direct.\n\n### 2. Carrossel: “Mitos e verdades”\n**Gancho:** 4 coisas que te contaram errado.\n**Roteiro:** 1 mito por slide, com a verdade em destaque. Último slide com CTA.\n**Legenda:** Qual desses você acreditava? Conta aqui nos comentários 👇\n\n### 3. Stories: bastidores do dia\n**Gancho:** Vem ver como é um dia por aqui.\n**Roteiro:** 4 stories curtos e uma enquete no final.\n\n**Próximo passo:** escolha uma ideia e crie o conteúdo no calendário.${nota}` };
+  if (atalho === 'mes') return { sistema:false, texto:`## Calendário do próximo mês: ${nome}\n\n| Data | Dia | Formato | Tema | Objetivo |\n|---|---|---|---|---|\n| 02/10 | qui | Reels | Dica rápida do dia a dia | Alcance |\n| 06/10 | seg | Carrossel | Mitos e verdades | Autoridade |\n| 09/10 | qui | Stories | Bastidores | Relacionamento |\n| 13/10 | seg | Post | Depoimento de cliente | Confiança |\n| 16/10 | qui | Reels | Antes e depois | Conversão |\n| 20/10 | seg | Carrossel | Passo a passo | Salvamentos |\n\n**Próximo passo:** revise as datas e crie os conteúdos no calendário.${nota}` };
+  if (atalho === 'estrategia') return { sistema:false, texto:`## Estratégia de 30 dias: ${nome}\n\n**Objetivo:** aumentar os pedidos pelo direct.\n\n**Pilares:**\n1. Educação: dicas práticas e mitos.\n2. Prova: antes e depois, depoimentos.\n3. Bastidores: rotina e equipe.\n4. Oferta: chamadas diretas com CTA.\n\n**Frequência:** 2 Reels, 1 carrossel e stories diários por semana.${nota}\n\nNo modo demonstração a pesquisa na internet fica desligada.` };
+  if (atalho === 'dados'){
+    const conts = demo.conteudos.filter(k => k.cliente_id === c?.id);
+    return { sistema:true, texto:`## Análise: ${nome}\n\n- **Conteúdos no sistema:** ${conts.length}\n- **Aprovados ou publicados:** ${conts.filter(k => ['aprovado','publicado'].includes(k.status)).length}\n- **Com o cliente agora:** ${conts.filter(k => k.status === 'aguardando_cliente').length}\n- **Pedidos de alteração:** ${conts.filter(k => k.status === 'alteracao_solicitada').length}\n\n**3 ações para esta semana**\n1. Cobrar as aprovações paradas com uma mensagem curta no portal.\n2. Transformar o último insight em uma série de 3 conteúdos.\n3. Deixar a próxima semana planejada até sexta.${nota}` };
+  }
+  return { sistema:false, texto:`Posso te ajudar com isso! Aqui na demonstração eu respondo com exemplos, mas com o Supabase ligado eu leio os clientes, conteúdos, conversas e insights de verdade${iaP.web ? ' e pesquiso na internet com as fontes' : ''}.\n\nExperimente os atalhos: **Criar conteúdo**, **Estratégia**, **Planejar o mês** e **Analisar dados**, ou pergunte “o que decidimos sobre a L&L?”.${nota}` };
+}
+
+/* ---------- markdown simples e seguro ---------- */
+function mdHTML(t){
+  const linhas = String(t || '').replace(/\r/g, '').split('\n');
+  const inline = s => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,!?:;]|$)/g, '$1<i>$2</i>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  let h = '', i = 0;
+  while (i < linhas.length){
+    const l = linhas[i];
+    if (/^\s*\|.*\|\s*$/.test(l) && /^\s*\|?\s*:?-{2,}/.test(linhas[i + 1] || '')){
+      const cel = x => x.trim().replace(/^\||\|$/g, '').split('|').map(y => y.trim());
+      const cab = cel(l); i += 2; const corpo = [];
+      while (i < linhas.length && /^\s*\|.*\|\s*$/.test(linhas[i])) corpo.push(cel(linhas[i++]));
+      h += `<div class="md-tabela"><table><thead><tr>${cab.map(x => `<th>${inline(x)}</th>`).join('')}</tr></thead><tbody>${corpo.map(r => `<tr>${r.map(x => `<td>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      continue;
+    }
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)/))){ h += `<h${Math.min(m[1].length + 2, 5)}>${inline(m[2])}</h${Math.min(m[1].length + 2, 5)}>`; i++; continue; }
+    if (/^\s*[-*•]\s+/.test(l)){ h += '<ul>'; while (i < linhas.length && /^\s*[-*•]\s+/.test(linhas[i])) h += `<li>${inline(linhas[i++].replace(/^\s*[-*•]\s+/, ''))}</li>`; h += '</ul>'; continue; }
+    if (/^\s*\d+[.)]\s+/.test(l)){ h += '<ol>'; while (i < linhas.length && /^\s*\d+[.)]\s+/.test(linhas[i])) h += `<li>${inline(linhas[i++].replace(/^\s*\d+[.)]\s+/, ''))}</li>`; h += '</ol>'; continue; }
+    if (/^>\s?/.test(l)){ h += `<blockquote>${inline(l.replace(/^>\s?/, ''))}</blockquote>`; i++; continue; }
+    if (/^\s*(---|\*\*\*)\s*$/.test(l)){ h += '<hr>'; i++; continue; }
+    if (!l.trim()){ i++; continue; }
+    const par = [];
+    while (i < linhas.length && linhas[i].trim() && !/^(#{1,4}\s|\s*[-*•]\s|\s*\d+[.)]\s|>|\s*\|)/.test(linhas[i])) par.push(inline(linhas[i++]));
+    if (par.length) h += `<p>${par.join('<br>')}</p>`; else i++;
+  }
+  return h;
+}
+
+/* ---------- telas ---------- */
+function paginaIA(){
+  return `<div class="ia-pagina ${iaP.verLista ? 'ver-lista' : ''}" id="ia-pagina">
+    <aside class="ia-lista"><button class="btn btn-verde ia-nova" data-acao="ia-nova">${icone('mais')}Nova conversa</button><div id="ia-conversas">${'<div class="esq" style="height:44px;margin-bottom:6px"></div>'.repeat(4)}</div></aside>
+    <section class="ia-chat" id="ia-alvo"></section>
+  </div>`;
+}
+function selectClienteIA(){
+  const lista = (state.base?.clientes || []).filter(c => c.status !== 'finalizado');
+  return `<label class="ia-cliente" title="A ANYA usa briefing, público, conteúdos e insights desse cliente">
+    ${icone('clientes')}<select id="ia-cli" aria-label="Cliente da conversa">
+      <option value="">Geral (toda a agência)</option>
+      ${lista.map(c => `<option value="${esc(c.id)}" ${iaP.cliente === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}
+    </select></label>`;
+}
+function chatHTML(naGaveta){
+  const c = clientePorId(iaP.cliente);
+  const vazio = !iaP.msgs.length;
+  const nome = primeiroNome(nomeBonito(state.membro?.nome)) || '';
+  const sugestoes = [
+    c ? `O que ficou combinado com ${c.nome} nas últimas semanas?` : `O que decidimos sobre a ${(clientePorId('c2') || (state.base?.clientes || [])[0])?.nome || 'última cliente'}?`,
+    'Quais aprovações estão paradas há mais tempo?',
+    c ? `Quais datas comemorativas combinam com ${c.nome} no próximo mês?` : 'Quais clientes precisam de mais atenção esta semana?'
+  ];
+  return `<header class="ia-topo">
+      ${naGaveta ? `<span class="ia-marca">${icone('ia')}ANYA</span>` : `<button class="btn-icone ia-hist" data-acao="ia-lista" title="Conversas" aria-label="Conversas">${icone('menu')}</button>`}
+      ${selectClienteIA()}
+      <label class="ia-web" title="Pesquisar na internet com fontes"><input type="checkbox" id="ia-web" ${iaP.web ? 'checked' : ''}><span class="trilho"></span>Internet</label>
+      ${naGaveta ? `<button class="btn-icone" data-acao="ia-expandir" title="Abrir em tela cheia" aria-label="Abrir em tela cheia">${icone('externo')}</button><button class="btn-icone" data-acao="ia-fechar" title="Fechar" aria-label="Fechar">${icone('x')}</button>` : ''}
+    </header>
+    <div class="ia-msgs" id="ia-msgs">
+      ${vazio ? `<div class="ia-ola entra">
+          <div class="ia-selo">${icone('ia')}</div>
+          <h2>Como posso ajudar${nome ? `, ${esc(nome)}` : ''}?</h2>
+          <p class="sub">${c ? `Estou olhando para <b>${esc(c.nome)}</b>: briefing, público, conteúdos, conversas e insights.` : 'Escolha um cliente acima para eu usar o briefing, os conteúdos e os insights dele.'}</p>
+          <div class="ia-atalhos">${ATALHOS_IA.map((a, i) => `<button class="card ia-atalho interativo entra" style="--i:${i + 1}" data-acao="ia-atalho" data-id="${a.id}">${icone(a.ic)}<b>${a.titulo}</b><small>${a.sub}</small></button>`).join('')}</div>
+          <div class="ia-sugs">${sugestoes.map(s => `<button class="chip" data-acao="ia-sugestao" data-texto="${esc(s)}">${icone('busca')}${esc(s)}</button>`).join('')}</div>
+        </div>` : iaP.msgs.map(msgHTML).join('')}
+      ${iaP.enviando ? `<div class="ia-msg anya"><span class="ia-av">${icone('ia')}</span><div class="ia-balao pensando"><span class="pontos"><i></i><i></i><i></i></span><span id="ia-status">${esc(iaP.status)}</span></div></div>` : ''}
+    </div>
+    <form class="ia-compor" id="form-ia">
+      <textarea id="ia-texto" rows="1" placeholder="${c ? `Pergunte sobre ${esc(c.nome)}…` : 'Pergunte qualquer coisa à ANYA…'}" ${iaP.enviando ? 'disabled' : ''}></textarea>
+      <button class="btn btn-verde ia-enviar" type="submit" aria-label="Enviar" ${iaP.enviando ? 'disabled' : ''}>${icone('seta')}</button>
+    </form>
+    <p class="ia-rodape">A ANYA pode errar. Confira dados importantes antes de enviar ao cliente.</p>`;
+}
+function msgHTML(m, i){
+  if (m.papel === 'usuario') return `<div class="ia-msg eu"><div class="ia-balao">${esc(m.conteudo).replace(/\n/g, '<br>')}</div></div>`;
+  const f = m.fontes || {}, web = Array.isArray(f) ? f : (f.web || []);
+  return `<div class="ia-msg anya"><span class="ia-av">${icone('ia')}</span><div class="ia-balao">
+    ${m.erro ? `<p class="ia-erro">${esc(m.conteudo)}</p>` : `<div class="md">${mdHTML(m.conteudo)}</div>`}
+    ${!m.erro && (web.length || f.sistema) ? `<div class="ia-fontes">${f.sistema ? `<span class="fonte sis">${icone('busca')}Dados do sistema</span>` : ''}${web.map(x => { let h = ''; try { h = new URL(x.url).hostname.replace(/^www\./, ''); } catch {} return `<a class="fonte" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.titulo)}"><img src="https://www.google.com/s2/favicons?domain=${esc(h)}&sz=32" alt="" loading="lazy" onerror="this.remove()">${esc(h || x.titulo)}</a>`; }).join('')}</div>` : ''}
+    ${!m.erro ? `<div class="ia-acoes"><button class="link" data-acao="ia-copiar" data-i="${i}">${icone('copiar')}Copiar</button><button class="link" data-acao="ia-salvar" data-i="${i}">${icone('biblioteca')}Salvar na Biblioteca</button></div>` : `<div class="ia-acoes"><button class="link" data-acao="ia-repetir">Tentar de novo</button></div>`}
+  </div></div>`;
+}
+function renderIA(){
+  ['ia-alvo', 'ia-alvo-gaveta'].forEach(id => {
+    const el = document.getElementById(id); if (!el) return;
+    const rascunhoTexto = el.querySelector('#ia-texto')?.value || '';
+    el.innerHTML = chatHTML(id === 'ia-alvo-gaveta');
+    const t = el.querySelector('#ia-texto'); if (t && rascunhoTexto) t.value = rascunhoTexto;
+    const box = el.querySelector('#ia-msgs'); if (box) box.scrollTop = box.scrollHeight;
+  });
+  renderListaIA();
+}
+function renderListaIA(){
+  const el = document.getElementById('ia-conversas'); if (!el || !iaP.conversas) return;
+  el.innerHTML = iaP.conversas.length ? iaP.conversas.map(c => { const cl = clientePorId(c.cliente_id); return `<div class="ia-conv ${iaP.atual === c.id ? 'ativa' : ''}" data-acao="ia-abrir" data-id="${esc(c.id)}" tabindex="0">
+      <span class="avatar mini" style="--cor:${esc(cl?.cor || '#0F766E')}">${cl ? iniciais(cl.nome) : icone('ia')}</span>
+      <span class="ia-conv-t"><b>${esc(c.titulo || 'Conversa')}</b><small>${esc(cl?.nome || 'Geral')}, ${tempoRelativo(c.criado_em)}</small></span>
+      <button class="btn-icone" data-acao="ia-apagar" data-id="${esc(c.id)}" aria-label="Apagar conversa" title="Apagar">${icone('lixo')}</button></div>`; }).join('')
+    : '<p class="sub" style="font-size:.84rem;padding:8px 6px">Suas conversas aparecem aqui.</p>';
+}
+async function carregarConversasIA(){
+  try { iaP.conversas = await api.list('ia_conversas', { ...(MODO_DEMO ? {} : { eq:{ user_id:state.user.id } }), order:'criado_em', desc:true, limit:40 }); }
+  catch { iaP.conversas = []; }
+  renderListaIA();
+}
+async function abrirConversaIA(id){
+  const c = iaP.conversas?.find(x => x.id === id);
+  iaP.atual = id; iaP.cliente = c?.cliente_id || null; iaP.msgs = []; iaP.verLista = false;
+  document.getElementById('ia-pagina')?.classList.remove('ver-lista');
+  renderIA();
+  try { iaP.msgs = await api.list('ia_mensagens', { eq:{ conversa_id:id }, order:'criado_em' }); } catch (e){ avisar(msgErro(e)); }
+  renderIA();
+}
+function novaConversaIA(){ iaP.atual = null; iaP.msgs = []; iaP.verLista = false; document.getElementById('ia-pagina')?.classList.remove('ver-lista'); renderIA(); setTimeout(() => document.getElementById('ia-texto')?.focus(), 50); }
+
+const STATUS_IA = () => [
+  iaP.cliente ? `Lendo a ficha de ${clientePorId(iaP.cliente)?.nome || 'cliente'}…` : 'Lendo os dados da agência…',
+  'Pesquisando no sistema…', ...(iaP.web ? ['Pesquisando na internet…', 'Conferindo as fontes…'] : []), 'Escrevendo a resposta…'];
+async function perguntarIA(texto, extra = {}){
+  texto = String(texto || '').trim();
+  if (!texto || iaP.enviando) return;
+  iaP.msgs.push({ papel:'usuario', conteudo:texto });
+  iaP.enviando = true;
+  const passos = STATUS_IA(); let k = 0; iaP.status = passos[0];
+  renderIA();
+  const tempo = setInterval(() => { k = Math.min(k + 1, passos.length - 1); iaP.status = passos[k]; const s = document.getElementById('ia-status'); if (s) s.textContent = iaP.status; }, 2600);
+  try {
+    const hist = iaP.msgs.filter(m => !m.erro).map(m => ({ papel:m.papel, conteudo:m.conteudo }));
+    const r = await api.iaPerguntar({ mensagens:hist, cliente_id:iaP.cliente, web:iaP.web, conversa_id:iaP.atual, ...extra });
+    iaP.msgs.push({ papel:'assistente', conteudo:r.texto, fontes:{ web:r.fontes || [], sistema:r.sistema } });
+    if (r.conversa_id && r.conversa_id !== iaP.atual){ iaP.atual = r.conversa_id; carregarConversasIA(); }
+  } catch (e){
+    iaP.msgs.push({ papel:'assistente', conteudo:msgErro(e), erro:true, pergunta:texto });
+  } finally {
+    clearInterval(tempo); iaP.enviando = false; renderIA();
+    document.getElementById('ia-texto')?.focus();
+  }
+}
+
+/* ---------- gaveta "Perguntar à ANYA" ---------- */
+function abrirGavetaIA(){
+  if (state.rota?.pagina === 'ia'){ document.getElementById('ia-texto')?.focus(); return; }
+  if (!iaP.msgs.length && !iaP.enviando) iaP.cliente = state.cli?.cliente?.id || iaP.cliente;
+  let g = document.getElementById('ia-gaveta');
+  if (!g){
+    g = document.createElement('div'); g.id = 'ia-gaveta';
+    g.innerHTML = `<div class="ia-g-fundo" data-acao="ia-fechar"></div><aside class="ia-g-painel" role="dialog" aria-label="Perguntar à ANYA"><div class="ia-chat" id="ia-alvo-gaveta"></div></aside>`;
+    document.body.appendChild(g);
+  }
+  iaP.gaveta = true; renderIA();
+  requestAnimationFrame(() => g.classList.add('aberta'));
+  setTimeout(() => document.getElementById('ia-texto')?.focus(), 250);
+  if (!iaP.conversas) carregarConversasIA();
+}
+function fecharGavetaIA(){
+  const g = document.getElementById('ia-gaveta'); if (!g) return;
+  g.classList.remove('aberta'); iaP.gaveta = false;
+  setTimeout(() => g.remove(), 300);
+}
+window.abrirGavetaIA = abrirGavetaIA;
+
+/* =====================================================================
+   FICHA ESTRATÉGICA DO CLIENTE (o que a ANYA usa como contexto)
+   ===================================================================== */
+const CAMPOS_FICHA = [
+  ['briefing', 'Briefing', 'O que o cliente faz, objetivos, produtos ou serviços principais.'],
+  ['publico', 'Público', 'Quem é o cliente ideal: idade, dores, desejos, onde está.'],
+  ['posicionamento', 'Posicionamento', 'Como quer ser visto e o que o diferencia.'],
+  ['identidade', 'Identidade e tom de voz', 'Cores, estilo das artes, jeito de falar.'],
+  ['restricoes', 'O que evitar', 'Temas, palavras ou imagens que não podem aparecer.'],
+  ['notas_internas', 'Notas internas', 'Combinados e observações só da equipe.']
+];
+function abaEstrategia(){
+  if (state.cli.perfil === undefined){
+    api.list('clientes_perfil', { eq:{ cliente_id:state.cli.cliente.id } })
+      .then(l => { state.cli.perfil = l[0] || null; if (state.cli?.aba === 'estrategia') renderAbaAtual(); })
+      .catch(e => { state.cli.perfil = null; avisar(msgErro(e)); });
+    return `<div class="ficha">${'<div class="esq" style="height:120px;border-radius:18px"></div>'.repeat(4)}</div>`;
+  }
+  const p = state.cli.perfil || {};
+  const preenchidos = CAMPOS_FICHA.filter(([k]) => (p[k] || '').trim()).length;
+  return `<div class="ficha-topo entra">
+      <div><h2>Ficha estratégica</h2><p class="sub">${preenchidos}/${CAMPOS_FICHA.length} preenchidos. É daqui que a ANYA tira o contexto do cliente. O cliente nunca vê esta área.</p></div>
+      <div class="ficha-botoes"><button class="btn btn-claro" data-acao="ia-sobre-cliente">${icone('ia')}Perguntar à ANYA</button><button class="btn btn-verde" data-acao="editar-ficha">${icone('config')}Editar ficha</button></div>
+    </div>
+    <div class="ficha">${CAMPOS_FICHA.map(([k, t, d], i) => `<article class="card ficha-item entra ${p[k] ? '' : 'vazia'}" style="--i:${i}">
+      <b>${t}</b>${p[k] ? `<p>${esc(p[k]).replace(/\n/g, '<br>')}</p>` : `<p class="sub">${d}</p><button class="link" data-acao="editar-ficha">Preencher</button>`}</article>`).join('')}</div>`;
+}
+function modalFicha(){
+  const p = state.cli.perfil || {};
+  abrirModal(`<form class="modal modal-dados" id="form-ficha" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Ficha estratégica: ${esc(state.cli.cliente.nome)}</h2><p class="sub">Quanto mais completa, melhores as respostas da ANYA.</p>
+    <div class="campos">${CAMPOS_FICHA.map(([k, t, d]) => `<div class="campo largo"><label for="fi-${k}">${t}</label><textarea id="fi-${k}" name="${k}" rows="3" placeholder="${esc(d)}">${esc(p[k] || '')}</textarea></div>`).join('')}</div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Salvar ficha</button></div>
+  </form>`);
+}
+async function salvarFicha(form){
+  const d = Object.fromEntries(new FormData(form));
+  Object.keys(d).forEach(k => { d[k] = d[k].trim() || null; });
+  const b = form.querySelector('[type=submit]'); b.disabled = true;
+  const cid = state.cli.cliente.id;
+  try {
+    if (MODO_DEMO){
+      const i = demo.clientes_perfil.findIndex(x => x.cliente_id === cid);
+      if (i >= 0) Object.assign(demo.clientes_perfil[i], d); else demo.clientes_perfil.push({ cliente_id:cid, ...d });
+      state.cli.perfil = { cliente_id:cid, ...(state.cli.perfil || {}), ...d };
+    } else {
+      const { data, error } = await sb.from('clientes_perfil').upsert({ cliente_id:cid, org_id:state.org.id, ...d, atualizado_em:new Date().toISOString() }).select().single();
+      if (error) throw error;
+      state.cli.perfil = data;
+    }
+    fecharModal(); renderAbaAtual(); avisar('Ficha salva. A ANYA já vai usar essas informações.');
+  } catch (e){ avisar(msgErro(e)); b.disabled = false; }
+}
+
+/* ---------- dados de demonstração ---------- */
+function dadosDemoIA(){
+  demo.ia_conversas = demo.ia_conversas || [];
+  demo.ia_mensagens = demo.ia_mensagens || [];
+  demo.clientes_perfil = demo.clientes_perfil || [
+    { cliente_id:'c1', briefing:'Clínica de fisioterapia em Jaru. Foco em dor lombar, postura e reabilitação. Quer mais agendamentos pelo Instagram.', publico:'Adultos de 28 a 55 anos que trabalham sentados e sentem dores. Buscam alívio rápido e confiança.', posicionamento:'Cuidado próximo e explicado, sem termos difíceis.', identidade:'Verde e branco, fotos reais da clínica, tom acolhedor.', restricoes:'Não prometer cura. Não usar fotos de banco de imagem.' },
+    { cliente_id:'c2', briefing:'Empresa de limpeza residencial e pós-obra. Quer fechar mais contratos mensais.', publico:'Famílias com rotina corrida e construtoras locais.', restricoes:'Evitar humor com sujeira exagerada.' }
+  ];
+}
+dadosDemoIA();
+
+/* ---------- encaixe ---------- */
+Object.assign(window.PAGINAS_EXTRA, { ia:paginaIA });
+Object.assign(window.APOS_RENDER, { ia: () => { renderIA(); carregarConversasIA(); setTimeout(() => document.getElementById('ia-texto')?.focus(), 80); } });
+window.ABAS_EXTRA = Object.assign(window.ABAS_EXTRA || {}, { estrategia:abaEstrategia });
+const sairAntesIA = sair;
+sair = async function(){ fecharGavetaIA(); Object.assign(iaP, { conversas:null, atual:null, msgs:[], cliente:null }); await sairAntesIA(); dadosDemoIA(); };
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-acao]'); if (!el) return;
+  const a = el.dataset.acao;
+  switch (a){
+    case 'ia-fechar': fecharGavetaIA(); break;
+    case 'ia-expandir': fecharGavetaIA(); location.hash = '#/ia'; break;
+    case 'ia-nova': novaConversaIA(); break;
+    case 'ia-lista': iaP.verLista = !iaP.verLista; document.getElementById('ia-pagina')?.classList.toggle('ver-lista', iaP.verLista); break;
+    case 'ia-abrir': if (!e.target.closest('[data-acao="ia-apagar"]')) abrirConversaIA(el.dataset.id); break;
+    case 'ia-apagar': e.stopPropagation(); if (confirm('Apagar esta conversa?')){ api.remove('ia_conversas', el.dataset.id).then(() => { if (iaP.atual === el.dataset.id) novaConversaIA(); carregarConversasIA(); }).catch(err => avisar(msgErro(err))); } break;
+    case 'ia-atalho': {
+      const at = ATALHOS_IA.find(x => x.id === el.dataset.id); const c = clientePorId(iaP.cliente);
+      if (at.precisa && !c){ const s = document.getElementById('ia-cli'); s?.focus(); s?.closest('.ia-cliente')?.classList.add('pisca'); setTimeout(() => s?.closest('.ia-cliente')?.classList.remove('pisca'), 1200); avisar('Escolha o cliente primeiro, no seletor lá em cima.'); break; }
+      perguntarIA(at.prompt(c.nome), { atalho:at.id, titulo:`${at.titulo}: ${c.nome}` });
+      break;
+    }
+    case 'ia-sugestao': perguntarIA(el.dataset.texto); break;
+    case 'ia-copiar': { const m = iaP.msgs[+el.dataset.i]; if (m) copiarTexto(m.conteudo, 'Resposta copiada.'); break; }
+    case 'ia-salvar': {
+      const m = iaP.msgs[+el.dataset.i]; if (!m) break;
+      const perg = [...iaP.msgs.slice(0, +el.dataset.i)].reverse().find(x => x.papel === 'usuario');
+      const titulo = (m.conteudo.match(/^#{1,4}\s+(.+)$/m)?.[1] || perg?.conteudo || 'Resposta da ANYA').replace(/\*\*/g, '').slice(0, 80);
+      api.insert('biblioteca', { tipo:'modelo', titulo, categoria:'IA', conteudo:m.conteudo }).then(() => avisar('Salvo na Biblioteca, em Modelos.')).catch(err => avisar(msgErro(err)));
+      break;
+    }
+    case 'ia-repetir': { const m = iaP.msgs.at(-1); if (m?.erro){ iaP.msgs.pop(); const p = iaP.msgs.pop(); perguntarIA(p?.conteudo || m.pergunta); } break; }
+    case 'editar-ficha': if (state.cli) modalFicha(); break;
+    case 'ia-sobre-cliente': iaP.cliente = state.cli?.cliente?.id || null; iaP.msgs = []; iaP.atual = null; abrirGavetaIA(); break;
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'ia-cli'){
+    const novo = e.target.value || null;
+    if (iaP.msgs.length && novo !== iaP.cliente){ iaP.atual = null; iaP.msgs = []; avisar('Nova conversa com o cliente escolhido.'); }
+    iaP.cliente = novo; renderIA();
+  }
+  if (e.target.id === 'ia-web'){ iaP.web = e.target.checked; }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id === 'form-ia'){ e.preventDefault(); const t = e.target.querySelector('#ia-texto'); const v = t.value; t.value = ''; perguntarIA(v); }
+  if (e.target.id === 'form-ficha'){ e.preventDefault(); salvarFicha(e.target); }
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'ia-texto' && e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); e.target.form.requestSubmit(); }
+  if (e.key === 'Escape' && iaP.gaveta) fecharGavetaIA();
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'ia-texto'){ e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight, 180) + 'px'; }
+});
+
+/* =====================================================================
+   DOCUMENTOS INTERNOS E CONTRATO (lidos pela ANYA)
+   ===================================================================== */
+Object.assign(ICONES, {
+  contrato:'<path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h3"/><circle cx="16.5" cy="17" r="2"/>',
+  recibo:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  pasta:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2.3h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  regra:'<path d="M12 3 4 6.5V12c0 4.3 3.4 7.7 8 9 4.6-1.3 8-4.7 8-9V6.5z"/><path d="m9 12 2 2 4-4"/>'
+});
+const PASTAS_DOC = [
+  ['Contrato', 'contrato', 'contrato'], ['Comprovantes', 'recibo', 'comprovante'], ['Notas fiscais', 'doc', 'nota_fiscal'],
+  ['Briefing e reuniões', 'mensagem', 'briefing'], ['Documentos do cliente', 'pasta', 'outro']
+];
+const PASTA_POR_TIPO = Object.fromEntries(PASTAS_DOC.map(([n, , t]) => [t, n]));
+const ST_DOC = { nao_lido:['Não lido',''], lendo:['Lendo…','tom-azul'], revisar:['Para revisar','tom-ambar'], lancado:['Lançado','tom-verde'], erro:['Não consegui ler','tom-vermelho'], ignorado:['Arquivado',''] };
+const ROT_TIPO_DOC = { contrato:'Contrato', comprovante:'Comprovante', nota_fiscal:'Nota fiscal', briefing:'Briefing', outro:'Documento' };
+const CAT_REGRA = { aprovacao:['Aprovação','aprovacoes'], alteracoes:['Alterações','conteudos'], atendimento:['Atendimento','mensagem'], prazos:['Prazos','agenda'], pagamento:['Pagamento','financeiro'], exclusoes:['Não incluso','x'], outros:['Outros','regra'] };
+const PERIODO = { mes:'por mês', semana:'por semana', unico:'uma vez', continuo:'contínuo' };
+const FORMATOS_SERV = ['', 'Post', 'Carrossel', 'Reels', 'Stories', 'Vídeo', 'Outro'];
+const podeLer = d => /pdf/i.test(d.tipo || '') || /\.pdf$/i.test(d.nome) || /^image\/(jpeg|png|gif|webp)$/i.test(d.tipo || '') || /^text\//.test(d.tipo || '');
+
+/* ---------- dados ---------- */
+apiDemo.enviarDocumento = async file => ({ storage_path:null, _url:URL.createObjectURL(file) });
+apiSupabase.enviarDocumento = async (file, clienteId) => {
+  const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = `${state.org.id}/interno/${clienteId}/${novoId()}.${ext}`;
+  const { error } = await sb.storage.from('arquivos').upload(path, file, { contentType:file.type || 'application/octet-stream' });
+  if (error) throw error;
+  return { storage_path:path };
+};
+apiDemo.lerDocumento = async doc => {
+  await new Promise(r => setTimeout(r, 1800));
+  const ex = extracaoDemo(doc);
+  const d = demo.documentos.find(x => x.id === doc.id);
+  Object.assign(d, { status_leitura:'revisar', tipo_doc:ex.tipo_doc, resumo:ex.resumo, extraido:ex });
+  return { ...d };
+};
+apiSupabase.lerDocumento = async doc => {
+  const { data, error } = await sb.functions.invoke('anya-ler-documento', { body:{ documento_id:doc.id } });
+  if (error) throw new Error('Não consegui falar com a função "anya-ler-documento". Confira se ela foi publicada no Supabase.');
+  if (data?.erro === 'sem_chave') throw new Error('Falta a chave da Anthropic no Supabase (ANTHROPIC_API_KEY).');
+  if (data?.erro) throw new Error(data.detalhe || 'Não consegui ler este documento.');
+  return data.documento;
+};
+apiDemo.urlDocumento = async d => d._url || null;
+apiSupabase.urlDocumento = async d => {
+  if (!d.storage_path) return null;
+  const { data, error } = await sb.storage.from('arquivos').createSignedUrl(d.storage_path, 600);
+  if (error) throw error; return data.signedUrl;
+};
+apiDemo.salvarContrato = async c => {
+  const i = demo.contratos.findIndex(x => x.cliente_id === c.cliente_id);
+  const novo = { ...(i >= 0 ? demo.contratos[i] : {}), ...c, atualizado_em:new Date().toISOString() };
+  if (i >= 0) demo.contratos[i] = novo; else demo.contratos.push(novo);
+  return { ...novo };
+};
+apiSupabase.salvarContrato = async c => {
+  const { data, error } = await sb.from('contratos').upsert({ ...c, org_id:state.org.id, atualizado_em:new Date().toISOString() }).select().single();
+  if (error) throw error; return data;
+};
+
+function extracaoDemo(doc){
+  const n = doc.nome.toLowerCase(), c = state.cli?.cliente;
+  const ano = new Date().getFullYear(), m = pad(new Date().getMonth() + 1);
+  if (/comprov|pix|recibo|pagamento/.test(n)) return { tipo_doc:'comprovante', resumo:`Comprovante de PIX de ${moeda(c?.valor_contrato || 1800)} pago por ${c?.empresa || c?.nome}.`, comprovante:{ valor:Number(c?.valor_contrato || 1800), data:dia(0), pagador:c?.empresa || c?.nome, recebedor:state.org?.nome, meio:'PIX' }, fontes:[{ campo:'valor', pagina:1, trecho:`Valor: ${moeda(c?.valor_contrato || 1800, true)}` }] };
+  if (/brief|reuni|ata/.test(n)) return { tipo_doc:'briefing', resumo:'Ata da reunião de alinhamento com objetivos e público.', briefing:{ briefing:'Quer aumentar os contratos mensais e mostrar mais o antes e depois dos serviços.', publico:'Famílias com rotina corrida e construtoras da região.', posicionamento:'Limpeza caprichada, pontual e de confiança.', restricoes:'Não mostrar o rosto dos clientes atendidos.' }, fontes:[{ campo:'publico', pagina:1, trecho:'nosso cliente ideal são famílias com pouco tempo' }] };
+  if (/contrat|proposta/.test(n)) return { tipo_doc:'contrato', resumo:`Contrato de gestão de redes sociais com ${c?.nome}, de outubro a dezembro, por ${moeda(c?.valor_contrato || 2500)} mensais.`,
+    contrato:{ partes:`${state.org?.nome} (contratada) e ${c?.empresa || c?.nome} (contratante)`, inicio:`${ano}-${m}-01`, fim:`${ano}-12-31`, valor_mensal:Number(c?.valor_contrato || 2500), dia_vencimento:10, forma_pagamento:'PIX', multa:'Rescisão antes do fim: multa de uma mensalidade.', reajuste:'Sem reajuste no período.', aviso_previo_dias:30, max_alteracoes:2, prazo_aprovacao_horas:48,
+      servicos:[{ nome:'Posts no feed', quantidade:12, periodicidade:'mes', formato:'Post' }, { nome:'Reels', quantidade:4, periodicidade:'mes', formato:'Reels' }, { nome:'Stories', quantidade:20, periodicidade:'mes', formato:'Stories' }, { nome:'Relatório mensal de resultados', quantidade:1, periodicidade:'mes' }],
+      regras:[{ categoria:'aprovacao', texto:'O cliente aprova os conteúdos em até 48 horas; sem resposta, a publicação segue o calendário.' }, { categoria:'alteracoes', texto:'Até 2 alterações por peça; a partir da 3ª, cobrança à parte.' }, { categoria:'atendimento', texto:'Atendimento de segunda a sexta, das 8h às 18h.' }, { categoria:'exclusoes', texto:'Tráfego pago e produção de vídeo em estúdio não estão inclusos.' }] },
+    fontes:[{ campo:'valor_mensal', pagina:2, trecho:`pagará mensalmente o valor de ${moeda(c?.valor_contrato || 2500, true)}` }, { campo:'max_alteracoes', pagina:3, trecho:'serão permitidas até 2 (duas) alterações por peça' }, { campo:'vigência', pagina:1, trecho:'vigência de 3 (três) meses a contar da assinatura' }] };
+  return { tipo_doc:'outro', resumo:'Documento sem contrato, comprovante ou briefing identificado.' };
+}
+function dadosDemoDocs(){
+  const ano = new Date().getFullYear(), m = pad(new Date().getMonth() + 1);
+  demo.doc_pastas = [];
+  demo.contratos = [{ cliente_id:'c1', documento_id:'dc1', partes:'Agência e Clínica Graziela Fisioterapia', inicio:`${ano}-${m}-01`, fim:`${ano}-12-31`, valor_mensal:1800, dia_vencimento:10, forma_pagamento:'PIX', multa:'Rescisão antes do fim: multa de uma mensalidade.', reajuste:'IPCA a cada 12 meses.', aviso_previo_dias:30, max_alteracoes:2, prazo_aprovacao_horas:48,
+    servicos:[{ nome:'Posts no feed', quantidade:8, periodicidade:'mes', formato:'Post' }, { nome:'Reels', quantidade:4, periodicidade:'mes', formato:'Reels' }, { nome:'Carrosséis', quantidade:2, periodicidade:'mes', formato:'Carrossel' }, { nome:'Gestão do Google Meu Negócio', periodicidade:'continuo' }],
+    regras:[{ categoria:'aprovacao', texto:'Aprovação em até 48 horas pelo portal.' }, { categoria:'alteracoes', texto:'Até 2 alterações por peça.' }, { categoria:'atendimento', texto:'Atendimento de segunda a sexta, das 8h às 18h.' }, { categoria:'exclusoes', texto:'Tráfego pago não está incluso.' }] }];
+  demo.documentos = [
+    { id:'dc1', cliente_id:'c1', pasta:'Contrato', nome:'Contrato de prestação de serviços.pdf', tipo:'application/pdf', tamanho:412000, status_leitura:'lancado', tipo_doc:'contrato', resumo:'Contrato de gestão de redes sociais, outubro a dezembro, R$ 1.800 mensais.', criado_em:dia(-25) },
+    { id:'dc2', cliente_id:'c1', pasta:'Comprovantes', nome:'Comprovante PIX setembro.jpg', tipo:'image/jpeg', tamanho:180000, status_leitura:'lancado', tipo_doc:'comprovante', resumo:'PIX de R$ 1.800,00.', criado_em:dia(-19) },
+    { id:'dc3', cliente_id:'c1', pasta:'Briefing e reuniões', nome:'Ata reunião de kickoff.pdf', tipo:'application/pdf', tamanho:96000, status_leitura:'lancado', tipo_doc:'briefing', resumo:'Objetivos, público e tom de voz.', criado_em:dia(-30) },
+    { id:'dc4', cliente_id:'c2', pasta:'Contrato', nome:'Contrato L&L 2026.pdf', tipo:'application/pdf', tamanho:388000, status_leitura:'nao_lido', criado_em:dia(-1) }
+  ];
+}
+dadosDemoDocs();
+const sairAntesDocs = sair;
+sair = async function(){ await sairAntesDocs(); dadosDemoDocs(); };
+
+/* =====================================================================
+   ABA DOCUMENTOS
+   ===================================================================== */
+async function carregarDocs(){
+  const id = state.cli.cliente.id;
+  const [docs, pastas] = await Promise.all([
+    api.list('documentos', { eq:{ cliente_id:id }, order:'criado_em', desc:true, limit:500 }),
+    api.list('doc_pastas', { eq:{ cliente_id:id }, order:'nome' }).catch(() => [])
+  ]);
+  state.cli.docs = docs; state.cli.docPastas = pastas;
+}
+function todasPastasDoc(){
+  const extras = (state.cli.docPastas || []).map(p => p.nome);
+  const usadas = [...new Set((state.cli.docs || []).map(d => d.pasta))];
+  const padrao = PASTAS_DOC.map(p => p[0]);
+  return [...padrao, ...[...new Set([...extras, ...usadas])].filter(n => !padrao.includes(n))];
+}
+const iconePasta = n => (PASTAS_DOC.find(p => p[0] === n) || [n, 'pasta'])[1];
+function abaDocumentos(){
+  if (!state.cli.docs){
+    carregarDocs().then(() => { if (state.cli?.aba === 'documentos') renderAbaAtual(); }).catch(e => { state.cli.docs = []; avisar(msgErro(e)); });
+    return `<div class="pastas">${'<div class="esq" style="height:120px;border-radius:18px"></div>'.repeat(5)}</div>`;
+  }
+  const docs = state.cli.docs, aberta = state.cli.docPasta;
+  const revisar = docs.filter(d => d.status_leitura === 'revisar');
+  if (!aberta){
+    return `<div class="nota entra">${icone('cadeado')}<span>Documentos internos: só a equipe vê, nunca aparecem no portal do cliente. Arraste um contrato, comprovante ou briefing e a ANYA lê, separa as informações e coloca cada uma no lugar certo, sempre com a sua confirmação.</span></div>
+      <label class="doc-soltar entra" id="doc-soltar" data-pasta="">
+        <span class="ds-ic">${icone('ia')}</span>
+        <span><b>Arraste qualquer documento aqui</b><small>PDF ou foto. A ANYA descobre o que é e coloca na pasta certa.</small></span>
+        <span class="btn btn-verde">Escolher arquivo</span>
+        <input type="file" id="doc-file" multiple hidden accept=".pdf,image/*,.txt,.doc,.docx,.xls,.xlsx">
+      </label>
+      ${revisar.length ? `<h2 class="sec-tit">Esperando sua revisão</h2><div class="doc-linhas">${revisar.map(linhaDoc).join('')}</div>` : ''}
+      <div class="sec-cab-docs"><h2 class="sec-tit" style="margin:0">Pastas</h2><button class="btn btn-claro" data-acao="doc-nova-pasta">${icone('mais')}Nova pasta</button></div>
+      <div class="pastas">${todasPastasDoc().map((n, i) => {
+        const l = docs.filter(d => d.pasta === n), rv = l.filter(d => d.status_leitura === 'revisar').length;
+        return `<div class="card pasta interativo entra" style="--i:${i}" data-acao="doc-abrir-pasta" data-nome="${esc(n)}" tabindex="0">
+          <span class="ic">${icone(iconePasta(n))}</span><div><b>${esc(n)}</b><small>${l.length ? `${l.length} ${l.length === 1 ? 'arquivo' : 'arquivos'}` : 'Vazia'}${rv ? ` · <span class="txt-ambar">${rv} para revisar</span>` : ''}</small></div></div>`;
+      }).join('')}</div>
+      ${docs.length ? `<h2 class="sec-tit">Recentes</h2><div class="doc-linhas">${docs.slice(0, 5).map(linhaDoc).join('')}</div>` : ''}`;
+  }
+  const lista = docs.filter(d => d.pasta === aberta);
+  return `<div class="pasta-cab entra">
+      <button class="voltar" data-acao="doc-fechar-pasta">${icone('voltar')}Documentos</button>
+      <h2>${esc(aberta)}</h2>
+    </div>
+    <label class="doc-soltar compacto entra" id="doc-soltar" data-pasta="${esc(aberta)}">
+      <span class="ds-ic">${icone(iconePasta(aberta))}</span><span><b>Enviar para ${esc(aberta)}</b><small>Arraste ou clique. A ANYA lê automaticamente.</small></span>
+      <input type="file" id="doc-file" multiple hidden accept=".pdf,image/*,.txt,.doc,.docx,.xls,.xlsx">
+    </label>
+    ${lista.length ? `<div class="doc-linhas">${lista.map(linhaDoc).join('')}</div>` : '<p class="sub" style="margin-top:16px">Nenhum documento nesta pasta.</p>'}`;
+}
+function linhaDoc(d){
+  const [st, tom] = ST_DOC[d.status_leitura] || ['', ''];
+  const img = /^image\//.test(d.tipo || '');
+  return `<div class="doc-linha entra" data-doc="${esc(d.id)}">
+    <span class="doc-ic ${img ? 'img' : ''}">${icone(img ? 'conteudos' : 'doc')}<em>${esc(extArq(d.nome))}</em></span>
+    <div class="doc-txt"><b title="${esc(d.nome)}">${esc(d.nome)}</b>
+      <small>${d.tipo_doc ? `${ROT_TIPO_DOC[d.tipo_doc] || ''} · ` : ''}${[tamanhoArq(d.tamanho), tempoRelativo(d.criado_em)].filter(Boolean).join(' · ')}</small>
+      ${d.resumo ? `<p>${esc(d.resumo)}</p>` : ''}${d.status_leitura === 'erro' && d.erro_leitura ? `<p class="txt-erro">${esc(d.erro_leitura)}</p>` : ''}</div>
+    <span class="pill ${tom}">${d.status_leitura === 'lendo' ? '<span class="giro"></span>' : ''}${st}</span>
+    <div class="doc-acoes">
+      ${d.status_leitura === 'revisar' ? `<button class="btn btn-verde btn-p" data-acao="doc-revisar" data-id="${esc(d.id)}">Revisar e lançar</button>` : ''}
+      ${['nao_lido','erro','lancado','ignorado'].includes(d.status_leitura) && podeLer(d) ? `<button class="btn btn-claro btn-p" data-acao="doc-ler" data-id="${esc(d.id)}">${icone('ia')}${d.status_leitura === 'nao_lido' ? 'Ler com a ANYA' : 'Ler de novo'}</button>` : ''}
+      <button class="btn-icone" data-acao="doc-abrir" data-id="${esc(d.id)}" title="Abrir" aria-label="Abrir">${icone('externo')}</button>
+      <select class="doc-mover" data-id="${esc(d.id)}" aria-label="Mover para pasta" title="Mover para pasta">${todasPastasDoc().map(n => `<option ${n === d.pasta ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      <button class="btn-icone" data-acao="doc-excluir" data-id="${esc(d.id)}" title="Excluir" aria-label="Excluir">${icone('lixo')}</button>
+    </div>
+  </div>`;
+}
+const acharDoc = id => state.cli?.docs?.find(d => d.id === id);
+
+async function enviarDocumentos(files, pasta){
+  const c = state.cli.cliente; const novos = [];
+  for (const f of files){
+    if (f.size > 50 * 1024 * 1024){ avisar(`${f.name} passa de 50 MB.`); continue; }
+    try {
+      const up = await api.enviarDocumento(f, c.id);
+      const d = await api.insert('documentos', { cliente_id:c.id, pasta:pasta || 'Documentos do cliente', nome:f.name, tipo:f.type || null, tamanho:f.size, storage_path:up.storage_path, status_leitura:'nao_lido', enviado_por:state.user?.id || null });
+      if (up._url) d._url = up._url;
+      d._autoPasta = !pasta;
+      state.cli.docs.unshift(d); novos.push(d);
+    } catch (e){ avisar(`${f.name}: ${msgErro(e)}`); }
+  }
+  renderAbaAtual();
+  if (!novos.length) return;
+  avisar(`${novos.length} ${novos.length === 1 ? 'documento enviado' : 'documentos enviados'}. A ANYA está lendo…`);
+  for (const d of novos) if (podeLer(d)) await lerDocumento(d, novos.length === 1);
+}
+async function lerDocumento(d, abrirDepois = true){
+  d.status_leitura = 'lendo'; d.erro_leitura = null; renderAbaAtual();
+  try {
+    const novo = await api.lerDocumento(d);
+    const auto = d._autoPasta, url = d._url;
+    Object.assign(d, novo, { _url:url });
+    if (auto && d.tipo_doc && PASTA_POR_TIPO[d.tipo_doc] && d.pasta !== PASTA_POR_TIPO[d.tipo_doc]){
+      d.pasta = PASTA_POR_TIPO[d.tipo_doc];
+      api.update('documentos', d.id, { pasta:d.pasta }).catch(() => {});
+    }
+    delete d._autoPasta;
+    renderAbaAtual();
+    if (abrirDepois && state.cli?.docs?.includes(d)) abrirRevisao(d);
+    else avisar(`Li "${d.nome}". Está esperando sua revisão.`);
+  } catch (e){
+    d.status_leitura = 'erro'; d.erro_leitura = msgErro(e); renderAbaAtual(); avisar(msgErro(e));
+  }
+}
+
+/* =====================================================================
+   FORMULÁRIO DO CONTRATO (revisão e edição)
+   ===================================================================== */
+function linhaServico(s = {}){
+  return `<div class="ct-linha" data-linha="serv">
+    <input data-k="nome" placeholder="Serviço (ex.: Posts no feed)" value="${esc(s.nome || '')}" aria-label="Serviço">
+    <input data-k="quantidade" type="number" min="0" placeholder="Qtd." value="${esc(s.quantidade ?? '')}" aria-label="Quantidade" class="ct-qtd">
+    <select data-k="periodicidade" aria-label="Período">${Object.entries(PERIODO).map(([k, l]) => `<option value="${k}" ${(s.periodicidade || 'mes') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <select data-k="formato" aria-label="Conta como" title="Se for um formato de conteúdo, o sistema conta quantos já foram feitos no mês">${FORMATOS_SERV.map(f => `<option value="${f}" ${(s.formato || '') === f ? 'selected' : ''}>${f || 'Não contar'}</option>`).join('')}</select>
+    <button type="button" class="btn-icone" data-acao="ct-rem-linha" aria-label="Remover">${icone('x')}</button>
+  </div>`;
+}
+function linhaRegra(r = {}){
+  return `<div class="ct-linha regra" data-linha="regra">
+    <select data-k="categoria" aria-label="Tipo de regra">${Object.entries(CAT_REGRA).map(([k, [l]]) => `<option value="${k}" ${(r.categoria || 'outros') === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <input data-k="texto" placeholder="Ex.: Até 2 alterações por peça" value="${esc(r.texto || '')}" aria-label="Regra">
+    <button type="button" class="btn-icone" data-acao="ct-rem-linha" aria-label="Remover">${icone('x')}</button>
+  </div>`;
+}
+function camposContratoHTML(c = {}){
+  return `<div class="campos">
+      <div class="campo"><label for="ct-ini">Início</label><input id="ct-ini" name="inicio" type="date" value="${esc(c.inicio || '')}"></div>
+      <div class="campo"><label for="ct-fim">Fim <small>(vazio = sem prazo)</small></label><input id="ct-fim" name="fim" type="date" value="${esc(c.fim || '')}"></div>
+      <div class="campo"><label for="ct-valor">Valor mensal (R$)</label><input id="ct-valor" name="valor_mensal" type="number" step="0.01" min="0" value="${esc(c.valor_mensal ?? '')}"></div>
+      <div class="campo"><label for="ct-dia">Dia do vencimento</label><input id="ct-dia" name="dia_vencimento" type="number" min="1" max="31" value="${esc(c.dia_vencimento ?? '')}"></div>
+      <div class="campo"><label for="ct-alt">Alterações por peça</label><input id="ct-alt" name="max_alteracoes" type="number" min="0" value="${esc(c.max_alteracoes ?? '')}"></div>
+      <div class="campo"><label for="ct-apr">Prazo de aprovação (horas)</label><input id="ct-apr" name="prazo_aprovacao_horas" type="number" min="0" value="${esc(c.prazo_aprovacao_horas ?? '')}"></div>
+      <div class="campo"><label for="ct-forma">Forma de pagamento</label><input id="ct-forma" name="forma_pagamento" value="${esc(c.forma_pagamento || '')}" placeholder="PIX, boleto…"></div>
+      <div class="campo"><label for="ct-aviso">Aviso prévio (dias)</label><input id="ct-aviso" name="aviso_previo_dias" type="number" min="0" value="${esc(c.aviso_previo_dias ?? '')}"></div>
+      <div class="campo largo"><label for="ct-multa">Multa e rescisão</label><input id="ct-multa" name="multa" value="${esc(c.multa || '')}"></div>
+      <div class="campo largo"><label for="ct-reaj">Reajuste</label><input id="ct-reaj" name="reajuste" value="${esc(c.reajuste || '')}"></div>
+      <div class="campo largo"><label for="ct-partes">Partes</label><input id="ct-partes" name="partes" value="${esc(c.partes || '')}"></div>
+    </div>
+    <h3 class="ct-sub">${icone('check')}Serviços contratados</h3>
+    <div id="ct-servicos">${(c.servicos || []).map(linhaServico).join('')}</div>
+    <button type="button" class="link ct-add" data-acao="ct-add-serv">${icone('mais')}Adicionar serviço</button>
+    <h3 class="ct-sub">${icone('regra')}Regras e combinados</h3>
+    <div id="ct-regras">${(c.regras || []).map(linhaRegra).join('')}</div>
+    <button type="button" class="link ct-add" data-acao="ct-add-regra">${icone('mais')}Adicionar regra</button>`;
+}
+function lerContratoForm(form){
+  const d = Object.fromEntries(new FormData(form));
+  const num = v => v === '' || v == null ? null : Number(v);
+  const linhas = tipo => [...form.querySelectorAll(`[data-linha="${tipo}"]`)].map(l => Object.fromEntries([...l.querySelectorAll('[data-k]')].map(i => [i.dataset.k, i.value.trim()])));
+  return {
+    inicio:d.inicio || null, fim:d.fim || null, valor_mensal:num(d.valor_mensal), dia_vencimento:num(d.dia_vencimento),
+    max_alteracoes:num(d.max_alteracoes), prazo_aprovacao_horas:num(d.prazo_aprovacao_horas), aviso_previo_dias:num(d.aviso_previo_dias),
+    forma_pagamento:(d.forma_pagamento || '').trim() || null, multa:(d.multa || '').trim() || null, reajuste:(d.reajuste || '').trim() || null, partes:(d.partes || '').trim() || null,
+    servicos:linhas('serv').filter(s => s.nome).map(s => ({ nome:s.nome, quantidade:s.quantidade ? Number(s.quantidade) : null, periodicidade:s.periodicidade || 'mes', formato:s.formato || null })),
+    regras:linhas('regra').filter(r => r.texto).map(r => ({ categoria:r.categoria || 'outros', texto:r.texto }))
+  };
+}
+/* meses de cobrança entre início e fim */
+function mesesCobranca(c){
+  if (!c.valor_mensal || !c.inicio) return [];
+  const dia = Math.min(c.dia_vencimento || paraData(c.inicio).getDate(), 28);
+  const ini = paraData(c.inicio), fim = c.fim ? paraData(c.fim) : null;
+  const lista = []; let a = ini.getFullYear(), m = ini.getMonth();
+  if (dia < ini.getDate()) m++;
+  for (let i = 0; i < 36; i++){
+    const d = new Date(a, m + i, dia);
+    if (fim && d > fim) break;
+    lista.push(isoDia(d));
+    if (!fim) break;
+  }
+  return lista;
+}
+
+/* =====================================================================
+   REVISÃO: o que a ANYA leu → confirmar e lançar
+   ===================================================================== */
+let revisaoAtual = null;
+function abrirRevisao(d){
+  revisaoAtual = d;
+  const ex = d.extraido || {}, tipo = d.tipo_doc || ex.tipo_doc || 'outro';
+  const fontes = (ex.fontes || []).filter(f => f.trecho);
+  let corpo = '', destinos = '';
+  if (tipo === 'contrato'){
+    const c = ex.contrato || {};
+    const meses = mesesCobranca(c);
+    corpo = camposContratoHTML(c);
+    destinos = `<label class="destino"><input type="checkbox" name="d_contrato" checked disabled><span>${icone('contrato')}<b>Salvar na aba Contrato</b><small>Vigência, valores, serviços e regras.</small></span></label>
+      <label class="destino"><input type="checkbox" name="d_mensal" ${meses.length ? 'checked' : ''}><span>${icone('financeiro')}<b>Criar as mensalidades no Financeiro</b><small id="rv-mensal">${textoMensal(c)}</small></span></label>
+      <label class="destino"><input type="checkbox" name="d_agenda" ${c.fim ? 'checked' : ''}><span>${icone('agenda')}<b>Lembrete de renovação na Agenda</b><small id="rv-agenda">${textoAgenda(c)}</small></span></label>
+      <label class="destino"><input type="checkbox" name="d_cadastro" checked><span>${icone('clientes')}<b>Atualizar valor e início no cadastro do cliente</b><small>Usado em "Gerar mensalidades" e nos relatórios.</small></span></label>`;
+  } else if (tipo === 'comprovante'){
+    const v = ex.comprovante || {};
+    corpo = `<div class="campos">
+      <div class="campo"><label for="cp-valor">Valor (R$)</label><input id="cp-valor" name="valor" type="number" step="0.01" value="${esc(v.valor ?? '')}"></div>
+      <div class="campo"><label for="cp-data">Data do pagamento</label><input id="cp-data" name="data" type="date" value="${esc(v.data || dia(0))}"></div>
+      <div class="campo"><label for="cp-pag">Quem pagou</label><input id="cp-pag" name="pagador" value="${esc(v.pagador || '')}"></div>
+      <div class="campo"><label for="cp-meio">Meio</label><input id="cp-meio" name="meio" value="${esc(v.meio || '')}"></div></div>`;
+    destinos = `<div id="rv-pag"><div class="esq" style="height:60px;border-radius:14px"></div></div>`;
+    setTimeout(() => montarOpcoesComprovante(v), 0);
+  } else if (tipo === 'briefing'){
+    const b = ex.briefing || {}, p = state.cli.perfil || {};
+    corpo = `<div class="campos">${CAMPOS_FICHA.filter(([k]) => k !== 'notas_internas').map(([k, t]) => `<div class="campo largo"><label for="bf-${k}">${t}${p[k] ? ' <small>(a ficha já tem este campo)</small>' : ''}</label><textarea id="bf-${k}" name="${k}" rows="2">${esc(b[k] || '')}</textarea></div>`).join('')}</div>`;
+    destinos = `<label class="destino"><input type="radio" name="d_ficha" value="vazios" checked><span>${icone('projetos')}<b>Completar só o que está vazio na ficha Estratégia</b><small>Mantém o que a equipe já escreveu.</small></span></label>
+      <label class="destino"><input type="radio" name="d_ficha" value="somar"><span>${icone('mais')}<b>Acrescentar ao que já existe</b><small>Junta o texto novo embaixo do atual.</small></span></label>`;
+  } else {
+    corpo = `<p class="sub">${esc(ex.resumo || d.resumo || 'Documento guardado.')}</p>${ex.nota_fiscal ? `<div class="campos"><div class="campo"><label>Número</label><input readonly value="${esc(ex.nota_fiscal.numero || '')}"></div><div class="campo"><label>Valor</label><input readonly value="${esc(ex.nota_fiscal.valor != null ? moeda(ex.nota_fiscal.valor, true) : '')}"></div></div>` : ''}`;
+    destinos = `<p class="sub" style="font-size:.86rem">Este tipo de documento fica guardado na pasta. Não há nada para lançar.</p>`;
+  }
+  abrirModal(`<form class="modal modal-revisao" id="form-revisao" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="rv-cab"><span class="rv-selo">${icone('ia')}</span><div><h2 id="mt">${tipo === 'contrato' ? 'Li o contrato. Confere antes de eu lançar?' : tipo === 'comprovante' ? 'Li o comprovante' : tipo === 'briefing' ? 'Li o briefing' : 'Li o documento'}</h2>
+      <p class="sub">${esc(d.nome)}${ex.resumo ? ` · ${esc(ex.resumo)}` : ''}</p></div>
+      <label class="rv-tipo">É um<select name="tipo_doc" data-acao-change="rv-tipo">${Object.entries(ROT_TIPO_DOC).map(([k, l]) => `<option value="${k}" ${k === tipo ? 'selected' : ''}>${l.toLowerCase()}</option>`).join('')}</select></label>
+    </div>
+    <div class="rv-corpo">${corpo}</div>
+    ${fontes.length ? `<details class="rv-fontes"><summary>${icone('busca')}De onde tirei cada informação (${fontes.length})</summary>${fontes.map(f => `<div><b>${esc(f.campo)}</b>${f.pagina ? `<span>pág. ${esc(f.pagina)}</span>` : ''}<q>${esc(f.trecho)}</q></div>`).join('')}</details>` : ''}
+    <h3 class="ct-sub">${icone('seta')}Para onde vai</h3>
+    <div class="destinos">${destinos}</div>
+    <div class="modal-rodape">
+      <button type="button" class="btn btn-fantasma" data-acao="rv-ignorar" style="margin-right:auto">Só guardar, sem lançar</button>
+      <button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Depois</button>
+      <button type="submit" class="btn btn-verde">${tipo === 'contrato' || tipo === 'comprovante' || tipo === 'briefing' ? 'Confirmar e lançar' : 'Marcar como visto'}</button>
+    </div>
+  </form>`);
+}
+function textoMensal(c){
+  const m = mesesCobranca(c);
+  if (!c.valor_mensal) return 'Preencha o valor mensal.';
+  if (!c.inicio) return 'Preencha a data de início.';
+  if (!c.fim) return `A primeira mensalidade de ${moeda(c.valor_mensal)} em ${dataCurta(m[0])}; ela se repete sozinha todo mês.`;
+  return `${m.length} ${m.length === 1 ? 'mensalidade' : 'mensalidades'} de ${moeda(c.valor_mensal)}, de ${dataCurta(m[0])} a ${dataCurta(m.at(-1))}. Meses que já têm cobrança são pulados.`;
+}
+function lembreteRenovacao(c){
+  if (!c.fim) return null;
+  const d = paraData(c.fim); d.setDate(d.getDate() - (c.aviso_previo_dias || 30));
+  return isoDia(d);
+}
+function textoAgenda(c){ const r = lembreteRenovacao(c); return r ? `Em ${dataCurta(r)}, ${c.aviso_previo_dias || 30} dias antes do fim (${dataCurta(c.fim)}).` : 'O contrato não tem data de fim.'; }
+async function montarOpcoesComprovante(v){
+  const alvo = document.getElementById('rv-pag'); if (!alvo) return;
+  let pend = [];
+  try { pend = await api.list('pagamentos', { eq:{ cliente_id:state.cli.cliente.id, tipo:'receita', status:'pendente' }, order:'vencimento' }); } catch {}
+  const valor = Number(v.valor || 0);
+  const proximos = pend.map(p => ({ ...p, _dif:Math.abs(Number(p.valor) - valor) })).sort((a, b) => a._dif - b._dif || a.vencimento.localeCompare(b.vencimento));
+  const bate = proximos.filter(p => p._dif < 1);
+  const lista = (bate.length ? bate : proximos).slice(0, 4);
+  alvo.innerHTML = `${lista.map((p, i) => `<label class="destino"><input type="radio" name="d_pag" value="${esc(p.id)}" ${i === 0 && bate.length ? 'checked' : ''}><span>${icone('check')}<b>Dar baixa: ${esc(p.servico || 'Mensalidade')} de ${dataCurta(p.vencimento)}</b><small>${moeda(p.valor, true)}${p._dif >= 1 ? ` · valor diferente do comprovante` : ' · valor confere'}</small></span></label>`).join('')}
+    <label class="destino"><input type="radio" name="d_pag" value="novo" ${!bate.length ? 'checked' : ''}><span>${icone('mais')}<b>Criar um lançamento já recebido</b><small>Quando não há cobrança aberta para este pagamento.</small></span></label>`;
+}
+async function lancarRevisao(form){
+  const d = revisaoAtual; if (!d) return;
+  const tipo = form.tipo_doc.value;
+  const b = form.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Lançando…';
+  const c = state.cli.cliente, feitos = [];
+  try {
+    if (tipo === 'contrato'){
+      const ct = lerContratoForm(form);
+      const salvo = await api.salvarContrato({ cliente_id:c.id, documento_id:d.id, ...ct });
+      state.cli.contrato = salvo; feitos.push('contrato salvo');
+      if (form.d_mensal?.checked){
+        const meses = mesesCobranca(ct);
+        const existentes = await api.list('pagamentos', { eq:{ cliente_id:c.id, tipo:'receita' } });
+        let n = 0;
+        for (const venc of meses){
+          if (existentes.some(p => p.vencimento.slice(0, 7) === venc.slice(0, 7) && p.status !== 'cancelado')) continue;
+          const p = await api.insert('pagamentos', { tipo:'receita', cliente_id:c.id, servico:c.servico || 'Mensalidade', valor:ct.valor_mensal, vencimento:venc, recorrencia:ct.fim ? 'unico' : 'mensal', status:'pendente' });
+          state.cli.pagamentos?.push(p); n++;
+        }
+        feitos.push(n ? `${n} ${n === 1 ? 'mensalidade criada' : 'mensalidades criadas'}` : 'mensalidades já existiam');
+      }
+      if (form.d_agenda?.checked && ct.fim){
+        await api.insert('eventos', { cliente_id:c.id, titulo:`Renovação do contrato: ${c.nome}`, inicio:`${lembreteRenovacao(ct)}T09:00:00`, fim:`${lembreteRenovacao(ct)}T09:30:00`, visivel_cliente:false });
+        feitos.push('lembrete na agenda');
+      }
+      if (form.d_cadastro?.checked){
+        const patch = {}; if (ct.valor_mensal) patch.valor_contrato = ct.valor_mensal; if (ct.inicio) patch.data_inicio = ct.inicio;
+        if (Object.keys(patch).length){ const s = await api.update('clientes', c.id, patch); Object.assign(c, s); const base = clientePorId(c.id); if (base) Object.assign(base, s); }
+      }
+    } else if (tipo === 'comprovante'){
+      const valor = Number(form.valor.value || 0), data = form.data.value || dia(0);
+      const escolha = form.querySelector('[name="d_pag"]:checked')?.value;
+      if (escolha && escolha !== 'novo'){
+        await api.update('pagamentos', escolha, { status:'recebido', recebido_em:data, ...(MODO_DEMO ? {} : { comprovante_id:d.id }) });
+        const p = state.cli.pagamentos?.find(x => x.id === escolha); if (p) Object.assign(p, { status:'recebido', recebido_em:data });
+        feitos.push('mensalidade marcada como recebida');
+      } else if (escolha === 'novo'){
+        const p = await api.insert('pagamentos', { tipo:'receita', cliente_id:c.id, servico:'Pagamento recebido', valor, vencimento:data, recebido_em:data, status:'recebido', recorrencia:'unico', ...(MODO_DEMO ? {} : { comprovante_id:d.id }) });
+        state.cli.pagamentos?.push(p); feitos.push('lançamento recebido criado');
+      }
+    } else if (tipo === 'briefing'){
+      const modo = form.querySelector('[name="d_ficha"]:checked')?.value || 'vazios';
+      if (state.cli.perfil === undefined){ const l = await api.list('clientes_perfil', { eq:{ cliente_id:c.id } }); state.cli.perfil = l[0] || null; }
+      const atual = state.cli.perfil || {}, patch = {};
+      CAMPOS_FICHA.forEach(([k]) => {
+        const novo = form[k]?.value?.trim(); if (!novo) return;
+        if (!atual[k]) patch[k] = novo;
+        else if (modo === 'somar' && !atual[k].includes(novo)) patch[k] = `${atual[k]}\n\n${novo}`;
+      });
+      if (Object.keys(patch).length){
+        if (MODO_DEMO){ const i = demo.clientes_perfil.findIndex(x => x.cliente_id === c.id); if (i >= 0) Object.assign(demo.clientes_perfil[i], patch); else demo.clientes_perfil.push({ cliente_id:c.id, ...patch }); state.cli.perfil = { ...atual, ...patch }; }
+        else { const { data, error } = await sb.from('clientes_perfil').upsert({ cliente_id:c.id, org_id:state.org.id, ...atual, ...patch, atualizado_em:new Date().toISOString() }).select().single(); if (error) throw error; state.cli.perfil = data; }
+        feitos.push(`${Object.keys(patch).length} ${Object.keys(patch).length === 1 ? 'campo' : 'campos'} da ficha Estratégia`);
+      } else feitos.push('a ficha já tinha essas informações');
+    }
+    const patchDoc = { status_leitura:'lancado', lancado_em:new Date().toISOString(), tipo_doc:tipo };
+    if (PASTA_POR_TIPO[tipo] && d.pasta === 'Documentos do cliente') patchDoc.pasta = PASTA_POR_TIPO[tipo];
+    await api.update('documentos', d.id, patchDoc); Object.assign(d, patchDoc);
+    fecharModal(); renderAbaAtual();
+    avisar(feitos.length ? `Pronto: ${feitos.join(', ')}.` : 'Documento marcado como visto.');
+    if (typeof atualizarBase === 'function') atualizarBase();
+  } catch (e){ avisar(msgErro(e)); b.disabled = false; b.textContent = 'Confirmar e lançar'; }
+}
+
+/* =====================================================================
+   ABA CONTRATO
+   ===================================================================== */
+function abaContrato(){
+  if (state.cli.contrato === undefined){
+    api.list('contratos', { eq:{ cliente_id:state.cli.cliente.id } })
+      .then(l => { state.cli.contrato = l[0] || null; if (state.cli?.aba === 'contrato') renderAbaAtual(); })
+      .catch(e => { state.cli.contrato = null; avisar(msgErro(e)); });
+    return `<div class="ct-grade">${'<div class="esq" style="height:180px;border-radius:20px"></div>'.repeat(3)}</div>`;
+  }
+  const c = state.cli.contrato;
+  if (!c) return `<div class="card ct-vazio entra">
+      <span class="ct-vazio-ic">${icone('contrato')}</span>
+      <h2>Nenhum contrato cadastrado</h2>
+      <p class="sub">Envie o contrato e a ANYA preenche esta aba sozinha: vigência, valores, serviços e regras. Ou preencha à mão.</p>
+      <div class="ct-vazio-bt"><button class="btn btn-verde" data-acao="ct-enviar">${icone('ia')}Enviar o contrato</button><button class="btn btn-claro" data-acao="ct-editar">Preencher à mão</button></div>
+    </div>`;
+  const hoje = dia(0);
+  let vig = '', pct = 0, tom = 'verde';
+  if (c.inicio && c.fim){
+    const tot = Math.max(1, diffDias(c.fim) - diffDias(c.inicio)), passou = -diffDias(c.inicio);
+    pct = Math.min(100, Math.max(0, Math.round(passou / tot * 100)));
+    const faltam = diffDias(c.fim);
+    vig = faltam < 0 ? `Terminou há ${-faltam} ${faltam === -1 ? 'dia' : 'dias'}` : faltam === 0 ? 'Termina hoje' : `Faltam ${faltam} ${faltam === 1 ? 'dia' : 'dias'}`;
+    tom = faltam < 0 ? 'vermelho' : faltam <= (c.aviso_previo_dias || 30) ? 'ambar' : 'verde';
+  } else vig = c.inicio ? 'Sem data de fim' : 'Datas não informadas';
+  const mesIni = hoje.slice(0, 8) + '01', mesFim = isoDia(new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0));
+  const conts = state.cli.conteudos || [];
+  const feitosNoMes = f => conts.filter(k => k.formato === f && k.data_publicacao >= mesIni && k.data_publicacao <= mesFim && !['ideia'].includes(k.status)).length;
+  const grupos = {}; (c.regras || []).forEach(r => (grupos[r.categoria] ||= []).push(r));
+  return `<div class="ct-topo entra">
+      <div><h2>Contrato</h2><p class="sub">${c.atualizado_em ? `Atualizado ${tempoRelativo(c.atualizado_em)}.` : ''}${c.documento_id ? ' Lido do documento original.' : ''}</p></div>
+      <div class="ficha-botoes">${c.documento_id ? `<button class="btn btn-claro" data-acao="ct-original">${icone('doc')}Ver original</button>` : ''}<button class="btn btn-claro" data-acao="ct-editar">${icone('config')}Editar</button></div>
+    </div>
+    <div class="ct-grade">
+      <article class="card ct-card ct-vig entra">
+        <div class="ct-vig-cab"><b>Vigência</b><span class="pill tom-${tom}">${vig}</span></div>
+        <div class="ct-datas"><span>${c.inicio ? paraData(c.inicio).toLocaleDateString('pt-BR') : '—'}</span><span>${c.fim ? paraData(c.fim).toLocaleDateString('pt-BR') : 'sem prazo'}</span></div>
+        <div class="ct-barra"><span class="tom-${tom}" style="width:${c.fim ? pct : 0}%"></span></div>
+        <div class="ct-kpis">
+          <div><small>Valor mensal</small><b>${c.valor_mensal != null ? moeda(c.valor_mensal) : '—'}</b></div>
+          <div><small>Vencimento</small><b>${c.dia_vencimento ? `Dia ${c.dia_vencimento}` : '—'}</b></div>
+          <div><small>Alterações por peça</small><b>${c.max_alteracoes ?? '—'}</b></div>
+          <div><small>Prazo de aprovação</small><b>${c.prazo_aprovacao_horas ? `${c.prazo_aprovacao_horas}h` : '—'}</b></div>
+        </div>
+      </article>
+      <article class="card ct-card entra" style="--i:1">
+        <b class="ct-tit">${icone('check')}Serviços contratados</b>
+        ${(c.servicos || []).length ? `<div class="ct-servs">${c.servicos.map(s => {
+          const conta = s.formato && s.quantidade && s.periodicidade === 'mes';
+          const feito = conta ? feitosNoMes(s.formato) : 0, p = conta ? Math.min(100, Math.round(feito / s.quantidade * 100)) : 0;
+          return `<div class="ct-serv"><div class="ct-serv-l"><span>${esc(s.nome)}</span><small>${s.quantidade ? `${s.quantidade} ${PERIODO[s.periodicidade] || ''}` : (PERIODO[s.periodicidade] || '')}</small></div>
+            ${conta ? `<div class="ct-uso"><span class="ct-uso-n ${feito > s.quantidade ? 'passou' : ''}">${feito} de ${s.quantidade} este mês</span><div class="ct-uso-b"><span class="${feito > s.quantidade ? 'passou' : ''}" style="width:${p}%"></span></div></div>` : ''}</div>`;
+        }).join('')}</div>` : '<p class="sub">Nenhum serviço informado.</p>'}
+      </article>
+      <article class="card ct-card entra" style="--i:2">
+        <b class="ct-tit">${icone('regra')}Regras e combinados</b>
+        ${Object.keys(grupos).length ? Object.entries(grupos).map(([k, l]) => `<div class="ct-regra-g"><small>${icone(CAT_REGRA[k]?.[1] || 'regra')}${CAT_REGRA[k]?.[0] || 'Outros'}</small>${l.map(r => `<p>${esc(r.texto)}</p>`).join('')}</div>`).join('') : '<p class="sub">Nenhuma regra informada.</p>'}
+      </article>
+      <article class="card ct-card entra" style="--i:3">
+        <b class="ct-tit">${icone('financeiro')}Condições</b>
+        <dl class="ct-dl">
+          ${[['Forma de pagamento', c.forma_pagamento], ['Multa e rescisão', c.multa], ['Reajuste', c.reajuste], ['Aviso prévio', c.aviso_previo_dias ? `${c.aviso_previo_dias} dias` : ''], ['Partes', c.partes]].map(([t, v]) => `<dt>${t}</dt><dd>${v ? esc(v) : '<span class="sub">—</span>'}</dd>`).join('')}
+        </dl>
+      </article>
+    </div>`;
+}
+function modalContrato(){
+  const c = state.cli.contrato || {};
+  abrirModal(`<form class="modal modal-revisao" id="form-contrato" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Contrato: ${esc(state.cli.cliente.nome)}</h2><p class="sub">Essas informações também ajudam a ANYA a responder sobre o cliente.</p>
+    <div class="rv-corpo">${camposContratoHTML(c)}</div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Salvar contrato</button></div>
+  </form>`);
+}
+async function salvarContratoForm(form){
+  const b = form.querySelector('[type=submit]'); b.disabled = true;
+  try {
+    const s = await api.salvarContrato({ cliente_id:state.cli.cliente.id, documento_id:state.cli.contrato?.documento_id || null, ...lerContratoForm(form) });
+    state.cli.contrato = s; fecharModal(); renderAbaAtual(); avisar('Contrato salvo.');
+  } catch (e){ avisar(msgErro(e)); b.disabled = false; }
+}
+
+/* =====================================================================
+   ENCAIXE
+   ===================================================================== */
+window.ABAS_EXTRA = Object.assign(window.ABAS_EXTRA || {}, { documentos:abaDocumentos, contrato:abaContrato });
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-acao]'); if (!el) return;
+  const a = el.dataset.acao, id = el.dataset.id;
+  switch (a){
+    case 'doc-abrir-pasta': state.cli.docPasta = el.dataset.nome; renderAbaAtual(); break;
+    case 'doc-fechar-pasta': state.cli.docPasta = null; renderAbaAtual(); break;
+    case 'doc-nova-pasta': {
+      const nome = (prompt('Nome da nova pasta:') || '').trim(); if (!nome) break;
+      if (todasPastasDoc().includes(nome)){ avisar('Já existe uma pasta com esse nome.'); break; }
+      try { const p = await api.insert('doc_pastas', { cliente_id:state.cli.cliente.id, nome }); state.cli.docPastas.push(p); renderAbaAtual(); avisar('Pasta criada.'); } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'doc-ler': { const d = acharDoc(id); if (d) lerDocumento(d, true); break; }
+    case 'doc-revisar': { const d = acharDoc(id); if (d) abrirRevisao(d); break; }
+    case 'doc-abrir': {
+      const d = acharDoc(id); if (!d) break;
+      try { const u = await api.urlDocumento(d); if (u) window.open(u, '_blank', 'noopener'); else avisar('No modo demonstração este documento não tem conteúdo.'); } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'doc-excluir': {
+      const d = acharDoc(id); if (!d || !confirm(`Excluir "${d.nome}"?`)) break;
+      try { await api.remove('documentos', d.id); if (!MODO_DEMO && d.storage_path) sb.storage.from('arquivos').remove([d.storage_path]).catch(() => {}); state.cli.docs = state.cli.docs.filter(x => x.id !== d.id); renderAbaAtual(); avisar('Documento excluído.'); } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'rv-ignorar': {
+      const d = revisaoAtual; if (!d) break;
+      try { await api.update('documentos', d.id, { status_leitura:'ignorado' }); d.status_leitura = 'ignorado'; fecharModal(); renderAbaAtual(); avisar('Guardado sem lançar nada.'); } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'ct-add-serv': document.getElementById('ct-servicos').insertAdjacentHTML('beforeend', linhaServico()); document.querySelector('#ct-servicos .ct-linha:last-child input')?.focus(); break;
+    case 'ct-add-regra': document.getElementById('ct-regras').insertAdjacentHTML('beforeend', linhaRegra()); document.querySelector('#ct-regras .ct-linha:last-child input')?.focus(); break;
+    case 'ct-rem-linha': el.closest('.ct-linha')?.remove(); atualizarTextosRevisao(); break;
+    case 'ct-editar': modalContrato(); break;
+    case 'ct-enviar': state.cli.docPasta = 'Contrato'; location.hash = `#/cliente/${state.cli.cliente.id}/documentos`; setTimeout(() => document.getElementById('doc-file')?.click(), 500); break;
+    case 'ct-original': {
+      let d = state.cli.docs?.find(x => x.id === state.cli.contrato?.documento_id);
+      if (!d){ try { d = (await api.list('documentos', { eq:{ id:state.cli.contrato.documento_id } }))[0]; } catch {} }
+      if (!d){ avisar('O documento original não foi encontrado.'); break; }
+      try { const u = await api.urlDocumento(d); if (u) window.open(u, '_blank', 'noopener'); else avisar('No modo demonstração este documento não tem conteúdo.'); } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+  }
+});
+function atualizarTextosRevisao(){
+  const f = document.getElementById('form-revisao'); if (!f || !f.querySelector('#ct-ini')) return;
+  const c = lerContratoForm(f);
+  const m = document.getElementById('rv-mensal'); if (m) m.textContent = textoMensal(c);
+  const ag = document.getElementById('rv-agenda'); if (ag) ag.textContent = textoAgenda(c);
+}
+document.addEventListener('input', e => { if (e.target.closest?.('#form-revisao')) atualizarTextosRevisao(); });
+document.addEventListener('change', async e => {
+  if (e.target.id === 'doc-file' && e.target.files.length){ const pasta = e.target.closest('#doc-soltar')?.dataset.pasta || ''; enviarDocumentos([...e.target.files], pasta); e.target.value = ''; }
+  if (e.target.matches?.('.doc-mover')){
+    const d = acharDoc(e.target.dataset.id); if (!d) return;
+    try { await api.update('documentos', d.id, { pasta:e.target.value }); d.pasta = e.target.value; renderAbaAtual(); avisar(`Movido para ${d.pasta}.`); } catch (err){ avisar(msgErro(err)); }
+  }
+  if (e.target.matches?.('[data-acao-change="rv-tipo"]') && revisaoAtual){
+    revisaoAtual.tipo_doc = e.target.value;
+    revisaoAtual.extraido = { ...(revisaoAtual.extraido || {}), tipo_doc:e.target.value };
+    abrirRevisao(revisaoAtual);
+  }
+});
+document.addEventListener('submit', e => {
+  if (e.target.id === 'form-revisao'){ e.preventDefault(); lancarRevisao(e.target); }
+  if (e.target.id === 'form-contrato'){ e.preventDefault(); salvarContratoForm(e.target); }
+});
+document.addEventListener('dragover', e => { const z = e.target.closest?.('#doc-soltar'); if (z && [...(e.dataTransfer?.types || [])].includes('Files')){ e.preventDefault(); z.classList.add('alvo'); } });
+document.addEventListener('dragleave', e => { const z = e.target.closest?.('#doc-soltar'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('alvo'); });
+document.addEventListener('drop', e => { const z = e.target.closest?.('#doc-soltar'); if (!z || !e.dataTransfer?.files?.length) return; e.preventDefault(); z.classList.remove('alvo'); enviarDocumentos([...e.dataTransfer.files], z.dataset.pasta || ''); });
+
+/* =====================================================================
+   AVISOS EM QUALQUER FORMATO
+   - na tela: cartão que aparece no canto (como o WhatsApp Web)
+   - fora da tela / app fechado: notificação do aparelho (pelo sw.js)
+   - e-mail: enviado pelo servidor a cada aviso
+   ===================================================================== */
+function popupAviso(n){
+  if (!n) return;
+  let box = document.getElementById('popups'); 
+  if (!box){ box = document.createElement('div'); box.id = 'popups'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'popup-aviso';
+  el.innerHTML = `<span class="pa-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span>
+    <span class="pa-txt"><b>${esc(n.titulo || 'Novo aviso')}</b>${n.texto ? `<small>${esc(n.texto)}</small>` : ''}</span>
+    <span class="pa-x" aria-label="Fechar">×</span>`;
+  const fechar = () => { el.classList.add('saindo'); setTimeout(() => el.remove(), 300); };
+  el.addEventListener('click', ev => { if (!ev.target.closest('.pa-x') && n.link) location.hash = n.link.replace(/^.*#/, '#'); fechar(); });
+  box.prepend(el);
+  while (box.children.length > 3) box.lastChild.remove();
+  setTimeout(fechar, 8000);
+  try { if (document.hasFocus()) new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=').play().catch(() => {}); } catch {}
+  try { navigator.vibrate?.(60); } catch {}
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data?.tipo === 'aviso') popupAviso(e.data); });
+
+/* Pergunta automática para ativar os avisos neste aparelho */
+function perguntarAvisos(){
+  if (MODO_DEMO || document.getElementById('pede-aviso')) return;
+  let ultima = 0; try { ultima = +localStorage.getItem('anya-pede-aviso') || 0; } catch {}
+  if (Date.now() - ultima < 3 * 864e5) return;
+  statusNotificacoes().then(st => {
+    if (st !== 'inativo' && st !== 'ios') return;
+    const el = document.createElement('div'); el.id = 'pede-aviso'; el.className = 'pede-aviso';
+    el.innerHTML = `<span class="pa-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span>
+      <div><b>Receber avisos neste aparelho?</b><small>Aparecem como notificação, igual ao WhatsApp, mesmo com a tela fechada. Também chegam por e-mail.</small>
+      <div class="pede-bt"><button class="btn btn-verde" data-acao="pede-sim">Ativar</button><button class="btn btn-fantasma" data-acao="pede-nao">Agora não</button></div></div>`;
+    document.body.appendChild(el);
+  });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-acao]')?.dataset.acao;
+  if (a === 'pede-sim' || a === 'pede-nao'){
+    try { localStorage.setItem('anya-pede-aviso', String(Date.now())); } catch {}
+    document.getElementById('pede-aviso')?.remove();
+    if (a === 'pede-sim') ativarNotificacoes();
+  }
+});
+
+window.perguntarAvisos = perguntarAvisos;
 iniciar();
 </script>
 

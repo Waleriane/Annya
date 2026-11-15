@@ -1,5 +1,5 @@
 /* ANYA — motor do app (funciona offline e recebe notificações) */
-const VERSAO = 'anya-v1';
+const VERSAO = 'anya-v4';
 const BASICO = ['./', './index.html', './anya-portal.html', './anya-192.png', './portal-192.png', './selo-notificacao.png'];
 
 self.addEventListener('install', e => {
@@ -29,13 +29,20 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { titulo:'ANYA', texto:e.data && e.data.text() }; }
   const portal = String(d.url || '').includes('portal');
-  e.waitUntil(self.registration.showNotification(d.titulo || 'ANYA', {
+  e.waitUntil(self.clients.matchAll({ type:'window', includeUncontrolled:true }).then(lista => {
+    // se a pessoa está com o sistema aberto e olhando para ele, mostra o cartão dentro da tela
+    const olhando = lista.filter(c => c.focused || c.visibilityState === 'visible');
+    if (olhando.some(c => c.focused)){ olhando.forEach(c => c.postMessage({ tipo:'aviso-recebido' })); return; }
+    return self.registration.showNotification(d.titulo || 'ANYA', {
     body:d.texto || '',
     icon:portal ? './portal-192.png' : './anya-192.png',
     badge:'./selo-notificacao.png',
     tag:d.tag || undefined,
     data:{ url:d.url || './' },
-    vibrate:[80, 40, 80]
+    vibrate:[80, 40, 80],
+    renotify:!!d.tag,
+    requireInteraction:false
+  });
   }));
 });
 

@@ -344,6 +344,30 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 .lateral-app{margin-top:auto;padding:0 6px 8px}
 .lateral-app + .sair{margin-top:0}
+#popups{position:fixed;top:16px;right:16px;z-index:120;display:flex;flex-direction:column;gap:10px;width:min(370px,calc(100% - 32px));pointer-events:none}
+.popup-aviso{pointer-events:auto;display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 14px;border:none;border-radius:18px;background:#fff;text-align:left;cursor:pointer;box-shadow:0 22px 50px -18px rgba(23,26,25,.45),0 0 0 1px rgba(23,26,25,.06);animation:paEntra .45s cubic-bezier(.2,.8,.2,1) both;font:inherit;color:inherit}
+.popup-aviso.saindo{animation:paSai .3s ease forwards}
+@keyframes paEntra{from{opacity:0;transform:translateX(30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes paSai{to{opacity:0;transform:translateX(30px)}}
+.pa-ic{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;background:#0F766E;color:#fff}
+.pa-ic .i{width:19px;height:19px}
+.pa-txt{flex:1;min-width:0}
+.pa-txt b{display:block;font-size:.9rem;font-weight:600}
+.pa-txt small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.82rem;color:#4B5250;margin-top:2px}
+.pa-x{color:#8B9290;font-size:1.2rem;line-height:1;padding:0 2px}
+.pede-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:110;display:flex;gap:14px;width:min(460px,calc(100% - 24px));padding:16px 18px;border-radius:20px;background:#fff;box-shadow:0 30px 70px -24px rgba(23,26,25,.5),0 0 0 1px rgba(23,26,25,.06);animation:paSobe .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes paSobe{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+.pede-aviso b{display:block;font-weight:600}
+.pede-aviso small{display:block;font-size:.84rem;color:#4B5250;margin-top:2px}
+.pede-bt{display:flex;gap:8px;margin-top:12px}
+.pede-bt .btn{height:40px}
+@media (max-width:900px){#popups{top:10px;right:12px;left:12px;width:auto}.pede-aviso{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+.marca-login{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.marca-login img,.ml-ini{width:48px;height:48px;border-radius:14px;object-fit:contain;background:#fff;box-shadow:var(--sombra)}
+.ml-ini{display:grid;place-items:center;background:var(--verde);color:#fff;font-weight:700}
+.marca-login b{display:block;font-size:1.05rem}
+.marca-login small{display:block;color:var(--cinza);font-size:.8rem}
 </style>
 </head>
 <body>
@@ -361,6 +385,7 @@ const CONFIG = {
   AGENCIA_URL: './'   // endereço do sistema da agência (botão "Sou da agência")
 };
 const MODO_DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY;
+const ORG_LINK = (() => { const q = new URLSearchParams(location.search).get('ag'); try { if (q) localStorage.setItem('anya-ag', q); return q || localStorage.getItem('anya-ag'); } catch { return q; } })();
 const VEIO_RECUPERAR = /type=recovery/.test(location.hash + location.search);
 const sb = MODO_DEMO ? null : window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
 
@@ -575,6 +600,12 @@ const state = { tela:'carregando', user:null, d:null, modoLogin:'entrar', erro:'
 
 async function iniciar(){
   if (MODO_DEMO){ state.tela = 'login'; render(); return; }
+  sb.rpc('agencia_publica', { p_org:ORG_LINK || null }).then(({ data }) => {
+    const ag = Array.isArray(data) ? data[0] : data; if (!ag) return;
+    state.agPub = ag;
+    if (ag.logo_path) sb.storage.from('arquivos').createSignedUrl(ag.logo_path, 3600).then(r => { if (r.data?.signedUrl){ state.agPub.logo = r.data.signedUrl; if (state.tela === 'login') render(); } }).catch(() => {});
+    if (state.tela === 'login') render();
+  }).catch(() => {});
   const { data:{ session } } = await sb.auth.getSession();
   if (VEIO_RECUPERAR && session){ state.user = session.user; state.tela = 'nova-senha'; render(); }
   else await aoSessao(session);
@@ -592,16 +623,28 @@ async function aoSessao(s){
 async function carregar(){
   try {
     state.d = await api.carregar();
-    state.tela = state.d ? 'app' : 'sem-acesso';
+    if (!state.d && !MODO_DEMO){
+      const meta = state.user?.user_metadata || {};
+      if (meta.nome){
+        try { await cadastrarCliente(meta.nome, meta.empresa, meta.telefone); state.d = await api.carregar(); }
+        catch (e){ state.erro = erroAuth(e); }
+      }
+    }
+    state.tela = state.d ? 'app' : 'completar';
+    if (state.d) setTimeout(perguntarAvisos, 2500);
     if (state.d && !MODO_DEMO && !state.canal){
       state.canal = sb.channel('pn-' + state.user.id).on('postgres_changes', { event:'INSERT', schema:'public', table:'notificacoes', filter:`user_id=eq.${state.user.id}` }, async p => {
-        avisar(p.new.titulo);
+        popupAviso(p.new);
         state.d = await api.carregar().catch(() => state.d);
         render();
       }).subscribe();
     }
   } catch (e){ state.tela = 'login'; state.erro = msgErro(e); }
   render();
+}
+async function cadastrarCliente(nome, empresa, telefone){
+  const { error } = await sb.rpc('cadastro_cliente_portal', { p_org:ORG_LINK || null, p_nome:nome || '', p_empresa:empresa || null, p_telefone:telefone || null });
+  if (error) throw error;
 }
 async function sair(){
   if (!MODO_DEMO){ if (state.canal) sb.removeChannel(state.canal); state.canal = null; await sb.auth.signOut(); }
@@ -660,8 +703,19 @@ function render(){
   if (state.tela === 'carregando'){ app.innerHTML = '<div class="carregando">Carregando…</div>'; return; }
   if (state.tela === 'login'){ app.innerHTML = telaLogin(); return; }
   if (state.tela === 'nova-senha'){ app.innerHTML = telaNovaSenha(); return; }
-  if (state.tela === 'sem-acesso'){
-    app.innerHTML = `<div class="login"><div class="login-caixa"><h1>Acesso ainda não liberado</h1><p>Seu login funcionou, mas este e-mail ainda não foi ligado a nenhum portal. Peça para a agência conferir o e-mail cadastrado para você.</p><button class="btn btn-claro" data-acao="sair">Sair</button></div></div>`;
+  if (state.tela === 'completar' || state.tela === 'sem-acesso'){
+    const meta = state.user?.user_metadata || {};
+    app.innerHTML = `<div class="login"><div class="login-caixa entra">
+      ${marcaLogin()}
+      <h1>Só mais um passo</h1><p>Conte quem é você para a gente preparar o seu portal.</p>
+      <form id="form-completar">
+        <div class="campo"><label for="c-nome">Seu nome</label><input id="c-nome" name="nome" required autocomplete="name" value="${esc(meta.nome || '')}"></div>
+        <div class="campo"><label for="c-emp">Empresa <small style="font-weight:400;color:var(--cinza)">(opcional)</small></label><input id="c-emp" name="empresa" autocomplete="organization" value="${esc(meta.empresa || '')}"></div>
+        <div class="campo"><label for="c-tel">WhatsApp</label><input id="c-tel" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(69) 99999-0000" value="${esc(meta.telefone || '')}"></div>
+        ${state.erro ? `<p class="erro">${esc(state.erro)}</p>` : ''}
+        <button class="btn btn-verde" type="submit">Entrar no portal</button>
+        <div class="troca"><button type="button" data-acao="sair">Sair</button></div>
+      </form></div></div>`;
     return;
   }
   const r = rota();
@@ -729,6 +783,11 @@ function telaNovaSenha(){
     </form>
   </div></div>`;
 }
+function marcaLogin(){
+  const ag = state.agPub;
+  if (!ag) return '<span class="ag">PORTAL DO CLIENTE</span>';
+  return `<div class="marca-login">${ag.logo ? `<img src="${esc(ag.logo)}" alt="">` : `<span class="ml-ini">${esc(iniciais(ag.nome))}</span>`}<span><b>${esc(ag.nome)}</b><small>Portal do cliente</small></span></div>`;
+}
 function telaLogin(){
   const criar = state.modoLogin === 'criar';
   if (state.modoLogin === 'recuperar') return `<div class="login"><div class="login-caixa entra">
@@ -744,18 +803,21 @@ function telaLogin(){
   </div></div>`;
   return `<div class="login"><div class="login-caixa entra">
     ${escolhaAcesso()}
-    <span class="ag">PORTAL DO CLIENTE</span>
-    <h1>${criar ? 'Primeiro acesso' : 'Bem-vinda de volta'}</h1>
-    <p>${criar ? 'Use o e-mail que você passou para a agência e crie sua senha.' : 'Entre para aprovar conteúdos, ver arquivos e falar com a agência.'}</p>
+    ${MODO_DEMO ? '<span class="ag">PORTAL DO CLIENTE</span>' : marcaLogin()}
+    <h1>${criar ? 'Criar minha conta' : 'Bem-vinda de volta'}</h1>
+    <p>${criar ? 'Leva menos de um minuto. Depois é só entrar para aprovar conteúdos e falar com a agência.' : 'Entre para aprovar conteúdos, ver arquivos e falar com a agência.'}</p>
     ${MODO_DEMO ? `<div class="aviso">Modo demonstração: você vai ver o portal como a cliente Dra. Graziela.</div><button class="btn btn-verde" data-acao="entrar-demo">Entrar na demonstração</button>` : `
     <form id="form-login">
       ${state.aguardaConfirmacao && !criar ? `<div class="aviso" style="margin:0">Senha criada! Enviamos um link de confirmação para <b>${esc(state.emailDigitado)}</b>. Clique nele e depois entre aqui. Confira também o spam.</div>` : ''}
+      ${criar ? `<div class="campo"><label for="l-nome">Seu nome</label><input id="l-nome" name="nome" required autocomplete="name"></div>
+      <div class="campo"><label for="l-emp">Empresa <small style="font-weight:400;color:var(--cinza)">(opcional)</small></label><input id="l-emp" name="empresa" autocomplete="organization"></div>
+      <div class="campo"><label for="l-tel">WhatsApp</label><input id="l-tel" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(69) 99999-0000"></div>` : ''}
       <div class="campo"><label for="l-email">E-mail</label><input id="l-email" name="email" type="email" required autocomplete="email" value="${esc(state.emailDigitado || '')}"></div>
       ${campoSenha('l-senha', 'senha', criar ? 'Crie uma senha' : 'Senha', criar ? 'new-password' : 'current-password', criar ? '' : '<button type="button" class="esqueci" data-acao="esqueci-senha">Esqueci minha senha</button>')}
       ${state.erro ? `<p class="erro">${esc(state.erro)}</p>` : ''}
-      <button class="btn btn-verde" type="submit">${criar ? 'Criar senha e entrar' : 'Entrar'}</button>
+      <button class="btn btn-verde" type="submit">${criar ? 'Criar conta e entrar' : 'Entrar'}</button>
       ${!criar && (state.aguardaConfirmacao || /confirmad/.test(state.erro || '')) ? `<div class="troca"><button type="button" data-acao="reenviar-confirmacao">Reenviar confirmação</button></div>` : ''}
-      <div class="troca"><button type="button" data-acao="trocar-login">${criar ? 'Já tenho senha' : 'Primeiro acesso? Criar senha'}</button></div>
+      <div class="troca"><button type="button" data-acao="trocar-login">${criar ? 'Já tenho conta' : 'Ainda não tenho conta? Criar conta'}</button></div>
     </form>`}
   </div></div>`;
 }
@@ -1017,12 +1079,22 @@ document.addEventListener('submit', async e => {
     try {
       if (state.modoLogin === 'entrar'){ const { error } = await sb.auth.signInWithPassword({ email:d.email.trim(), password:d.senha }); if (error) throw error; }
       else {
-        const { data, error } = await sb.auth.signUp({ email:d.email.trim(), password:d.senha, options:{ emailRedirectTo:location.origin + location.pathname } });
+        const { data, error } = await sb.auth.signUp({ email:d.email.trim(), password:d.senha, options:{ emailRedirectTo:location.origin + location.pathname + (ORG_LINK ? '?ag=' + ORG_LINK : ''), data:{ nome:(d.nome || '').trim(), empresa:(d.empresa || '').trim(), telefone:(d.telefone || '').trim(), portal:true } } });
         if (error) throw error;
         if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('already registered');
         if (!data.session){ state.modoLogin = 'entrar'; state.emailDigitado = d.email.trim(); state.aguardaConfirmacao = true; render(); return; }
       }
     } catch (err){ state.emailDigitado = d.email?.trim() || ''; state.erro = erroAuth(err); render(); }
+    return;
+  }
+  if (f.id === 'form-completar'){
+    const d = Object.fromEntries(new FormData(f)); b.disabled = true; state.erro = '';
+    try {
+      await sb.auth.updateUser({ data:{ nome:d.nome.trim(), empresa:d.empresa.trim(), telefone:d.telefone.trim() } }).catch(() => {});
+      await cadastrarCliente(d.nome.trim(), d.empresa.trim(), d.telefone.trim());
+      state.tela = 'carregando'; render(); await carregar();
+      if (state.d) avisar('Bem-vinda! Seu portal está pronto.');
+    } catch (err){ state.erro = erroAuth(err); render(); }
     return;
   }
   if (f.id === 'form-recuperar'){
@@ -1068,6 +1140,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') fecharModal();
   if (e.key === 'Enter' && !e.shiftKey && e.target.matches?.('#form-coment textarea') && window.innerWidth > 900){ e.preventDefault(); e.target.form.requestSubmit(); }
 });
+document.addEventListener('input', e => { if (e.target.name === 'telefone'){ const d = e.target.value.replace(/\D/g, '').slice(0, 11); e.target.value = d.length <= 2 ? d : d.length <= 6 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d.length <= 10 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}` : `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`; } });
 document.addEventListener('change', e => { if (e.target.id === 'inp-arq' && e.target.files.length) enviarArquivos([...e.target.files]); });
 document.addEventListener('dragover', e => { const z = e.target.closest?.('#enviar-arq'); if (z){ e.preventDefault(); z.classList.add('alvo'); } });
 document.addEventListener('dragleave', e => { const z = e.target.closest?.('#enviar-arq'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('alvo'); });
@@ -1185,6 +1258,54 @@ render = function(){
 };
 const sairAntesApp = sair;
 sair = async function(){ await desligarPushDoAparelho(); contadorNoIcone(0); await sairAntesApp(); };
+
+/* =====================================================================
+   AVISOS EM QUALQUER FORMATO
+   - na tela: cartão que aparece no canto (como o WhatsApp Web)
+   - fora da tela / app fechado: notificação do aparelho (pelo sw.js)
+   - e-mail: enviado pelo servidor a cada aviso
+   ===================================================================== */
+function popupAviso(n){
+  if (!n) return;
+  let box = document.getElementById('popups'); 
+  if (!box){ box = document.createElement('div'); box.id = 'popups'; box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'popup-aviso';
+  el.innerHTML = `<span class="pa-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span>
+    <span class="pa-txt"><b>${esc(n.titulo || 'Novo aviso')}</b>${n.texto ? `<small>${esc(n.texto)}</small>` : ''}</span>
+    <span class="pa-x" aria-label="Fechar">×</span>`;
+  const fechar = () => { el.classList.add('saindo'); setTimeout(() => el.remove(), 300); };
+  el.addEventListener('click', ev => { if (!ev.target.closest('.pa-x') && n.link) location.hash = n.link.replace(/^.*#/, '#'); fechar(); });
+  box.prepend(el);
+  while (box.children.length > 3) box.lastChild.remove();
+  setTimeout(fechar, 8000);
+  try { if (document.hasFocus()) new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=').play().catch(() => {}); } catch {}
+  try { navigator.vibrate?.(60); } catch {}
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data?.tipo === 'aviso') popupAviso(e.data); });
+
+/* Pergunta automática para ativar os avisos neste aparelho */
+function perguntarAvisos(){
+  if (MODO_DEMO || document.getElementById('pede-aviso')) return;
+  let ultima = 0; try { ultima = +localStorage.getItem('anya-pede-aviso') || 0; } catch {}
+  if (Date.now() - ultima < 3 * 864e5) return;
+  statusNotificacoes().then(st => {
+    if (st !== 'inativo' && st !== 'ios') return;
+    const el = document.createElement('div'); el.id = 'pede-aviso'; el.className = 'pede-aviso';
+    el.innerHTML = `<span class="pa-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span>
+      <div><b>Receber avisos neste aparelho?</b><small>Aparecem como notificação, igual ao WhatsApp, mesmo com a tela fechada. Também chegam por e-mail.</small>
+      <div class="pede-bt"><button class="btn btn-verde" data-acao="pede-sim">Ativar</button><button class="btn btn-fantasma" data-acao="pede-nao">Agora não</button></div></div>`;
+    document.body.appendChild(el);
+  });
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-acao]')?.dataset.acao;
+  if (a === 'pede-sim' || a === 'pede-nao'){
+    try { localStorage.setItem('anya-pede-aviso', String(Date.now())); } catch {}
+    document.getElementById('pede-aviso')?.remove();
+    if (a === 'pede-sim') ativarNotificacoes();
+  }
+});
 
 iniciar();
 </script>
