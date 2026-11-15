@@ -368,6 +368,105 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ml-ini{display:grid;place-items:center;background:var(--verde);color:#fff;font-weight:700}
 .marca-login b{display:block;font-size:1.05rem}
 .marca-login small{display:block;color:var(--cinza);font-size:.8rem}
+
+/* ================================================================
+   FEED DO INSTAGRAM
+   ================================================================ */
+.fd-layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:28px;align-items:start}
+.fd-celular{position:sticky;top:90px;padding:12px;border-radius:52px;background:#171A19;box-shadow:0 40px 80px -40px rgba(23,26,25,.6),inset 0 0 0 2px #2d3230}
+.fd-tela{position:relative;height:min(760px,calc(100vh - 140px));overflow-y:auto;overflow-x:hidden;border-radius:40px;background:#fff;color:#0f1419;font-family:-apple-system,'Segoe UI',Inter,Roboto,sans-serif;scrollbar-width:none;transition:box-shadow .2s}
+.fd-tela::-webkit-scrollbar{display:none}
+.fd-tela.alvo{box-shadow:inset 0 0 0 3px var(--verde)}
+.fd-barra{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px 16px 10px;background:#fff;font-weight:700;font-size:1.05rem}
+.fd-barra-ic{display:flex;gap:14px}
+.fd-barra-ic .i{width:22px;height:22px;stroke-width:1.9}
+.fd-perfil{display:flex;align-items:center;gap:18px;padding:6px 16px 10px}
+.fd-foto{width:84px;height:84px;flex:none;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#F58529,#DD2A7B,#8134AF,#515BD4,#F58529)}
+.fd-foto>*{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;background:color-mix(in srgb,var(--cor,#0F766E) 15%,#fff);color:var(--cor,#0F766E);font-weight:700;font-size:1.3rem}
+.fd-nums{flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.fd-nums b{display:block;font-size:1.05rem;font-weight:700}
+.fd-nums small{font-size:.8rem;color:#3b3f44}
+.fd-bio{padding:0 16px;font-size:.86rem;line-height:1.35}
+.fd-bio b{font-weight:600}
+.fd-bio p{white-space:pre-line;margin-top:2px}
+.vazio-bio{color:#8B9290;cursor:pointer}
+.fd-botoes{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 16px}
+.fd-botoes span{display:grid;place-items:center;height:32px;border-radius:9px;background:#EFEFEF;font-size:.84rem;font-weight:600}
+.fd-botoes span:first-child{background:#0095F6;color:#fff}
+.fd-abas{position:sticky;top:56px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:1px solid #efefef}
+.fd-abas span{display:grid;place-items:center;height:44px;color:#8e8e8e}
+.fd-abas span.ativa{color:#0f1419;box-shadow:inset 0 -1.5px 0 #0f1419}
+.fd-abas .i{width:22px;height:22px}
+.fd-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:40px}
+.fd-tile{position:relative;aspect-ratio:3/4;padding:0;border:none;background:#eee;overflow:hidden;cursor:pointer;container-type:inline-size;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.fd-grade.quadrado .fd-tile{aspect-ratio:1}
+.fd-tile img,.fd-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fd-tile.planejado{cursor:grab}
+.fd-tile.planejado::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(15,118,110,.0);transition:box-shadow .2s}
+.fd-tile.planejado:hover::after{box-shadow:inset 0 0 0 3px var(--verde)}
+.fd-gerada{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10cqi;background:linear-gradient(160deg,color-mix(in srgb,var(--cor) 70%,#fff),var(--cor) 55%,color-mix(in srgb,var(--cor) 55%,#000))}
+.fd-gerada b{color:#fff;font-size:max(10px,11cqi);line-height:1.1;font-weight:700;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.fd-tile.sem-arte::before{content:"Sem arte";position:absolute;top:6px;left:6px;z-index:1;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font-size:.62rem;font-weight:600}
+.fd-tipo{position:absolute;top:6px;right:6px;z-index:1;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.fd-tipo .i{width:18px;height:18px}
+.fd-info{position:absolute;left:5px;bottom:5px;z-index:1;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 10px);padding:3px 7px;border-radius:99px;background:rgba(255,255,255,.92);color:#171A19;font-size:.64rem;font-weight:600;white-space:nowrap;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.fd-info i{width:7px;height:7px;border-radius:50%;flex:none}
+.fd-pos{position:absolute;top:5px;left:5px;z-index:1;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:var(--verde);color:#fff;font-size:.66rem;font-weight:700}
+.fd-tile.sem-arte .fd-pos{top:26px}
+.fd-layout.limpa .fd-info,.fd-layout.limpa .fd-pos,.fd-layout.limpa .fd-tile.sem-arte::before{display:none}
+.fd-layout.limpa .fd-tile.planejado:hover::after{box-shadow:none}
+.fd-fantasma{opacity:.35}
+.fd-escolhido{transform:scale(.96)}
+.fd-arrastando{opacity:.95;transform:rotate(2deg)}
+.fd-vazio{grid-column:1/-1;padding:60px 20px;text-align:center;color:#8e8e8e;font-size:.9rem}
+.fd-lado{display:flex;flex-direction:column;gap:16px;min-width:0}
+.fd-card{padding:22px;border-radius:22px}
+.fd-card h2{font-size:1.15rem}
+.fd-card>.sub{font-size:.88rem;margin:4px 0 16px}
+.fd-resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.fd-resumo>div{padding:12px;border-radius:14px;background:var(--fundo)}
+.fd-resumo b{display:block;font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.fd-resumo small{font-size:.74rem;color:var(--texto-2)}
+.fd-resumo .alerta{background:#FBE5E2}
+.fd-resumo .alerta b{color:var(--vermelho)}
+.fd-enviar{width:100%;height:50px}
+.fd-enviar:disabled{opacity:.5;cursor:default}
+.fd-nota{font-size:.8rem;color:var(--cinza);margin-top:10px}
+.fd-soltar{display:flex;align-items:center;gap:14px;padding:18px;border:1.5px dashed rgba(15,118,110,.35);border-radius:18px;background:rgba(15,118,110,.04);cursor:pointer;transition:border-color .2s,background .2s}
+.fd-soltar:hover,.fd-soltar.alvo{border-color:var(--verde);background:rgba(15,118,110,.08)}
+.fd-soltar>.i{width:26px;height:26px;color:var(--verde);flex:none}
+.fd-soltar b{display:block;font-weight:600}
+.fd-soltar small{font-size:.82rem;color:var(--texto-2)}
+.fd-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fd-acoes .btn{height:40px;font-size:.86rem;cursor:pointer}
+.fd-tit{display:block;font-weight:600;margin-bottom:10px}
+.fd-seg{margin-bottom:14px}
+.fd-legenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:.78rem;color:var(--texto-2)}
+.fd-legenda span{display:inline-flex;align-items:center;gap:6px}
+.fd-legenda i{width:8px;height:8px;border-radius:50%}
+@media (max-width:1000px){
+  .fd-layout{grid-template-columns:1fr}
+  .fd-celular{position:static;max-width:420px;width:100%;margin:0 auto}
+  .fd-tela{height:auto;max-height:none;overflow:visible}
+  .fd-barra,.fd-abas{position:static}
+}
+@media (max-width:600px){
+  .fd-celular{padding:0;border-radius:24px;box-shadow:var(--sombra);background:none}
+  .fd-tela{border-radius:24px}
+  .fd-resumo{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.fd-tile.futuro{cursor:pointer}
+.fd-st{position:absolute;left:5px;bottom:5px;z-index:1;padding:3px 8px;border-radius:99px;font-size:.66rem;font-weight:700;background:rgba(255,255,255,.94);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.fd-st.pend{background:#C27A05;color:#fff}
+.fd-st.ok{color:#0F766E}
+.fd-st.alt{color:#D93A2B}
+.fd-aprovar{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:18px;border-radius:20px;background:#FBF0DA;box-shadow:none}
+.fd-aprovar>div{flex:1}
+.fd-aprovar b{display:block}
+.fd-aprovar small{color:var(--texto-2);font-size:.86rem}
+.fd-celular{max-width:420px;margin:0 auto}
+@media (max-width:600px){.fd-aprovar{flex-wrap:wrap}.fd-aprovar .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -561,7 +660,7 @@ const apiSupabase = {
       q(sb.from('pagamentos').select('*').eq('cliente_id', cid).eq('tipo', 'receita').order('vencimento', { ascending:false }).limit(24)),
       q(sb.from('notificacoes').select('*').eq('user_id', uid).order('criado_em', { ascending:false }).limit(30))
     ]);
-    const paths = [...new Set([m.organizacoes?.logo_path, ...[...conteudos, ...versoes].map(x => x.midia_path)].concat(arquivos.filter(a => /^(image|video)\//.test(a.tipo || '')).map(a => a.storage_path)).filter(Boolean))];
+    const paths = [...new Set([m.organizacoes?.logo_path, cliente?.instagram_foto_path, ...[...conteudos, ...versoes].map(x => x.midia_path)].concat(arquivos.filter(a => /^(image|video)\//.test(a.tipo || '')).map(a => a.storage_path)).filter(Boolean))];
     if (paths.length){
       const assin = await q(sb.storage.from('arquivos').createSignedUrls(paths, 3600));
       assin.forEach(x => { if (x.signedUrl) midias[x.path] = x.signedUrl; });
@@ -696,7 +795,7 @@ function thread(conteudoId){
 /* =====================================================================
    TELAS
    ===================================================================== */
-const MENU = [['inicio','Início','inicio'],['aprovacoes','Aprovações','aprovacoes'],['conteudos','Conteúdos','conteudos'],['arquivos','Arquivos','arquivos'],['insights','Insights','insights'],['mensagens','Mensagens','mensagens'],['agenda','Agenda','agenda'],['financeiro','Financeiro','financeiro']];
+const MENU = [['inicio','Início','inicio'],['aprovacoes','Aprovações','aprovacoes'],['feed','Feed','grade'],['conteudos','Conteúdos','conteudos'],['arquivos','Arquivos','arquivos'],['insights','Insights','insights'],['mensagens','Mensagens','mensagens'],['agenda','Agenda','agenda'],['financeiro','Financeiro','financeiro']];
 
 function render(){
   const app = document.getElementById('app');
@@ -721,7 +820,7 @@ function render(){
   const r = rota();
   const pagina = r.pagina === 'aprovar' ? 'aprovacoes' : r.pagina;
   const n = pendentes().length, nn = state.d.notificacoes.filter(x => !x.lida).length;
-  const corpo = ({ inicio:telaInicio, aprovacoes:telaAprovacoes, aprovar:() => telaAprovar(r.id), conteudos:telaConteudos, arquivos:telaArquivos, insights:telaInsights, mensagens:telaMensagens, agenda:telaAgenda, financeiro:telaFinanceiro }[r.pagina] || telaInicio)();
+  const corpo = ({ inicio:telaInicio, aprovacoes:telaAprovacoes, aprovar:() => telaAprovar(r.id), feed:() => telaFeed(), conteudos:telaConteudos, arquivos:telaArquivos, insights:telaInsights, mensagens:telaMensagens, agenda:telaAgenda, financeiro:telaFinanceiro }[r.pagina] || telaInicio)();
   app.innerHTML = `<div class="app">
     <aside class="lateral">
       <div class="marca">${urlDe({ midia_path:state.d.org?.logo_path }) ? `<img class="marca-logo" src="${esc(urlDe({ midia_path:state.d.org.logo_path }))}" alt="">` : ''}<b>${esc(state.d.org?.nome || 'Portal')}</b><small>Portal de ${esc(state.d.cliente.nome)}</small></div>
@@ -741,8 +840,8 @@ function render(){
       <main class="pagina" id="main">${corpo}</main>
     </div>
     <nav class="nav-mob" aria-label="Menu">
-      ${[['inicio','Início','inicio'],['aprovacoes','Aprovar','aprovacoes'],['arquivos','Arquivos','arquivos'],['mensagens','Mensagens','mensagens']].map(([k, l, ic]) => `<a href="#/${k}" class="${pagina === k ? 'ativo' : ''}">${icone(ic)}${l}${k === 'aprovacoes' && n ? `<span class="qtd">${n}</span>` : ''}</a>`).join('')}
-      <button data-acao="mais" class="${['conteudos','insights','agenda','financeiro'].includes(pagina) ? 'ativo' : ''}">${icone('mais')}Mais</button>
+      ${[['inicio','Início','inicio'],['aprovacoes','Aprovar','aprovacoes'],['feed','Feed','grade'],['mensagens','Mensagens','mensagens']].map(([k, l, ic]) => `<a href="#/${k}" class="${pagina === k ? 'ativo' : ''}">${icone(ic)}${l}${k === 'aprovacoes' && n ? `<span class="qtd">${n}</span>` : ''}</a>`).join('')}
+      <button data-acao="mais" class="${['conteudos','arquivos','insights','agenda','financeiro'].includes(pagina) ? 'ativo' : ''}">${icone('mais')}Mais</button>
     </nav>
   </div>`;
 }
@@ -1062,7 +1161,7 @@ document.addEventListener('click', async e => {
     }
     case 'mais':
       modal(`<div class="modal folha" role="dialog" aria-modal="true" aria-label="Mais opções">
-        ${[['conteudos','Conteúdos','conteudos'],['insights','Insights','insights'],['agenda','Agenda','agenda'],['financeiro','Financeiro','financeiro']].map(([k, l, ic]) => `<a href="#/${k}" data-acao="fechar-modal">${icone(ic)}${l}</a>`).join('')}
+        ${[['conteudos','Conteúdos','conteudos'],['arquivos','Arquivos','arquivos'],['insights','Insights','insights'],['agenda','Agenda','agenda'],['financeiro','Financeiro','financeiro']].map(([k, l, ic]) => `<a href="#/${k}" data-acao="fechar-modal">${icone(ic)}${l}</a>`).join('')}
         <button data-acao="instalar-app" data-app-instalar hidden>${icone('baixar')}Instalar app</button>
         <button data-acao="ativar-notificacoes" data-app-notif hidden>${icone('sino')}Ativar notificações</button>
         <button data-acao="sair">${icone('sair')}Sair</button>
@@ -1306,6 +1405,84 @@ document.addEventListener('click', e => {
     if (a === 'pede-sim') ativarNotificacoes();
   }
 });
+
+/* =====================================================================
+   FEED (portal do cliente): ver o feed montado e aprovar
+   ===================================================================== */
+Object.assign(ICONES, {
+  grade:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>',
+  reels:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M3.5 8.5h17M8 3.5l3 5M13.5 3.5l3 5"/><path d="M10.2 12v5l4.3-2.5z" fill="currentColor" stroke="none"/>',
+  carrossel:'<rect x="7.5" y="7.5" width="12" height="12" rx="2"/><path d="M4.5 16V6.5a2 2 0 0 1 2-2H16"/>',
+  marcado:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h10"/>'
+});
+function ordenarFeedPortal(l){
+  return [...l].sort((a, b) => {
+    const A = a.data_publicacao ? 0 : 1, B = b.data_publicacao ? 0 : 1;
+    if (A !== B) return B - A;
+    if ((a.data_publicacao || '') !== (b.data_publicacao || '')) return (a.data_publicacao || '') < (b.data_publicacao || '') ? 1 : -1;
+    return (Number(b.ordem) || 0) - (Number(a.ordem) || 0);
+  });
+}
+function telaFeed(){
+  const d = state.d, c = d.cliente;
+  const lista = d.conteudos.filter(k => k.formato !== 'Stories');
+  const futuros = ordenarFeedPortal(lista.filter(k => k.status !== 'publicado'));
+  const publicados = ordenarFeedPortal(lista.filter(k => k.status === 'publicado'));
+  const pend = futuros.filter(k => k.status === 'aguardando_cliente');
+  const usuario = (c.instagram_usuario || c.nome || 'perfil').replace(/^@/, '').toLowerCase().replace(/\s+/g, '');
+  const foto = c.instagram_foto_path ? midias[c.instagram_foto_path] : c._instagram_foto;
+  const tile = (k, futuro) => {
+    const v = versaoAtual(k), fonte = v && (v.midia_path || v.midia_url) ? v : k;
+    const url = urlDe(fonte), video = url && (fonte.midia_tipo || k.midia_tipo) === 'video';
+    const midia = video ? `<video src="${esc(url)}#t=0.1" muted playsinline preload="metadata"></video>` : url ? `<img src="${esc(url)}" alt="" loading="lazy">` : `<span class="fd-gerada" style="--cor:${esc(c.cor || '#0F766E')}"><b>${esc(k.titulo)}</b></span>`;
+    const tipo = k.formato === 'Carrossel' ? icone('carrossel') : (k.formato === 'Reels' || k.formato === 'Vídeo' || video) ? icone('reels') : '';
+    const st = k.status === 'aguardando_cliente' ? ['Aprovar', 'pend'] : k.status === 'aprovado' ? ['Aprovado', 'ok'] : k.status === 'alteracao_solicitada' ? ['Em ajuste', 'alt'] : null;
+    const quando = k.data_publicacao ? paraData(k.data_publicacao).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' }) : '';
+    return `<a class="fd-tile ${futuro ? 'futuro' : ''}" href="#/aprovar/${esc(k.id)}" title="${esc(k.titulo)}">${midia}${tipo ? `<span class="fd-tipo">${tipo}</span>` : ''}${futuro && st ? `<span class="fd-st ${st[1]}">${st[0]}${quando ? ` · ${quando}` : ''}</span>` : ''}</a>`;
+  };
+  return `<h1 class="entra" style="margin:8px 0 6px">Seu feed</h1>
+    <p class="sub entra" style="margin-bottom:18px">Veja como o seu Instagram vai ficar com os próximos posts. Toque em um post para ver a legenda, comentar ou pedir ajuste.</p>
+    ${pend.length ? `<div class="card fd-aprovar entra"><div><b>${pend.length} ${pend.length === 1 ? 'post esperando' : 'posts esperando'} sua aprovação</b><small>Gostou de tudo? Aprove de uma vez.</small></div><button class="btn btn-verde" data-acao="feed-aprovar-todos">Aprovar todos</button></div>` : futuros.length ? `<div class="card tudo-ok entra" style="margin-bottom:18px"><span class="ok">${icone('check')}</span><b>Nada esperando você no feed agora.</b></div>` : ''}
+    <div class="fd-celular entra">
+      <div class="fd-tela">
+        <div class="fd-barra"><span>${esc(usuario)}</span><span class="fd-barra-ic">${icone('mais')}${icone('menu')}</span></div>
+        <div class="fd-perfil">
+          <div class="fd-foto">${foto ? `<img src="${esc(foto)}" alt="">` : `<span style="--cor:${esc(c.cor || '#0F766E')}">${esc(iniciais(c.nome))}</span>`}</div>
+          <div class="fd-nums"><div><b>${lista.length}</b><small>posts</small></div><div><b>${esc(c.instagram_seguidores || '—')}</b><small>seguidores</small></div><div><b>—</b><small>seguindo</small></div></div>
+        </div>
+        <div class="fd-bio"><b>${esc(c.instagram_nome || c.empresa || c.nome)}</b>${c.instagram_bio ? `<p>${esc(c.instagram_bio)}</p>` : ''}</div>
+        <div class="fd-botoes"><span>Seguir</span><span>Mensagem</span></div>
+        <div class="fd-abas"><span class="ativa">${icone('grade')}</span><span>${icone('reels')}</span><span>${icone('marcado')}</span></div>
+        <div class="fd-grade">${futuros.map(k => tile(k, true)).join('')}${publicados.map(k => tile(k, false)).join('')}${!lista.length ? '<div class="fd-vazio">Quando a agência montar o seu feed, ele aparece aqui.</div>' : ''}</div>
+      </div>
+    </div>`;
+}
+apiDemo.aprovarFeed = async ids => { for (const id of ids){ const k = demo.conteudos.find(x => x.id === id); if (k && k.status === 'aguardando_cliente') await apiDemo.decidir(k, versaoAtual(k), 'aprovado'); } return ids.length; };
+apiSupabase.aprovarFeed = async ids => { const { data, error } = await sb.rpc('aprovar_feed', { p_ids:ids }); if (error) throw error; return data; };
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-acao="feed-aprovar-todos"]'); if (!el) return;
+  const pend = state.d.conteudos.filter(k => k.formato !== 'Stories' && k.status === 'aguardando_cliente');
+  if (!pend.length || !confirm(`Aprovar os ${pend.length} posts do feed?`)) return;
+  el.disabled = true;
+  try {
+    await api.aprovarFeed(pend.map(k => k.id));
+    pend.forEach(k => { k.status = 'aprovado'; const v = versaoAtual(k); if (v) v.status = 'aprovada'; });
+    if (!MODO_DEMO) state.d = await api.carregar().catch(() => state.d);
+    comemorar('Feed aprovado!', 'A agência já foi avisada.', () => render());
+  } catch (err){ el.disabled = false; avisar(msgErro(err)); }
+});
+function dadosDemoFeedPortal(){
+  if (demo.conteudos.some(k => k.id === 'fd1')) return;
+  Object.assign(demo.cliente, { instagram_usuario:'drgraziela.fisio', instagram_nome:'Dra. Graziela | Fisioterapia', instagram_bio:'Fisioterapia que cuida de você 💚\nDor lombar · Postura · Reabilitação\n📍 Jaru - RO', instagram_seguidores:'4.812' });
+  const foto = (t, c1, c2) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="533" fill="url(#g)"/><circle cx="330" cy="120" r="150" fill="#fff" opacity=".14"/><text x="34" y="470" font-family="Inter,Arial" font-weight="700" font-size="40" fill="#fff">${t}</text></svg>`);
+  [['k3', 'A clínica', '#2F7F76', '#0B5B55'], ['k1', 'Alongamentos', '#14968C', '#0B5B55'], ['k2', 'Dor lombar', '#0F766E', '#2F7F76'], ['k4', 'Home office', '#C27A05', '#D9A441'], ['k9', 'Fisio x academia', '#4B5250', '#171A19']].forEach(([id, t, a, b]) => { const k = demo.conteudos.find(x => x.id === id); if (k){ k.midia_url = foto(t, a, b); k.midia_tipo = 'imagem'; } });
+  [['Dica de postura', '#2F7F76', '#0B5B55'], ['Antes e depois', '#C27A05', '#8a5303'], ['Depoimento', '#0F766E', '#14968C'], ['Mitos da coluna', '#4B5250', '#171A19'], ['Nossa equipe', '#2F7F76', '#7CC4B8'], ['Alongue-se!', '#D9A441', '#C27A05'], ['Agende já', '#0F766E', '#0B5B55']].forEach(([t, a, b], i) =>
+    demo.conteudos.push({ id:'fd' + (i + 1), numero:10 + i, titulo:t, formato:i % 3 === 1 ? 'Reels' : 'Post', status:'publicado', data_publicacao:dia(-12 - i * 3), midia_url:foto(t, a, b), midia_tipo:'imagem' }));
+}
+dadosDemoFeedPortal();
+const sairAntesFeedP = sair;
+sair = async function(){ await sairAntesFeedP(); dadosDemoFeedPortal(); };
 
 iniciar();
 </script>

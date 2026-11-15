@@ -1412,6 +1412,93 @@ details.mais .campos{margin-top:16px}
 .pede-bt{display:flex;gap:8px;margin-top:12px}
 .pede-bt .btn{height:40px}
 @media (max-width:900px){#popups{top:10px;right:12px;left:12px;width:auto}.pede-aviso{bottom:calc(84px + env(safe-area-inset-bottom))}}
+
+/* ================================================================
+   FEED DO INSTAGRAM
+   ================================================================ */
+.fd-layout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:28px;align-items:start}
+.fd-celular{position:sticky;top:90px;padding:12px;border-radius:52px;background:#171A19;box-shadow:0 40px 80px -40px rgba(23,26,25,.6),inset 0 0 0 2px #2d3230}
+.fd-tela{position:relative;height:min(760px,calc(100vh - 140px));overflow-y:auto;overflow-x:hidden;border-radius:40px;background:#fff;color:#0f1419;font-family:-apple-system,'Segoe UI',Inter,Roboto,sans-serif;scrollbar-width:none;transition:box-shadow .2s}
+.fd-tela::-webkit-scrollbar{display:none}
+.fd-tela.alvo{box-shadow:inset 0 0 0 3px var(--verde)}
+.fd-barra{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px 16px 10px;background:#fff;font-weight:700;font-size:1.05rem}
+.fd-barra-ic{display:flex;gap:14px}
+.fd-barra-ic .i{width:22px;height:22px;stroke-width:1.9}
+.fd-perfil{display:flex;align-items:center;gap:18px;padding:6px 16px 10px}
+.fd-foto{width:84px;height:84px;flex:none;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#F58529,#DD2A7B,#8134AF,#515BD4,#F58529)}
+.fd-foto>*{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;object-fit:cover;background:color-mix(in srgb,var(--cor,#0F766E) 15%,#fff);color:var(--cor,#0F766E);font-weight:700;font-size:1.3rem}
+.fd-nums{flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.fd-nums b{display:block;font-size:1.05rem;font-weight:700}
+.fd-nums small{font-size:.8rem;color:#3b3f44}
+.fd-bio{padding:0 16px;font-size:.86rem;line-height:1.35}
+.fd-bio b{font-weight:600}
+.fd-bio p{white-space:pre-line;margin-top:2px}
+.vazio-bio{color:#8B9290;cursor:pointer}
+.fd-botoes{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 16px}
+.fd-botoes span{display:grid;place-items:center;height:32px;border-radius:9px;background:#EFEFEF;font-size:.84rem;font-weight:600}
+.fd-botoes span:first-child{background:#0095F6;color:#fff}
+.fd-abas{position:sticky;top:56px;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-bottom:1px solid #efefef}
+.fd-abas span{display:grid;place-items:center;height:44px;color:#8e8e8e}
+.fd-abas span.ativa{color:#0f1419;box-shadow:inset 0 -1.5px 0 #0f1419}
+.fd-abas .i{width:22px;height:22px}
+.fd-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:40px}
+.fd-tile{position:relative;aspect-ratio:3/4;padding:0;border:none;background:#eee;overflow:hidden;cursor:pointer;container-type:inline-size;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.fd-grade.quadrado .fd-tile{aspect-ratio:1}
+.fd-tile img,.fd-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fd-tile.planejado{cursor:grab}
+.fd-tile.planejado::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(15,118,110,.0);transition:box-shadow .2s}
+.fd-tile.planejado:hover::after{box-shadow:inset 0 0 0 3px var(--verde)}
+.fd-gerada{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10cqi;background:linear-gradient(160deg,color-mix(in srgb,var(--cor) 70%,#fff),var(--cor) 55%,color-mix(in srgb,var(--cor) 55%,#000))}
+.fd-gerada b{color:#fff;font-size:max(10px,11cqi);line-height:1.1;font-weight:700;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-align:left}
+.fd-tile.sem-arte::before{content:"Sem arte";position:absolute;top:6px;left:6px;z-index:1;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font-size:.62rem;font-weight:600}
+.fd-tipo{position:absolute;top:6px;right:6px;z-index:1;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.fd-tipo .i{width:18px;height:18px}
+.fd-info{position:absolute;left:5px;bottom:5px;z-index:1;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 10px);padding:3px 7px;border-radius:99px;background:rgba(255,255,255,.92);color:#171A19;font-size:.64rem;font-weight:600;white-space:nowrap;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.fd-info i{width:7px;height:7px;border-radius:50%;flex:none}
+.fd-pos{position:absolute;top:5px;left:5px;z-index:1;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;border-radius:99px;background:var(--verde);color:#fff;font-size:.66rem;font-weight:700}
+.fd-tile.sem-arte .fd-pos{top:26px}
+.fd-layout.limpa .fd-info,.fd-layout.limpa .fd-pos,.fd-layout.limpa .fd-tile.sem-arte::before{display:none}
+.fd-layout.limpa .fd-tile.planejado:hover::after{box-shadow:none}
+.fd-fantasma{opacity:.35}
+.fd-escolhido{transform:scale(.96)}
+.fd-arrastando{opacity:.95;transform:rotate(2deg)}
+.fd-vazio{grid-column:1/-1;padding:60px 20px;text-align:center;color:#8e8e8e;font-size:.9rem}
+.fd-lado{display:flex;flex-direction:column;gap:16px;min-width:0}
+.fd-card{padding:22px;border-radius:22px}
+.fd-card h2{font-size:1.15rem}
+.fd-card>.sub{font-size:.88rem;margin:4px 0 16px}
+.fd-resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.fd-resumo>div{padding:12px;border-radius:14px;background:var(--fundo)}
+.fd-resumo b{display:block;font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.fd-resumo small{font-size:.74rem;color:var(--texto-2)}
+.fd-resumo .alerta{background:#FBE5E2}
+.fd-resumo .alerta b{color:var(--vermelho)}
+.fd-enviar{width:100%;height:50px}
+.fd-enviar:disabled{opacity:.5;cursor:default}
+.fd-nota{font-size:.8rem;color:var(--cinza);margin-top:10px}
+.fd-soltar{display:flex;align-items:center;gap:14px;padding:18px;border:1.5px dashed rgba(15,118,110,.35);border-radius:18px;background:rgba(15,118,110,.04);cursor:pointer;transition:border-color .2s,background .2s}
+.fd-soltar:hover,.fd-soltar.alvo{border-color:var(--verde);background:rgba(15,118,110,.08)}
+.fd-soltar>.i{width:26px;height:26px;color:var(--verde);flex:none}
+.fd-soltar b{display:block;font-weight:600}
+.fd-soltar small{font-size:.82rem;color:var(--texto-2)}
+.fd-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fd-acoes .btn{height:40px;font-size:.86rem;cursor:pointer}
+.fd-tit{display:block;font-weight:600;margin-bottom:10px}
+.fd-seg{margin-bottom:14px}
+.fd-legenda{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:.78rem;color:var(--texto-2)}
+.fd-legenda span{display:inline-flex;align-items:center;gap:6px}
+.fd-legenda i{width:8px;height:8px;border-radius:50%}
+@media (max-width:1000px){
+  .fd-layout{grid-template-columns:1fr}
+  .fd-celular{position:static;max-width:420px;width:100%;margin:0 auto}
+  .fd-tela{height:auto;max-height:none;overflow:visible}
+  .fd-barra,.fd-abas{position:static}
+}
+@media (max-width:600px){
+  .fd-celular{padding:0;border-radius:24px;box-shadow:var(--sombra);background:none}
+  .fd-tela{border-radius:24px}
+  .fd-resumo{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -2221,7 +2308,7 @@ function paginaClientes(){
 /* =====================================================================
    PÁGINA DO CLIENTE
    ===================================================================== */
-const ABAS = [['visao','Visão geral'],['estrategia','Estratégia'],['contrato','Contrato'],['documentos','Documentos'],['projetos','Projetos'],['conteudos','Conteúdos'],['arquivos','Arquivos'],['aprovacoes','Aprovações'],['insights','Insights'],['financeiro','Financeiro'],['acessos','Acessos']];
+const ABAS = [['visao','Visão geral'],['estrategia','Estratégia'],['contrato','Contrato'],['documentos','Documentos'],['projetos','Projetos'],['conteudos','Conteúdos'],['feed','Feed'],['arquivos','Arquivos'],['aprovacoes','Aprovações'],['insights','Insights'],['financeiro','Financeiro'],['acessos','Acessos']];
 
 async function abrirCliente(id, aba){
   const main = document.getElementById('main');
@@ -6476,6 +6563,336 @@ document.addEventListener('click', e => {
 });
 
 window.perguntarAvisos = perguntarAvisos;
+/* =====================================================================
+   FEED DO INSTAGRAM — montar a grade, reordenar e enviar para aprovação
+   ===================================================================== */
+Object.assign(ICONES, {
+  editar:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  grade:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>',
+  reels:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M3.5 8.5h17M8 3.5l3 5M13.5 3.5l3 5"/><path d="M10.2 12v5l4.3-2.5z" fill="currentColor" stroke="none"/>',
+  carrossel:'<rect x="7.5" y="7.5" width="12" height="12" rx="2"/><path d="M4.5 16V6.5a2 2 0 0 1 2-2H16"/>',
+  marcado:'<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5"/>',
+  mover:'<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+  olho2:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>'
+});
+const feedP = { itens:null, cliente:null, limpa:false, formato:'retrato', sortable:null, enviando:false };
+try { feedP.formato = localStorage.getItem('anya-feed-formato') || 'retrato'; } catch {}
+const NO_FEED = k => k.formato !== 'Stories';
+const PREPARANDO = ['ideia', 'planejado', 'em_criacao', 'revisao_interna', 'alteracao_solicitada'];
+const COR_STATUS = { ideia:'#8B9290', planejado:'#8B9290', em_criacao:'#3A7BD5', revisao_interna:'#3A7BD5', aguardando_cliente:'#C27A05', alteracao_solicitada:'#D93A2B', aprovado:'#0F766E', publicado:'#0F766E' };
+
+/* ordem do feed: o mais novo fica no canto de cima à esquerda */
+function chaveFeed(k){ return [k.data_publicacao ? 0 : 1, k.data_publicacao || '', Number(k.ordem) || 0]; }
+function ordenarFeed(lista){
+  return [...lista].sort((a, b) => {
+    const A = chaveFeed(a), B = chaveFeed(b);
+    if (A[0] !== B[0]) return B[0] - A[0];               // sem data primeiro (o que ainda vai sair)
+    if (A[1] !== B[1]) return A[1] < B[1] ? 1 : -1;      // data mais nova primeiro
+    return B[2] - A[2];
+  });
+}
+function separarFeed(){
+  const lista = (feedP.itens || []).filter(NO_FEED);
+  const planejados = ordenarFeed(lista.filter(k => k.status !== 'publicado'));
+  const publicados = ordenarFeed(lista.filter(k => k.status === 'publicado'));
+  return { planejados, publicados, todos:[...planejados, ...publicados] };
+}
+
+/* ---------- dados ---------- */
+async function carregarFeed(){
+  const id = state.cli.cliente.id;
+  feedP.cliente = id;
+  const l = await api.list('conteudos', { eq:{ cliente_id:id }, order:'data_publicacao', desc:true, limit:300 });
+  feedP.itens = l;
+  await resolverMidias(l).catch(() => {});
+  const c = state.cli.cliente;
+  if (c.instagram_foto_path && !midiaCache[c.instagram_foto_path] && !MODO_DEMO) Object.assign(midiaCache, await api.urlsMidia([c.instagram_foto_path]).catch(() => ({})));
+}
+apiDemo.enviarFeed = async (clienteId, ids) => { for (const id of ids){ const k = demo.conteudos.find(x => x.id === id); if (k) await apiDemo.enviarParaAprovacao(k); } return ids.length; };
+apiSupabase.enviarFeed = async (clienteId, ids) => {
+  const { data, error } = await sb.rpc('enviar_feed_para_aprovacao', { p_cliente:clienteId, p_ids:ids });
+  if (error) throw error; return data;
+};
+
+/* ---------- tela ---------- */
+function fotoPerfil(c){
+  const u = c.instagram_foto_path ? midiaCache[c.instagram_foto_path] : (c._instagram_foto || null);
+  return u ? `<img src="${esc(u)}" alt="">` : `<span style="--cor:${esc(c.cor || '#0F766E')}">${esc(iniciais(c.nome))}</span>`;
+}
+function tileFeed(k, planejado, pos){
+  const url = urlMidia(k), c = state.cli.cliente;
+  const video = url && k.midia_tipo === 'video';
+  const midia = video ? `<video src="${esc(url)}#t=0.1" muted playsinline preload="metadata"></video>`
+    : url ? `<img src="${esc(url)}" alt="" loading="lazy" draggable="false">`
+    : `<span class="fd-gerada" style="--cor:${esc(c.cor || '#0F766E')}"><b>${esc(k.titulo || 'Sem título')}</b></span>`;
+  const tipo = k.formato === 'Carrossel' ? icone('carrossel') : (k.formato === 'Reels' || k.formato === 'Vídeo' || video) ? icone('reels') : '';
+  const d = k.data_publicacao ? paraData(k.data_publicacao) : null;
+  const quando = d ? d.toLocaleDateString('pt-BR', { weekday:'short', day:'2-digit', month:'2-digit' }).replace('.', '') : 'Sem data';
+  return `<button type="button" class="fd-tile ${planejado ? 'planejado' : 'publicado'} ${url ? '' : 'sem-arte'}" data-acao="feed-abrir" data-id="${esc(k.id)}" data-feed="${esc(k.id)}" title="#${esc(k.numero)} ${esc(k.titulo)}">
+    ${midia}
+    ${tipo ? `<span class="fd-tipo">${tipo}</span>` : ''}
+    ${planejado ? `<span class="fd-info"><i style="background:${COR_STATUS[k.status] || '#8B9290'}"></i>${esc(quando)}</span><span class="fd-pos">${pos}</span>` : ''}
+  </button>`;
+}
+function abaFeed(){
+  if (!feedP.itens || feedP.cliente !== state.cli.cliente.id){
+    feedP.itens = null;
+    carregarFeed().then(() => { if (state.cli?.aba === 'feed') renderAbaAtual(); }).catch(e => { feedP.itens = []; avisar(msgErro(e)); });
+    return `<div class="fd-layout"><div class="esq" style="height:640px;border-radius:44px;max-width:400px;width:100%"></div><div class="esq" style="height:320px;border-radius:22px"></div></div>`;
+  }
+  const c = state.cli.cliente;
+  const { planejados, publicados, todos } = separarFeed();
+  const prontos = planejados.filter(k => PREPARANDO.includes(k.status) && urlMidia(k));
+  const semArte = planejados.filter(k => PREPARANDO.includes(k.status) && !urlMidia(k)).length;
+  const conta = s => planejados.filter(k => k.status === s).length;
+  const usuario = (c.instagram_usuario || c.nome || 'perfil').replace(/^@/, '').toLowerCase().replace(/\s+/g, '');
+  return `<div class="fd-layout ${feedP.limpa ? 'limpa' : ''}">
+    <div class="fd-celular entra">
+      <div class="fd-tela" id="fd-tela">
+        <div class="fd-barra"><span>${esc(usuario)}</span><span class="fd-barra-ic">${icone('mais')}${icone('menu')}</span></div>
+        <div class="fd-perfil">
+          <div class="fd-foto">${fotoPerfil(c)}</div>
+          <div class="fd-nums">
+            <div><b>${todos.length}</b><small>posts</small></div>
+            <div><b>${esc(c.instagram_seguidores || '—')}</b><small>seguidores</small></div>
+            <div><b>—</b><small>seguindo</small></div>
+          </div>
+        </div>
+        <div class="fd-bio"><b>${esc(c.instagram_nome || c.empresa || c.nome)}</b>${c.instagram_bio ? `<p>${esc(c.instagram_bio)}</p>` : `<p class="vazio-bio" data-acao="feed-perfil">+ Adicionar bio do Instagram</p>`}</div>
+        <div class="fd-botoes"><span>Seguir</span><span>Mensagem</span></div>
+        <div class="fd-abas"><span class="ativa">${icone('grade')}</span><span>${icone('reels')}</span><span>${icone('marcado')}</span></div>
+        <div class="fd-grade ${feedP.formato === 'quadrado' ? 'quadrado' : ''}" id="fd-grade">
+          ${planejados.map((k, i) => tileFeed(k, true, i + 1)).join('')}${publicados.map(k => tileFeed(k, false)).join('')}
+          ${!todos.length ? `<div class="fd-vazio">Arraste as artes aqui para montar o feed</div>` : ''}
+        </div>
+      </div>
+    </div>
+    <aside class="fd-lado">
+      <div class="card fd-card entra" style="--i:1">
+        <h2>Feed de @${esc(usuario)}</h2>
+        <p class="sub">Arraste as artes no celular para trocar a ordem. As datas de publicação acompanham a nova ordem.</p>
+        <div class="fd-resumo">
+          <div><b>${planejados.length}</b><small>no planejamento</small></div>
+          <div><b>${conta('aguardando_cliente')}</b><small>com o cliente</small></div>
+          <div><b>${conta('aprovado')}</b><small>aprovados</small></div>
+          <div class="${conta('alteracao_solicitada') ? 'alerta' : ''}"><b>${conta('alteracao_solicitada')}</b><small>pedem ajuste</small></div>
+        </div>
+        <button class="btn btn-verde fd-enviar" data-acao="feed-enviar" ${prontos.length ? '' : 'disabled'}>${icone('entregas')}${prontos.length ? `Enviar feed para aprovação (${prontos.length})` : 'Nada novo para enviar'}</button>
+        ${semArte ? `<p class="fd-nota">${semArte} ${semArte === 1 ? 'post ainda está' : 'posts ainda estão'} sem arte e não ${semArte === 1 ? 'vai' : 'vão'} junto.</p>` : ''}
+        <p class="fd-nota">O cliente recebe um aviso só, vê o feed montado no portal e pode aprovar tudo de uma vez.</p>
+      </div>
+      <div class="card fd-card entra" style="--i:2">
+        <label class="fd-soltar" id="fd-soltar">${icone('conteudos')}<span><b>Adicionar artes ao feed</b><small>Arraste imagens ou vídeos, ou clique. Cada arte vira um post no topo.</small></span><input type="file" id="fd-arquivos" accept="image/*,video/*" multiple hidden></label>
+        <div class="fd-acoes">
+          <button class="btn btn-claro" data-acao="novo-conteudo" data-cliente="${esc(c.id)}">${icone('mais')}Novo post</button>
+          <label class="btn btn-claro">${icone('arquivo')}Posts já publicados<input type="file" id="fd-publicados" accept="image/*,video/*" multiple hidden></label>
+          <button class="btn btn-claro" data-acao="feed-perfil">${icone('editar')}Perfil do Instagram</button>
+        </div>
+      </div>
+      <div class="card fd-card entra" style="--i:3">
+        <b class="fd-tit">Visualização</b>
+        <div class="segmentado fd-seg"><button class="${feedP.formato !== 'quadrado' ? 'ativo' : ''}" data-acao="feed-formato" data-valor="retrato">Grade atual (3:4)</button><button class="${feedP.formato === 'quadrado' ? 'ativo' : ''}" data-acao="feed-formato" data-valor="quadrado">Quadrada (1:1)</button></div>
+        <label class="alternar"><input type="checkbox" id="fd-limpa" ${feedP.limpa ? 'checked' : ''}><span class="trilho"></span>Prévia limpa (como o público vai ver)</label>
+        <div class="fd-legenda">${[['Ideia ou planejado','#8B9290'],['Em criação ou revisão','#3A7BD5'],['Com o cliente','#C27A05'],['Pede ajuste','#D93A2B'],['Aprovado','#0F766E']].map(([t, cor]) => `<span><i style="background:${cor}"></i>${t}</span>`).join('')}</div>
+      </div>
+    </aside>
+  </div>`;
+}
+
+/* ---------- arrastar para reordenar ---------- */
+function carregarSortable(){
+  if (window.Sortable) return Promise.resolve(window.Sortable);
+  if (carregarSortable._p) return carregarSortable._p;
+  carregarSortable._p = new Promise((ok, falha) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js';
+    s.onload = () => ok(window.Sortable); s.onerror = () => { carregarSortable._p = null; falha(new Error('sem Sortable')); };
+    document.head.appendChild(s);
+  });
+  return carregarSortable._p;
+}
+function ativarArrastarFeed(){
+  const grade = document.getElementById('fd-grade'); if (!grade || grade.dataset.ok) return;
+  grade.dataset.ok = '1';
+  carregarSortable().then(Sortable => {
+    if (!document.body.contains(grade)) return;
+    feedP.sortable = Sortable.create(grade, {
+      animation:220, easing:'cubic-bezier(.2,.8,.2,1)', draggable:'.fd-tile.planejado', filter:'.publicado',
+      delay:180, delayOnTouchOnly:true, ghostClass:'fd-fantasma', chosenClass:'fd-escolhido', dragClass:'fd-arrastando',
+      onMove: ev => !ev.related.classList.contains('publicado'),
+      onEnd: () => salvarOrdemFeed([...grade.querySelectorAll('.fd-tile.planejado')].map(t => t.dataset.feed))
+    });
+  }).catch(() => {});
+}
+async function salvarOrdemFeed(ids){
+  const { planejados } = separarFeed();
+  if (ids.join() === planejados.map(k => k.id).join()) return;
+  // as datas continuam as mesmas, só trocam de post; quem não tinha data ganha uma depois da mais nova
+  const comData = planejados.map(k => k.data_publicacao).filter(Boolean).sort().reverse();
+  const extras = planejados.length - comData.length;
+  const base = comData.length ? paraData(comData[0]) : new Date();
+  const novas = Array.from({ length:extras }, (_, i) => { const d = new Date(base); d.setDate(d.getDate() + 2 * (extras - i)); return isoDia(d); });
+  const datas = [...novas, ...comData];
+  const mudancas = [];
+  ids.forEach((id, i) => {
+    const k = feedP.itens.find(x => x.id === id); if (!k) return;
+    const novo = { data_publicacao:datas[i], ordem:ids.length - i };
+    if (k.data_publicacao !== novo.data_publicacao || Number(k.ordem) !== novo.ordem){ Object.assign(k, novo); mudancas.push([k, novo]); }
+  });
+  renderAbaAtual();
+  try {
+    await Promise.all(mudancas.map(([k, novo]) => api.update('conteudos', k.id, novo).then(s => { if (window.aplicarConteudoSalvo) aplicarConteudoSalvo({ ...k, ...s }); })));
+    avisar(mudancas.some(([, n]) => n.data_publicacao) ? 'Ordem salva. As datas de publicação foram ajustadas.' : 'Ordem salva.');
+  } catch (e){ avisar(msgErro(e)); await carregarFeed().catch(() => {}); renderAbaAtual(); }
+}
+
+/* ---------- adicionar artes ---------- */
+function proximaDataLivre(){
+  const { planejados } = separarFeed();
+  const datas = planejados.map(k => k.data_publicacao).filter(Boolean).sort();
+  const base = datas.length ? paraData(datas[datas.length - 1]) : new Date();
+  base.setDate(base.getDate() + (datas.length ? 2 : 1));
+  return isoDia(base);
+}
+async function adicionarArtes(files, publicados = false){
+  const c = state.cli.cliente; const novos = [];
+  const lista = [...files].filter(f => /^(image|video)\//.test(f.type));
+  if (!lista.length){ avisar('Escolha imagens ou vídeos.'); return; }
+  avisar(`Enviando ${lista.length} ${lista.length === 1 ? 'arte' : 'artes'}…`);
+  let dataPub = publicados ? (() => { const { publicados:p } = separarFeed(); const d = p.length ? paraData(p[p.length - 1].data_publicacao || dia(0)) : new Date(); return d; })() : null;
+  for (const f of (publicados ? lista : [...lista].reverse())){
+    if (f.size > 50 * 1024 * 1024){ avisar(`${f.name} passa de 50 MB.`); continue; }
+    try {
+      const up = await api.enviarMidia(f, c.id);
+      const video = f.type.startsWith('video');
+      let data;
+      if (publicados){ dataPub.setDate(dataPub.getDate() - 1); data = isoDia(dataPub); }
+      else data = proximaDataLivre();
+      const titulo = f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim().slice(0, 80) || 'Novo post';
+      const k = await api.insert('conteudos', { cliente_id:c.id, titulo, formato:video ? 'Reels' : 'Post', status:publicados ? 'publicado' : 'em_criacao', data_publicacao:data, ordem:0, midia_tipo:video ? 'video' : 'imagem', ...up });
+      feedP.itens.push(k); novos.push(k);
+      if (window.aplicarConteudoSalvo) aplicarConteudoSalvo(k);
+    } catch (e){ avisar(`${f.name}: ${msgErro(e)}`); }
+  }
+  await resolverMidias(novos).catch(() => {});
+  renderAbaAtual();
+  if (novos.length) avisar(publicados ? `${novos.length} ${novos.length === 1 ? 'post publicado adicionado' : 'posts publicados adicionados'} ao fim do feed. Ajuste as datas se quiser.` : `${novos.length} ${novos.length === 1 ? 'arte adicionada' : 'artes adicionadas'} ao feed. Arraste para ajustar a ordem.`);
+}
+
+/* ---------- enviar o feed para aprovação ---------- */
+async function enviarFeed(){
+  const { planejados } = separarFeed();
+  const prontos = planejados.filter(k => PREPARANDO.includes(k.status) && urlMidia(k));
+  if (!prontos.length) return;
+  if (!confirm(`Enviar ${prontos.length} ${prontos.length === 1 ? 'post' : 'posts'} para ${state.cli.cliente.nome} aprovar?\n\nO cliente recebe um aviso só e vê o feed montado no portal.`)) return;
+  const b = document.querySelector('[data-acao="feed-enviar"]'); if (b){ b.disabled = true; b.textContent = 'Enviando…'; }
+  try {
+    await api.enviarFeed(state.cli.cliente.id, prontos.map(k => k.id));
+    prontos.forEach(k => { k.status = 'aguardando_cliente'; k.pedido_alteracao = null; if (window.aplicarConteudoSalvo) aplicarConteudoSalvo({ ...k }); });
+    renderAbaAtual();
+    avisar(`Feed enviado. ${state.cli.cliente.nome} já foi avisado.`);
+  } catch (e){ avisar(msgErro(e)); renderAbaAtual(); }
+}
+
+/* ---------- perfil do Instagram ---------- */
+function modalPerfilInsta(){
+  const c = state.cli.cliente;
+  abrirModal(`<form class="modal" id="form-insta" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Perfil do Instagram</h2><p class="sub">Só para a simulação do feed ficar igual à conta real de ${esc(c.nome)}.</p>
+    <div class="campos">
+      <div class="campo largo"><label>Foto do perfil</label><div class="img-campo redonda"><label class="img-alvo" for="ig-foto">${(c.instagram_foto_path && midiaCache[c.instagram_foto_path]) || c._instagram_foto ? `<img src="${esc((c.instagram_foto_path && midiaCache[c.instagram_foto_path]) || c._instagram_foto)}" alt="">` : `<span>${icone('arquivo')}</span>`}</label><div><label class="btn btn-claro" for="ig-foto">Escolher foto</label><small>Pode ser o logo do cliente.</small></div><input type="file" id="ig-foto" accept="image/*" hidden></div></div>
+      <div class="campo"><label for="ig-user">Usuário</label><input id="ig-user" name="instagram_usuario" value="${esc(c.instagram_usuario || '')}" placeholder="@clinicagraziela"></div>
+      <div class="campo"><label for="ig-seg">Seguidores</label><input id="ig-seg" name="instagram_seguidores" value="${esc(c.instagram_seguidores || '')}" placeholder="11,2 mil"></div>
+      <div class="campo largo"><label for="ig-nome">Nome no perfil</label><input id="ig-nome" name="instagram_nome" value="${esc(c.instagram_nome || '')}" placeholder="${esc(c.empresa || c.nome)}"></div>
+      <div class="campo largo"><label for="ig-bio">Bio</label><textarea id="ig-bio" name="instagram_bio" rows="3" placeholder="Fisioterapia em Jaru - RO&#10;Agende sua avaliação 👇">${esc(c.instagram_bio || '')}</textarea></div>
+    </div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Salvar</button></div>
+  </form>`);
+}
+let fotoInstaNova = null;
+async function salvarPerfilInsta(form){
+  const d = Object.fromEntries(new FormData(form)), c = state.cli.cliente;
+  const patch = { instagram_usuario:d.instagram_usuario.trim().replace(/^@/, '') || null, instagram_seguidores:d.instagram_seguidores.trim() || null, instagram_nome:d.instagram_nome.trim() || null, instagram_bio:d.instagram_bio.trim() || null };
+  const b = form.querySelector('[type=submit]'); b.disabled = true;
+  try {
+    if (fotoInstaNova){
+      const up = await api.enviarMidia(fotoInstaNova, c.id);
+      if (up.midia_path){ patch.instagram_foto_path = up.midia_path; Object.assign(midiaCache, await api.urlsMidia([up.midia_path]).catch(() => ({}))); }
+      else c._instagram_foto = up.midia_url;
+    }
+    const s = await api.update('clientes', c.id, patch);
+    Object.assign(c, s || patch); const base = clientePorId(c.id); if (base) Object.assign(base, s || patch);
+    fotoInstaNova = null; fecharModal(); renderAbaAtual(); avisar('Perfil do Instagram salvo.');
+  } catch (e){ avisar(msgErro(e)); b.disabled = false; }
+}
+
+/* ---------- demonstração: posts já publicados com arte ---------- */
+function fotoDemo(texto, c1, c2, n){
+  const formas = [
+    `<circle cx="330" cy="120" r="150" fill="#fff" opacity=".14"/><circle cx="60" cy="470" r="120" fill="#000" opacity=".08"/>`,
+    `<rect x="-40" y="300" width="520" height="260" fill="#fff" opacity=".12" transform="rotate(-12 200 400)"/>`,
+    `<circle cx="200" cy="250" r="120" fill="none" stroke="#fff" stroke-width="18" opacity=".25"/>`,
+    `<path d="M0 420 Q200 330 400 420 V540 H0z" fill="#fff" opacity=".16"/>`
+  ];
+  return 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 533"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="533" fill="url(#g)"/>${formas[n % formas.length]}<text x="34" y="470" font-family="Inter,Arial" font-weight="700" font-size="40" fill="#fff">${texto}</text></svg>`);
+}
+function dadosDemoFeed(){
+  if (!demo.conteudos || demo.conteudos.some(k => k.id === 'fd1')) return;
+  const g = demo.clientes.find(c => c.id === 'c1');
+  if (g) Object.assign(g, { instagram_usuario:'drgraziela.fisio', instagram_nome:'Dra. Graziela | Fisioterapia', instagram_bio:'Fisioterapia que cuida de você 💚\nDor lombar · Postura · Reabilitação\n📍 Jaru - RO · Agende sua avaliação 👇', instagram_seguidores:'4.812' });
+  const pubs = [['Dica de postura', '#2F7F76', '#0B5B55'], ['Antes e depois', '#C27A05', '#8a5303'], ['Depoimento', '#0F766E', '#14968C'], ['Mitos da coluna', '#4B5250', '#171A19'], ['Nossa equipe', '#2F7F76', '#7CC4B8'], ['Alongue-se!', '#D9A441', '#C27A05'], ['Fisio em casa', '#0B5B55', '#2F7F76'], ['Agende já', '#0F766E', '#0B5B55'], ['Bem-vindos', '#14968C', '#0F766E']];
+  pubs.forEach(([t, c1, c2], i) => demo.conteudos.push({ id:'fd' + (i + 1), cliente_id:'c1', numero:10 + (8 - i), titulo:t, formato:i % 3 === 1 ? 'Reels' : i % 4 === 2 ? 'Carrossel' : 'Post', status:'publicado', data_publicacao:dia(-10 - i * 3), ordem:0, midia_tipo:'imagem', midia_url:fotoDemo(t, c1, c2, i), atualizado_em:dia(-10 - i * 3) }));
+  [['k1', 'Alongamentos', '#14968C', '#0B5B55'], ['k2', 'Dor lombar', '#0F766E', '#2F7F76'], ['k4', 'Home office', '#C27A05', '#D9A441']].forEach(([id, t, c1, c2], i) => { const k = demo.conteudos.find(x => x.id === id); if (k){ k.midia_url = fotoDemo(t, c1, c2, i + 2); k.midia_tipo = 'imagem'; } });
+}
+dadosDemoFeed();
+const sairAntesFeed = sair;
+sair = async function(){ feedP.itens = null; await sairAntesFeed(); dadosDemoFeed(); };
+
+/* ---------- encaixe ---------- */
+window.ABAS_EXTRA = Object.assign(window.ABAS_EXTRA || {}, { feed:abaFeed });
+if (typeof ABAS !== 'undefined' && !ABAS.some(a => a[0] === 'feed')) ABAS.splice(ABAS.findIndex(a => a[0] === 'conteudos') + 1, 0, ['feed', 'Feed']);
+window.aplicarConteudoSalvo = aplicarConteudoSalvo;
+const aplicarAntesFeed = aplicarConteudoSalvo;
+aplicarConteudoSalvo = function(k, removido = false){
+  aplicarAntesFeed(k, removido);
+  if (feedP.itens && k && k.cliente_id === feedP.cliente){
+    const i = feedP.itens.findIndex(x => x.id === k.id);
+    if (removido){ if (i >= 0) feedP.itens.splice(i, 1); }
+    else if (i >= 0) feedP.itens[i] = { ...feedP.itens[i], ...k }; else feedP.itens.push(k);
+    if (state.cli?.aba === 'feed' && !document.querySelector('.fd-escolhido')) setTimeout(renderAbaAtual, 0);
+  }
+};
+window.aplicarConteudoSalvo = aplicarConteudoSalvo;
+new MutationObserver(() => { if (state.cli?.aba === 'feed') ativarArrastarFeed(); }).observe(document.body, { childList:true, subtree:true });
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-acao]'); if (!el) return;
+  switch (el.dataset.acao){
+    case 'feed-abrir': { const k = feedP.itens?.find(x => x.id === el.dataset.id); if (k) abrirGaveta(k); break; }
+    case 'feed-enviar': enviarFeed(); break;
+    case 'feed-perfil': if (state.cli) modalPerfilInsta(); break;
+    case 'feed-formato': feedP.formato = el.dataset.valor; try { localStorage.setItem('anya-feed-formato', feedP.formato); } catch {} renderAbaAtual(); break;
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'fd-arquivos' && e.target.files.length){ adicionarArtes(e.target.files, false); e.target.value = ''; }
+  if (e.target.id === 'fd-publicados' && e.target.files.length){ adicionarArtes(e.target.files, true); e.target.value = ''; }
+  if (e.target.id === 'fd-limpa'){ feedP.limpa = e.target.checked; document.querySelector('.fd-layout')?.classList.toggle('limpa', feedP.limpa); }
+  if (e.target.id === 'ig-foto' && e.target.files[0]){
+    fotoInstaNova = e.target.files[0];
+    const alvo = e.target.closest('.img-campo')?.querySelector('.img-alvo'); if (alvo) alvo.innerHTML = `<img src="${URL.createObjectURL(fotoInstaNova)}" alt="">`;
+  }
+});
+document.addEventListener('submit', e => { if (e.target.id === 'form-insta'){ e.preventDefault(); salvarPerfilInsta(e.target); } });
+['dragover', 'dragleave', 'drop'].forEach(tipo => document.addEventListener(tipo, e => {
+  const z = e.target.closest?.('#fd-soltar, #fd-tela'); if (!z) return;
+  if (![...(e.dataTransfer?.types || [])].includes('Files')) return;
+  e.preventDefault();
+  if (tipo === 'dragover') z.classList.add('alvo');
+  else if (tipo === 'dragleave'){ if (!z.contains(e.relatedTarget)) z.classList.remove('alvo'); }
+  else { z.classList.remove('alvo'); adicionarArtes(e.dataTransfer.files, false); }
+}));
+
 iniciar();
 </script>
 
