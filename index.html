@@ -5546,7 +5546,7 @@ apiDemo.iaPerguntar = async corpo => {
 apiSupabase.iaPerguntar = async corpo => {
   const { data, error } = await sb.functions.invoke('anya-ia', { body:corpo });
   if (error) throw new Error('Não consegui falar com a IA. Confira se a função "anya-ia" foi publicada no Supabase.');
-  if (data?.erro === 'sem_chave') throw new Error('Falta a chave da Anthropic. No Supabase: Edge Functions → Secrets → ANTHROPIC_API_KEY.');
+  if (data?.erro === 'sem_chave') throw new Error('Falta a chave da OpenAI. No Supabase: Edge Functions → Secrets → OPENAI_API_KEY.');
   if (data?.erro === 'api') throw new Error('A IA respondeu com erro: ' + (data.detalhe || ''));
   if (data?.erro) throw new Error('A IA não conseguiu responder agora (' + (data.detalhe || data.erro) + ').');
   return data;
@@ -5904,7 +5904,7 @@ apiDemo.lerDocumento = async doc => {
 apiSupabase.lerDocumento = async doc => {
   const { data, error } = await sb.functions.invoke('anya-ler-documento', { body:{ documento_id:doc.id } });
   if (error) throw new Error('Não consegui falar com a função "anya-ler-documento". Confira se ela foi publicada no Supabase.');
-  if (data?.erro === 'sem_chave') throw new Error('Falta a chave da Anthropic no Supabase (ANTHROPIC_API_KEY).');
+  if (data?.erro === 'sem_chave') throw new Error('Falta a chave da OpenAI no Supabase (OPENAI_API_KEY).');
   if (data?.erro) throw new Error(data.detalhe || 'Não consegui ler este documento.');
   return data.documento;
 };
