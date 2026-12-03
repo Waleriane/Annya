@@ -71,7 +71,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tom-verde{background:var(--verde-claro);color:var(--verde)}
 .tom-ambar{background:#FBF0DA;color:var(--ambar)}
 .tom-vermelho{background:#FBE5E2;color:var(--vermelho)}
-.avatar{--cor:#0F766E;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;font-weight:600;font-size:.86rem;background:color-mix(in srgb,var(--cor) 13%,#fff);color:var(--cor)}
+.avatar{overflow:hidden;--cor:#0F766E;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none;font-weight:600;font-size:.86rem;background:color-mix(in srgb,var(--cor) 13%,#fff);color:var(--cor)}
 .esq{border-radius:18px;background:linear-gradient(90deg,#EEEEEA 0,#F6F6F2 40%,#EEEEEA 80%);background-size:800px 100%;animation:brilho 1.3s linear infinite}
 
 /* Estrutura */
@@ -855,7 +855,7 @@ function render(){
         <span class="marca-mob">${urlDe({ midia_path:state.d.org?.logo_path }) ? `<img src="${esc(urlDe({ midia_path:state.d.org.logo_path }))}" alt="">` : ''}${esc(state.d.org?.nome || 'Portal')}</span>
         <div class="dir">
           <div style="position:relative"><button class="btn-icone" data-acao="notificacoes" aria-label="Notificações">${icone('sino')}${nn ? `<span class="sino-n">${nn > 9 ? '9+' : nn}</span>` : ''}</button><div id="pop-notif"></div></div>
-          <span class="avatar" style="--cor:${esc(state.d.cliente.cor || '#0F766E')}" title="${esc(state.d.cliente.nome)}">${iniciais(state.d.cliente.nome)}</span>
+          <span class="avatar" style="--cor:${esc(state.d.cliente.cor || '#0F766E')}" title="${esc(state.d.cliente.nome)}">${(state.d.cliente.instagram_foto_path && midias[state.d.cliente.instagram_foto_path]) || state.d.cliente._instagram_foto ? `<img src="${esc((state.d.cliente.instagram_foto_path && midias[state.d.cliente.instagram_foto_path]) || state.d.cliente._instagram_foto)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block">` : iniciais(state.d.cliente.nome)}</span>
         </div>
       </header>
       <main class="pagina" id="main">${corpo}</main>

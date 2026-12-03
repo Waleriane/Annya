@@ -1664,6 +1664,61 @@ details.mais .campos{margin-top:16px}
 .fd-tile.real{cursor:pointer}
 .fd-tile.real img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fd-tile.real:hover{filter:brightness(.92)}
+/* ===== Logo do cliente ===== */
+.avatar{overflow:hidden}
+.avatar .av-img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;background:#fff}
+.cli-logo{position:relative;cursor:pointer;flex:none;display:inline-flex}
+.cli-logo-ed{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#171A19;color:#fff;border:2px solid var(--fundo,#F6F6F2);opacity:.9;transition:transform .2s}
+.cli-logo-ed .i{width:13px;height:13px}
+.cli-logo:hover .cli-logo-ed{transform:scale(1.1)}
+.cli-logo .avatar.enviando{opacity:.5}
+/* ===== Menu Mais ===== */
+.nav-mais{display:none}
+#folha-mais .fm-fundo{position:fixed;inset:0;z-index:80;background:rgba(15,17,16,.38);opacity:0;transition:opacity .25s}
+#folha-mais .fm-folha{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--branco,#fff);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 50px -20px rgba(0,0,0,.35)}
+#folha-mais.aberta .fm-fundo{opacity:1}
+#folha-mais.aberta .fm-folha{transform:none}
+.fm-puxador{display:block;width:40px;height:4px;border-radius:9px;background:#DADBD5;margin:0 auto 14px}
+.fm-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fm-grade a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;border-radius:16px;background:var(--fundo,#F6F6F2);color:var(--texto,#171A19);text-decoration:none;font-size:.8rem;font-weight:500;text-align:center}
+.fm-grade a.ativo{background:rgba(15,118,110,.1);color:var(--verde,#0F766E)}
+.fm-ic .i{width:22px;height:22px}
+.fm-usuario{margin-top:14px;padding-top:14px;border-top:1px solid var(--linha,#EAEAE5);display:flex;align-items:center;gap:12px}
+.fm-usuario > *{min-width:0}
+/* ===== Ajustes do celular ===== */
+@media (max-width:900px){
+  .nav-mobile .nav-mais{display:flex;flex:1;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border:0;background:none;border-radius:12px;font:inherit;font-size:.68rem;font-weight:500;color:var(--cinza);cursor:pointer}
+  .nav-mobile .nav-mais.ativo{color:var(--verde)}
+  .nav-mobile a,.nav-mobile .nav-mais{min-width:0}
+  .nav-mobile span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .topo .atalhos-wrap{display:none}
+  .topo .busca-global{flex:1;min-width:0}
+  .topo .busca-global input{padding:0 12px 0 40px}
+  .topo .busca-global>.i{left:13px}
+  .segmentado{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .segmentado::-webkit-scrollbar{display:none}
+  .segmentado>button{flex:none;white-space:nowrap}
+  .cab-pagina{flex-wrap:wrap}
+  .cab-acoes{min-width:0;max-width:100%;flex-wrap:wrap}
+  .acoes-rapidas{flex-wrap:nowrap;overflow-x:auto;margin:18px -16px 22px;padding:2px 16px 6px;scrollbar-width:none}
+  .acoes-rapidas::-webkit-scrollbar{display:none}
+  .acoes-rapidas>*{flex:none}
+  .config,.config>*{min-width:0;max-width:100%}
+  .cfg{padding:20px}
+  .linha-copiar input{min-width:0;width:100%}
+  .cv-acoes{flex-wrap:wrap}
+}
+@media (max-width:600px){
+  .galeria,.faixa{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .nav-mobile a,.nav-mobile .nav-mais{font-size:.62rem!important}
+  .galeria .kc-info{padding:10px 11px 12px}
+  .galeria .kc-tit{font-size:.84rem}
+  .linha{flex-wrap:wrap;gap:6px 10px;padding:14px 16px}
+  .linha-tit{flex:1 1 calc(100% - 60px)}
+  .linha-data{width:auto;text-align:left}
+  .linha-valor{width:auto;margin-left:auto}
+  .cli-cab{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -2251,7 +2306,7 @@ function montarShell(){
       </header>
       <main id="main"></main>
     </div>
-    <nav class="nav-mobile" aria-label="Menu">${MENU_MOBILE.map(link).join('')}</nav>
+    <nav class="nav-mobile" aria-label="Menu">${MENU_MOBILE.map(link).join('')}<button type="button" class="nav-mais" data-acao="menu-mais" aria-label="Mais opções" aria-haspopup="dialog">${icone('menu')}<span>Mais</span></button></nav>
   </div>`;
 }
 
@@ -2332,7 +2387,7 @@ function htmlAtencao(itens){
     return `<div class="at-wrap entra" style="--i:${i + 6}" data-item="${esc(it.id)}"><div>
       <div class="card at interativo" data-ir="${esc(it.rota)}" tabindex="0">
         <span class="at-nivel nivel-${it.nivel}" title="${it.nivel === 'alto' ? 'Urgente' : it.nivel === 'medio' ? 'Atenção' : 'Acompanhar'}"></span>
-        <span class="avatar p" style="--cor:${esc(c.cor || '#0F766E')}">${iniciais(c.nome)}</span>
+        <span class="avatar p" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span>
         <div class="at-corpo">
           <div class="at-cliente">${esc(c.nome)}</div>
           <div class="at-texto">${esc(it.texto)}</div>
@@ -2439,7 +2494,7 @@ function htmlCardsClientes(){
   const cards = lista.map((c, i) => {
     const r = resumoCliente(c);
     return `<a class="card cc interativo tilt entra" style="--i:${i};--cor:${esc(c.cor || '#0F766E')}" href="#/cliente/${esc(c.id)}">
-      <div class="cc-topo"><span class="avatar" style="--cor:${esc(c.cor || '#0F766E')}">${iniciais(c.nome)}</span><span class="pill pill-${c.status}">${STATUS_CLIENTE[c.status]}</span></div>
+      <div class="cc-topo"><span class="avatar" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span><span class="pill pill-${c.status}">${STATUS_CLIENTE[c.status]}</span></div>
       <div><h3>${esc(c.nome)}</h3><p class="cc-emp">${esc(c.empresa || '')}</p></div>
       <p class="cc-serv">${esc(c.servico || 'Serviço não informado')}</p>
       <div class="cc-rodape">
@@ -2485,7 +2540,7 @@ async function abrirCliente(id, aba){
   if (!c){ main.innerHTML = `<div class="pagina embreve"><h1>Cliente não encontrado</h1><p>Ele pode ter sido removido.</p><p style="margin-top:20px"><a class="btn btn-claro" href="#/clientes">Ver clientes</a></p></div>`; return; }
 
   main.innerHTML = `<div class="pagina"><a class="voltar" href="#/clientes">${icone('voltar')}Clientes</a>
-    <div class="cli-cab"><span class="avatar g" style="--cor:${esc(c.cor || '#0F766E')}">${iniciais(c.nome)}</span><div class="nome"><h1>${esc(c.nome)}</h1><p class="cli-sub">Carregando…</p></div></div>
+    <div class="cli-cab"><span class="avatar g" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span><div class="nome"><h1>${esc(c.nome)}</h1><p class="cli-sub">Carregando…</p></div></div>
     <div class="mini-grade" style="margin-top:34px">${'<div class="esq" style="height:128px"></div>'.repeat(4)}</div>
     <div class="esq" style="height:260px;border-radius:20px"></div></div>`;
   window.scrollTo({ top:0 });
@@ -2516,7 +2571,7 @@ function paginaCliente(){
   return `
     <a class="voltar" href="#/clientes">${icone('voltar')}Clientes</a>
     <header class="cli-cab entra">
-      <span class="avatar g" style="--cor:${esc(c.cor || '#0F766E')}">${iniciais(c.nome)}</span>
+      <label class="cli-logo" title="Trocar a logo do cliente"><span class="avatar g" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span><span class="cli-logo-ed">${icone('editar')}</span><input type="file" id="inp-logo-cli" accept="image/*" hidden></label>
       <div class="nome"><h1>${esc(c.nome)}</h1><p class="cli-sub">${esc(sub || c.empresa || '')}</p></div>
       <span class="pill pill-${c.status} grande">${c.status === 'ativo' ? 'Cliente ativo' : STATUS_CLIENTE[c.status]}</span>
     </header>
@@ -2686,7 +2741,7 @@ function paginaEmBreve(pagina){
 function linhaConteudoGlobal(k){
   const c = clientePorId(k.cliente_id);
   return `<a class="linha" style="text-decoration:none" href="#/cliente/${esc(k.cliente_id)}/conteudos">
-    <span class="avatar p" style="--cor:${esc(c?.cor || '#0F766E')}">${iniciais(c?.nome)}</span>
+    <span class="avatar p" style="--cor:${esc(c?.cor || '#0F766E')}">${avCli(c)}</span>
     <div class="linha-tit">#${esc(k.numero)} ${esc(k.titulo)}<small>${esc(c?.nome || '')}</small></div>
     ${pillConteudo(k.status)}<span class="linha-data">${k.prazo ? rotuloDia(k.prazo) : ''}</span>
   </a>`;
@@ -3131,7 +3186,7 @@ function cardConteudo(k, i = 0, modo = 'semana'){
     const temArte = !!urlMidia(k);
     return `<article class="kc compacto interativo entra" style="--i:${Math.min(i, 14)}" data-conteudo="${esc(k.id)}" tabindex="0" draggable="true" aria-label="Conteúdo #${esc(k.numero)}: ${esc(k.titulo)}, ${esc(c?.nome || '')}">
       ${arteHTML(k)}
-      ${temArte ? `<span class="kc-selo-cli" title="${esc(c?.nome || '')}"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${iniciais(c?.nome)}</span></span>` : ''}
+      ${temArte ? `<span class="kc-selo-cli" title="${esc(c?.nome || '')}"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${avCli(c)}</span></span>` : ''}
       <div class="kc-info">
         ${temArte ? `<div class="kc-tit uma">${esc(k.titulo)}</div>` : ''}
         <div class="kc-rodape">${pillConteudo(k.status)}<span class="kc-num">#${esc(k.numero)}</span></div>
@@ -3144,7 +3199,7 @@ function cardConteudo(k, i = 0, modo = 'semana'){
   return `<article class="kc interativo entra" style="--i:${Math.min(i, 14)}" data-conteudo="${esc(k.id)}" tabindex="0" ${arrastavel ? 'draggable="true"' : ''} aria-label="Conteúdo #${esc(k.numero)}: ${esc(k.titulo)}">
     ${arteHTML(k)}
     <div class="kc-info">
-      <div class="kc-topo"><span class="kc-cli"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${iniciais(c?.nome)}</span><span>${esc(c?.nome || '')}</span></span><span class="kc-num">#${esc(k.numero)}</span></div>
+      <div class="kc-topo"><span class="kc-cli"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${avCli(c)}</span><span>${esc(c?.nome || '')}</span></span><span class="kc-num">#${esc(k.numero)}</span></div>
       <div class="kc-tit">${esc(k.titulo)}</div>
       ${rodape}
     </div>
@@ -3155,7 +3210,7 @@ function chipsClientes(ctx, sel){
   const lista = (state.base?.clientes || []).filter(c => c.status !== 'finalizado');
   return `<div class="chips-cli" role="group" aria-label="Filtrar por cliente">
     <button class="chip-cli todos ${sel === 'todos' ? 'ativo' : ''}" data-acao="filtro-cli" data-ctx="${ctx}" data-valor="todos">Todos</button>
-    ${lista.map(c => `<button class="chip-cli ${sel === c.id ? 'ativo' : ''}" data-acao="filtro-cli" data-ctx="${ctx}" data-valor="${esc(c.id)}" title="${esc(c.nome)}"><span class="avatar mini" style="--cor:${esc(c.cor || '#0F766E')}">${iniciais(c.nome)}</span>${esc(c.nome)}</button>`).join('')}
+    ${lista.map(c => `<button class="chip-cli ${sel === c.id ? 'ativo' : ''}" data-acao="filtro-cli" data-ctx="${ctx}" data-valor="${esc(c.id)}" title="${esc(c.nome)}"><span class="avatar mini" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span>${esc(c.nome)}</button>`).join('')}
   </div>`;
 }
 function navPeriodo(ctx, visao, ref){
@@ -3528,7 +3583,7 @@ function cardProjeto(p, i){
   const d = p.prazo ? diffDias(p.prazo) : null;
   const atrasado = d !== null && d < 0 && p.etapa !== 'entregue';
   return `<article class="card pc interativo entra" style="--i:${i}" data-projeto="${esc(p.id)}" draggable="true" tabindex="0">
-    <span class="kc-cli"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${iniciais(c?.nome)}</span><span>${esc(c?.nome || '')}</span></span>
+    <span class="kc-cli"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${avCli(c)}</span><span>${esc(c?.nome || '')}</span></span>
     <div class="pc-tit">${esc(p.nome)}</div>
     <div class="barra"><span style="width:${progressoEtapa(p.etapa)}%"></span></div>
     <div class="pc-rod"><span class="${atrasado ? 'prazo-atrasado' : ''}">${p.prazo ? (atrasado ? 'Atrasado, venceu ' + dataCurta(p.prazo) : 'Prazo: ' + rotuloDia(p.prazo)) : 'Sem prazo'}</span><span>${progressoEtapa(p.etapa)}%</span></div>
@@ -3726,7 +3781,7 @@ function agendaDia(){
     <h2>Resumo do dia</h2>
     ${evs.length ? evs.map(e => { const c = clientePorId(e.cliente_id); return `<div class="rd-item" data-evento="${esc(e.id)}" style="--cor:${esc(corEvento(e))}">
       <span class="rd-hora">${hora(e.inicio)}<small>até ${e.fim ? hora(e.fim) : hora(new Date(paraData(e.inicio).getTime() + 3600000).toISOString())}</small></span>
-      <span><b>${esc(e.titulo)}</b><span class="kc-cli"><span class="avatar mini" style="--cor:${esc(corEvento(e))}">${c ? iniciais(c.nome) : 'In'}</span><span>${esc(c?.nome || 'Interno')}</span></span></span>
+      <span><b>${esc(e.titulo)}</b><span class="kc-cli"><span class="avatar mini" style="--cor:${esc(corEvento(e))}">${c ? avCli(c) : 'In'}</span><span>${esc(c?.nome || 'Interno')}</span></span></span>
     </div>`; }).join('') : '<p class="sub">Nenhum compromisso. Clique num horário ao lado para marcar.</p>'}
     ${ps.length ? `<h3 class="rd-sub">Publicações</h3>${ps.map(htmlPub).join('')}` : ''}
   </aside>`;
@@ -4245,7 +4300,7 @@ function linhaLanc(p, i){
   const detalhes = [c?.nome || (desp ? (p.categoria || 'Despesa') : 'Sem cliente'), `vence ${dataCurta(p.vencimento)}`, MESES_REC[p.recorrencia] ? RECORRENCIA[p.recorrencia].toLowerCase() : '', p._anterior ? 'mês anterior' : ''].filter(Boolean).join(', ');
   return `<div class="recolhe" data-lanc-wrap="${esc(p.id)}"><div>
     <div class="linha fl entra" style="--i:${Math.min(i, 12)}" data-lanc="${esc(p.id)}" tabindex="0">
-      ${c ? `<span class="avatar p" style="--cor:${esc(c.cor || '#0F766E')}">${iniciais(c.nome)}</span>` : `<span class="fl-ic ${desp ? 'desp' : ''}">${icone(desp ? 'saida' : 'entrada')}</span>`}
+      ${c ? `<span class="avatar p" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span>` : `<span class="fl-ic ${desp ? 'desp' : ''}">${icone(desp ? 'saida' : 'entrada')}</span>`}
       <div class="linha-tit">${esc(p.servico || (desp ? 'Despesa' : 'Receita'))}<small>${esc(detalhes)}</small></div>
       <span class="pill ${st[1]}">${st[0]}</span>
       <span class="linha-valor ${desp ? 'neg' : ''}">${desp ? '− ' : ''}${moeda(p.valor, true)}</span>
@@ -4878,7 +4933,7 @@ function cardAprovacao(k, i){
   return `<article class="kc ap-card interativo entra" style="--i:${Math.min(i, 12)}" data-conteudo="${esc(k.id)}" tabindex="0">
     ${arteHTML(k)}
     <div class="kc-info">
-      <span class="kc-cli"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${iniciais(c?.nome)}</span><span>${esc(c?.nome || '')}</span></span>
+      <span class="kc-cli"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${avCli(c)}</span><span>${esc(c?.nome || '')}</span></span>
       <div class="kc-tit">${esc(k.titulo)}</div>
       ${k.status === 'revisao_interna' ? `<p class="ap-equipe ${k.aprovado_equipe_em ? 'ok' : ''}">${icone(k.aprovado_equipe_em ? 'check' : 'clientes')}${k.aprovado_equipe_em ? 'Pronto para enviar ao cliente' : 'Esperando a equipe aprovar'}</p>` : ''}
       ${k.status === 'alteracao_solicitada' && k.pedido_alteracao ? `<p class="ap-pedido">“${esc(k.pedido_alteracao)}”</p>` : ''}
@@ -5158,7 +5213,7 @@ async function excluirAcesso(){
 async function abrirMensagens(){
   const c = state.cli.cliente;
   abrirModal(`<div class="modal modal-chat" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <div class="chat-cab"><span class="avatar p" style="--cor:${esc(c.cor || '#0F766E')}">${iniciais(c.nome)}</span><div><h2 id="mt">${esc(c.nome)}</h2><small class="sub">Mensagens pelo portal. O cliente recebe um aviso.</small></div><button type="button" class="btn-icone" data-acao="fechar-modal" aria-label="Fechar">${icone('x')}</button></div>
+    <div class="chat-cab"><span class="avatar p" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span><div><h2 id="mt">${esc(c.nome)}</h2><small class="sub">Mensagens pelo portal. O cliente recebe um aviso.</small></div><button type="button" class="btn-icone" data-acao="fechar-modal" aria-label="Fechar">${icone('x')}</button></div>
     <div class="thread chat" id="chat-thread"><div class="esq" style="height:80px"></div></div>
     <form class="chat-form" id="form-chat"><textarea name="texto" rows="2" required placeholder="Escreva uma mensagem"></textarea><button class="btn btn-verde" type="submit">Enviar</button></form>
   </div>`);
@@ -7922,6 +7977,83 @@ document.addEventListener('submit', async e => {
     } catch (err){ avisar(msgErro(err)); b.disabled = false; b.textContent = 'Conectar'; }
   }
 });
+
+
+/* =====================================================================
+   LOGO DE CADA CLIENTE + MENU "MAIS" NO CELULAR
+   ===================================================================== */
+function logoCli(c){ return c ? ((c.instagram_foto_path && midiaCache[c.instagram_foto_path]) || c._instagram_foto || null) : null; }
+function avCli(c){ const u = logoCli(c); return u ? `<img class="av-img" src="${esc(u)}" alt="">` : esc(iniciais(c?.nome)); }
+window.avCli = avCli;
+
+// links das logos ficam prontos junto com a lista de clientes
+const _carregarBaseLogo = carregarBase;
+carregarBase = async function(...a){
+  const r = await _carregarBaseLogo.apply(this, a);
+  const faltam = [...new Set((state.base?.clientes || []).map(c => c.instagram_foto_path).filter(p => p && !midiaCache[p]))];
+  if (faltam.length && !MODO_DEMO){
+    try { Object.assign(midiaCache, await api.urlsMidia(faltam)); window.RECARREGAR?.[state.rota.pagina]?.(); } catch {}
+  }
+  return r;
+};
+
+async function trocarLogoCliente(file){
+  const c = state.cli?.cliente; if (!c || !file) return;
+  if (!file.type.startsWith('image/')){ avisar('Escolha uma imagem (PNG ou JPG).'); return; }
+  if (file.size > 10 * 1024 * 1024){ avisar('A imagem passa de 10 MB.'); return; }
+  const alvo = document.querySelector('.cli-logo .avatar');
+  alvo?.classList.add('enviando');
+  try {
+    const up = await api.enviarMidia(file, c.id);
+    const local = URL.createObjectURL(file);
+    let patch;
+    if (up.midia_path){ patch = { instagram_foto_path:up.midia_path }; midiaCache[up.midia_path] = local; }
+    else { patch = {}; c._instagram_foto = local; }
+    if (Object.keys(patch).length) await api.update('clientes', c.id, patch);
+    Object.assign(c, patch);
+    const b = state.base.clientes.find(x => x.id === c.id);
+    if (b){ Object.assign(b, patch); if (c._instagram_foto) b._instagram_foto = c._instagram_foto; }
+    if (alvo){ alvo.innerHTML = avCli(c); alvo.classList.remove('enviando'); }
+    avisar('Logo do cliente atualizada. Ela aparece no sistema, no feed e no portal.');
+  } catch (e){ avisar(msgErro(e)); alvo?.classList.remove('enviando'); }
+}
+document.addEventListener('change', e => { if (e.target.id === 'inp-logo-cli'){ trocarLogoCliente(e.target.files[0]); e.target.value = ''; } });
+
+/* ---------- Menu "Mais" (celular) ---------- */
+function abrirMenuMais(){
+  const noRodape = new Set(MENU_MOBILE.map(m => m[0]));
+  const itens = [...MENU, ...MENU2].filter(m => !noRodape.has(m[0]));
+  const pag = state.rota.pagina === 'cliente' ? 'clientes' : state.rota.pagina;
+  let el = document.getElementById('folha-mais');
+  if (!el){ el = document.createElement('div'); el.id = 'folha-mais'; document.body.appendChild(el); }
+  el.innerHTML = `<div class="fm-fundo" data-fm-fechar></div>
+    <div class="fm-folha" role="dialog" aria-modal="true" aria-label="Mais opções">
+      <span class="fm-puxador"></span>
+      <div class="fm-grade">${itens.map(([r, t, ic]) => `<a href="#/${r}" class="${pag === r ? 'ativo' : ''}" data-fm-fechar><span class="fm-ic">${icone(ic)}</span>${t}</a>`).join('')}</div>
+      <div class="fm-usuario">${typeof cartaoUsuarioHTML === 'function' ? cartaoUsuarioHTML() : ''}</div>
+    </div>`;
+  requestAnimationFrame(() => el.classList.add('aberta'));
+  document.body.style.overflow = 'hidden';
+}
+function fecharMenuMais(){
+  const el = document.getElementById('folha-mais'); if (!el) return;
+  el.classList.remove('aberta'); document.body.style.overflow = '';
+  setTimeout(() => { if (!el.classList.contains('aberta')) el.innerHTML = ''; }, 250);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest?.('[data-acao="menu-mais"]')){ abrirMenuMais(); return; }
+  if (e.target.closest?.('[data-fm-fechar]') || (e.target.closest?.('#folha-mais [data-acao]'))) fecharMenuMais();
+});
+window.addEventListener('hashchange', fecharMenuMais);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenuMais(); });
+const _atualizarNavMais = atualizarNav;
+atualizarNav = function(){
+  _atualizarNavMais();
+  const pag = state.rota.pagina === 'cliente' ? 'clientes' : state.rota.pagina;
+  document.querySelector('.nav-mais')?.classList.toggle('ativo', !MENU_MOBILE.some(m => m[0] === pag));
+  const b = document.getElementById('busca');
+  if (b) b.placeholder = matchMedia('(max-width:900px)').matches ? 'Buscar…' : 'Pesquisar qualquer coisa...';
+};
 
 iniciar();
 </script>
