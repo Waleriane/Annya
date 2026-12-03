@@ -1583,6 +1583,65 @@ details.mais .campos{margin-top:16px}
 .cf-anexo.novo .cf-anexo-prev{box-shadow:inset 0 0 0 2px var(--verde)}
 .cf-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1rem;line-height:1;cursor:pointer}
 @media (max-width:700px){.cf-m-cab{flex-wrap:wrap}.modal-cofre .modal-rodape{flex-wrap:wrap}}
+/* ===== Carrossel + aprovação da equipe ===== */
+.arte-qtd{position:absolute;left:8px;top:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;font-size:.66rem;font-weight:700;color:#fff;background:rgba(0,0,0,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:3px 8px 3px 6px;border-radius:99px}
+.arte-qtd .i{width:12px;height:12px}
+.car-editor{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.car{position:relative;width:100%;max-width:420px}
+.car-trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 9% 14px;scrollbar-width:none;outline:none;overscroll-behavior-x:contain}
+.car-trilho::-webkit-scrollbar{display:none}
+.car-lam{flex:0 0 82%;margin:0;scroll-snap-align:center;position:relative}
+.gav-midia .car-lam .arte,.car-lam .arte{width:100%!important;aspect-ratio:4/5;border-radius:16px;box-shadow:0 22px 44px -24px rgba(23,26,25,.55)}
+.car-lam .arte img,.car-lam .arte video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.car-lam figcaption{position:absolute;left:10px;top:10px;z-index:3;min-width:24px;height:24px;padding:0 7px;border-radius:99px;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.car-seta{position:absolute;top:calc(50% - 26px);z-index:4;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.95);color:#171A19;box-shadow:0 8px 22px -8px rgba(0,0,0,.45);cursor:pointer;transition:transform .2s}
+.car-seta:hover{transform:scale(1.07)}
+.car-seta .i{width:18px;height:18px}
+.car-seta.esq{left:2px}.car-seta.dir{right:2px}
+.car-seta[hidden]{display:none}
+.car-rod{display:flex;align-items:center;justify-content:center;gap:12px;font-size:.78rem;color:var(--texto-2,#5C615E)}
+.car-cont{font-weight:600;font-variant-numeric:tabular-nums}
+.car-pontos{display:flex;gap:5px}
+.car-pontos i{width:6px;height:6px;border-radius:99px;background:rgba(23,26,25,.22);transition:width .25s,background .25s}
+.car-pontos i.on{width:16px;background:var(--verde,#0F766E)}
+.car-tiras{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:420px}
+.car-tira{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:grab;user-select:none}
+.car-tira b{font-size:.66rem;font-weight:600;color:var(--texto-2,#5C615E)}
+.car-mini{width:54px;height:66px;border-radius:9px;overflow:hidden;border:2px solid transparent;padding:0;background:#E4E4DE;cursor:pointer;position:relative}
+.car-tira.on .car-mini{border-color:var(--verde,#0F766E)}
+.car-mini img,.car-mini video{position:static!important;width:100%!important;height:100%!important;object-fit:cover;display:block}
+.car-mini-vazia{display:grid;place-items:center;height:100%;font-weight:700;color:#8A8F8C}
+.car-tirar{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;border:0;display:grid;place-items:center;background:#171A19;color:#fff;cursor:pointer;opacity:0;transition:opacity .15s}
+.car-tirar .i{width:11px;height:11px}
+.car-tira:hover .car-tirar,.car-tira:focus-within .car-tirar{opacity:1}
+@media (hover:none){.car-tirar{opacity:1}}
+.car-tira.sortable-chosen .car-mini{box-shadow:0 10px 22px -8px rgba(0,0,0,.5)}
+.car-tira.sortable-ghost{opacity:.35}
+.car-add{width:54px;height:66px;border-radius:9px;border:1.5px dashed #B9BCB5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.6rem;color:#5C615E;cursor:pointer;background:rgba(255,255,255,.6)}
+.car-add .i{width:16px;height:16px}
+.car-add:hover{border-color:var(--verde,#0F766E);color:var(--verde,#0F766E)}
+.car-dica{margin:0}
+.car-vazio{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.car-vazio p{margin:0;font-size:.82rem;color:#5C615E;max-width:280px}
+.ver-versao.car-editor .car{max-width:400px}
+.etapa-n{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#171A19;color:#fff;font-size:.72rem;font-weight:700;vertical-align:2px}
+.aprov.eq{margin-bottom:0;padding-bottom:22px;border-bottom:1px dashed #DADBD5}
+.aprov.eq + .aprov{margin-top:22px}
+.eq-estado{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;font-size:.88rem;line-height:1.45;margin:6px 0 10px}
+.eq-estado .i{flex:none;width:18px;height:18px;margin-top:1px}
+.eq-estado.ok{background:#E7F4EF;color:#0B5A4F}
+.eq-estado.espera{background:#FFF6E5;color:#7A4A06}
+.eq-estado.alt{background:#FDECEC;color:#8A1F1F}
+.eq-botoes{display:flex;gap:8px;flex-wrap:wrap}
+.eq-botoes .btn{flex:1;min-width:130px;justify-content:center}
+.eq-ajuste{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.eq-ajuste textarea{width:100%;border-radius:12px;border:1px solid #D9DAD4;padding:10px 12px;font:inherit;resize:vertical}
+.eq-ajuste[hidden]{display:none}
+.eq-link{font-size:.82rem}
+.ap-equipe{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:.78rem;font-weight:600;color:#7A4A06}
+.ap-equipe.ok{color:#0B5A4F}
+.ap-equipe .i{width:14px;height:14px}
+@media (max-width:820px){.car{max-width:340px}}
 </style>
 </head>
 <body>
@@ -3371,13 +3430,15 @@ async function salvarConteudo(form){
   const b = form.querySelector('[type=submit]'); b.disabled = true; b.textContent = e.arquivo ? 'Enviando arte…' : 'Salvando…';
   try {
     if (e.arquivo){ Object.assign(obj, await api.enviarMidia(e.arquivo, obj.cliente_id)); obj.midia_tipo = e.k.midia_tipo; }
+    if (window.antesDeSalvarConteudo) await window.antesDeSalvarConteudo(obj, e, b);
     let salvo = e.novo ? await api.insert('conteudos', obj) : await api.update('conteudos', e.k.id, obj);
     if (e.enviar && window.enviarParaAprovacao){ b.textContent = 'Enviando ao cliente…'; salvo = await window.enviarParaAprovacao(salvo); }
+    else if (e.enviarEquipe && window.enviarParaEquipe){ b.textContent = 'Enviando para a equipe…'; salvo = await window.enviarParaEquipe(salvo, e.enviarEquipe); }
     await resolverMidias([salvo]).catch(() => {});
     aplicarConteudoSalvo(salvo);
     fecharGaveta();
-    avisar(e.enviar ? `Versão ${salvo._versao} enviada para ${clientePorId(salvo.cliente_id)?.nome || 'o cliente'} aprovar.` : e.novo ? `Conteúdo #${salvo.numero} criado.` : 'Conteúdo salvo.');
-  } catch (err){ avisar(msgErro(err)); e.enviar = false; b.disabled = false; b.textContent = e.novo ? 'Criar conteúdo' : 'Salvar'; }
+    avisar(e.enviarEquipe && !e.enviar ? 'Enviado para a equipe aprovar. Todo mundo da equipe recebe um aviso.' : e.enviar ? `Versão ${salvo._versao} enviada para ${clientePorId(salvo.cliente_id)?.nome || 'o cliente'} aprovar.` : e.novo ? `Conteúdo #${salvo.numero} criado.` : 'Conteúdo salvo.');
+  } catch (err){ avisar(msgErro(err)); e.enviar = false; e.enviarEquipe = false; b.disabled = false; b.textContent = e.novo ? 'Criar conteúdo' : 'Salvar'; }
 }
 function aplicarConteudoSalvo(k, removido = false){
   const aplicar = arr => {
@@ -4725,8 +4786,8 @@ function htmlThread(comentarios, decisoes){
 function secaoAprovacao(k, versoes, comentarios, decisoes){
   const prox = (versoes[0]?.numero || 0) + 1;
   const c = clientePorId(k.cliente_id);
-  return `<section class="aprov">
-    <div class="aprov-cab"><h3>Aprovação do cliente</h3>${k.id ? pillConteudo(k.status) : ''}</div>
+  return `${window.caixaEquipe ? window.caixaEquipe(k) : ''}<section class="aprov">
+    <div class="aprov-cab"><h3>${window.caixaEquipe ? '<span class="etapa-n">2</span>' : ''}Aprovação do cliente</h3>${k.id ? pillConteudo(k.status) : ''}</div>
     <button type="button" class="btn btn-verde aprov-enviar" data-acao="enviar-aprovacao">${icone('entregas')}${versoes.length ? `Enviar nova versão (V${prox})` : 'Enviar para o cliente aprovar'}</button>
     <p class="aprov-dica">Salva o que está na tela e envia para o portal${c ? ` de ${esc(c.nome)}` : ''}. O cliente recebe um aviso na hora.</p>
     ${versoes.length ? `<div class="versoes">${versoes.map((v, i) => `<button type="button" class="versao ${i === 0 ? 'atual' : ''}" data-acao="ver-versao" data-id="${esc(v.id)}">
@@ -4778,7 +4839,7 @@ function paginaAprovacoes(){
     <div id="ap-corpo"><div class="galeria">${'<div class="esq" style="height:300px;border-radius:18px"></div>'.repeat(5)}</div></div>`;
 }
 async function carregarAprovacoes(){
-  const itens = await api.list('conteudos', { in:{ status:['aguardando_cliente','alteracao_solicitada','aprovado'] }, order:'atualizado_em', desc:true, limit:300 });
+  const itens = await api.list('conteudos', { in:{ status:['revisao_interna','aguardando_cliente','alteracao_solicitada','aprovado'] }, order:'atualizado_em', desc:true, limit:300 });
   aprovP.itens = itens.filter(k => k.status !== 'aprovado' || diffDias(k.aprovado_em || k.atualizado_em || dia(-1)) >= -14);
   const ids = aprovP.itens.map(k => k.id);
   aprovP.versoes = ids.length ? await api.list('conteudo_versoes', { in:{ conteudo_id:ids }, order:'numero', desc:true }) : [];
@@ -4789,13 +4850,15 @@ function cardAprovacao(k, i){
   const v = aprovP.versoes.find(x => x.conteudo_id === k.id);
   const desde = k.atualizado_em || k.criado_em;
   const dias = desde ? -diffDias(desde) : 0;
-  const tempo = k.status === 'aguardando_cliente' ? (dias <= 0 ? 'Enviado hoje' : `Esperando há ${dias} ${dias === 1 ? 'dia' : 'dias'}`)
+  const tempo = k.status === 'revisao_interna' ? (k.aprovado_equipe_em ? `Aprovado por ${k.aprovado_equipe_nome || 'equipe'}` : `Enviado ${tempoRelativo(k.enviado_equipe_em || desde)}${k.enviado_equipe_nome ? ' por ' + k.enviado_equipe_nome : ''}`)
+    : k.status === 'aguardando_cliente' ? (dias <= 0 ? 'Enviado hoje' : `Esperando há ${dias} ${dias === 1 ? 'dia' : 'dias'}`)
     : k.status === 'aprovado' ? `Aprovado ${tempoRelativo(k.aprovado_em || desde)}` : `Pedido ${tempoRelativo(desde)}`;
   return `<article class="kc ap-card interativo entra" style="--i:${Math.min(i, 12)}" data-conteudo="${esc(k.id)}" tabindex="0">
     ${arteHTML(k)}
     <div class="kc-info">
       <span class="kc-cli"><span class="avatar mini" style="--cor:${esc(c?.cor || '#0F766E')}">${iniciais(c?.nome)}</span><span>${esc(c?.nome || '')}</span></span>
       <div class="kc-tit">${esc(k.titulo)}</div>
+      ${k.status === 'revisao_interna' ? `<p class="ap-equipe ${k.aprovado_equipe_em ? 'ok' : ''}">${icone(k.aprovado_equipe_em ? 'check' : 'clientes')}${k.aprovado_equipe_em ? 'Pronto para enviar ao cliente' : 'Esperando a equipe aprovar'}</p>` : ''}
       ${k.status === 'alteracao_solicitada' && k.pedido_alteracao ? `<p class="ap-pedido">“${esc(k.pedido_alteracao)}”</p>` : ''}
       <div class="kc-rodape"><span class="ap-tempo ${k.status === 'aguardando_cliente' && dias >= 3 ? 'demora' : ''}">${tempo}</span><span class="kc-num">${v ? 'V' + v.numero + ' ' : ''}#${esc(k.numero)}</span></div>
     </div>
@@ -4806,12 +4869,14 @@ function renderAprovacoes(){
   document.getElementById('ap-ferr').innerHTML = chipsClientes('ap', aprovP.cliente);
   const lst = aprovP.itens.filter(k => (aprovP.cliente === 'todos' || k.cliente_id === aprovP.cliente) && clientePorId(k.cliente_id));
   const grupos = [
+    ['revisao_interna', 'Aprovação da equipe', 'Primeiro a equipe aprova, depois vai para o cliente.'],
     ['alteracao_solicitada', 'Pediram alteração', 'Ajuste e envie uma nova versão.'],
     ['aguardando_cliente', 'Com o cliente', 'Esperando a resposta pelo portal.'],
     ['aprovado', 'Aprovados nos últimos 14 dias', '']
   ];
   const nAg = lst.filter(k => k.status === 'aguardando_cliente').length, nAlt = lst.filter(k => k.status === 'alteracao_solicitada').length;
-  document.getElementById('ap-resumo').textContent = `${nAg} com o cliente, ${nAlt} ${nAlt === 1 ? 'pedido de alteração' : 'pedidos de alteração'}.`;
+  const nEq = lst.filter(k => k.status === 'revisao_interna').length;
+  document.getElementById('ap-resumo').textContent = `${nEq ? nEq + ' com a equipe, ' : ''}${nAg} com o cliente, ${nAlt} ${nAlt === 1 ? 'pedido de alteração' : 'pedidos de alteração'}.`;
   let i = 0;
   const html = grupos.map(([s, t, d]) => {
     const g = lst.filter(k => k.status === s);
@@ -7342,6 +7407,355 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
   else if (tipo === 'dragleave'){ if (!z.contains(e.relatedTarget)) z.classList.remove('alvo'); }
   else { z.classList.remove('alvo'); cofre.novosArquivos.push(...e.dataTransfer.files); mostrarNovosArquivos(); }
 }));
+
+
+/* =====================================================================
+   CARROSSEL (várias lâminas em sequência) + APROVAÇÃO DA EQUIPE
+   1º a equipe aprova → 2º vai para o cliente. Tudo fica salvo no histórico.
+   ===================================================================== */
+Object.assign(ICONES, {
+  camadas:'<rect x="7.5" y="3.5" width="13" height="13" rx="2.5"/><path d="M4 7.5v10a2.5 2.5 0 0 0 2.5 2.5h10"/>',
+  esq:'<path d="m14.5 6-6 6 6 6"/>',
+  dir:'<path d="m9.5 6 6 6-6 6"/>'
+});
+const ehCarrossel = k => (k?.formato || '') === 'Carrossel';
+const slidesDe = k => Array.isArray(k?.slides) ? k.slides : [];
+const urlSlide = s => s?.preview || s?.url || (s?.path && midiaCache[s.path]) || null;
+
+/* ---------- Demonstração: carrosséis de exemplo ---------- */
+function laminaDemo(n, total, cor, titulo){
+  const textos = ['Você sente isso?', 'O que causa', 'O que fazer', 'Erros comuns', 'Agende sua avaliação', 'Dica extra'];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${cor}" stop-opacity=".75"/><stop offset="1" stop-color="${cor}"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><circle cx="340" cy="70" r="120" fill="#fff" fill-opacity=".12"/><text x="36" y="70" font-family="Arial" font-size="20" fill="#fff" fill-opacity=".8">${n} / ${total}</text><text x="36" y="${n === 1 ? 250 : 230}" font-family="Arial" font-weight="700" font-size="${n === 1 ? 40 : 34}" fill="#fff">${n === 1 ? titulo.slice(0, 18) : textos[(n - 1) % textos.length]}</text>${n === 1 ? `<text x="36" y="300" font-family="Arial" font-weight="700" font-size="40" fill="#fff">${titulo.slice(18, 36)}</text>` : '<rect x="36" y="270" width="260" height="10" rx="5" fill="#fff" fill-opacity=".5"/><rect x="36" y="295" width="200" height="10" rx="5" fill="#fff" fill-opacity=".5"/>'}<text x="36" y="460" font-family="Arial" font-size="16" fill="#fff" fill-opacity=".8">${n < total ? 'arraste para o lado →' : ''}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+if (MODO_DEMO){
+  const cores = { c1:'#0F766E', c2:'#B45309', c3:'#6D28D9' };
+  [['k2', 5], ['k6', 4], ['k7', 3]].forEach(([id, n]) => {
+    const k = demo.conteudos.find(x => x.id === id); if (!k) return;
+    const cor = (demo.clientes || []).find(c => c.id === k.cliente_id)?.cor || cores[k.cliente_id] || '#0F766E';
+    k.slides = Array.from({ length:n }, (_, i) => ({ url:laminaDemo(i + 1, n, cor, k.titulo), tipo:'imagem' }));
+    k.midia_url = k.slides[0].url; k.midia_tipo = 'imagem';
+  });
+  const k2 = demo.conteudos.find(x => x.id === 'k2');
+  if (k2) Object.assign(k2, { enviado_equipe_nome:'Bia', enviado_equipe_por:'demo-bia', enviado_equipe_em:dia(-1) });
+  const k6 = demo.conteudos.find(x => x.id === 'k6');
+  if (k6){
+    Object.assign(k6, { aprovado_equipe_nome:'Bia', aprovado_equipe_em:dia(-4) });
+    demo.conteudo_versoes.filter(v => v.conteudo_id === 'k6').forEach(v => { v.slides = k6.slides; v.midia_url = k6.midia_url; v.midia_tipo = 'imagem'; });
+  }
+}
+
+/* ---------- Links assinados também para cada lâmina ---------- */
+const _resolverMidiasCar = resolverMidias;
+resolverMidias = async function(itens){
+  await _resolverMidiasCar(itens);
+  const faltam = [...new Set((itens || []).flatMap(k => slidesDe(k).map(s => s.path)).filter(p => p && !midiaCache[p]))];
+  if (faltam.length) Object.assign(midiaCache, await api.urlsMidia(faltam));
+};
+window.resolverMidias = resolverMidias;
+
+/* ---------- Capa nos cards: mostra quantas lâminas tem ---------- */
+const _arteHTMLCar = arteHTML;
+arteHTML = function(k, urlForcada){
+  let h = _arteHTMLCar(k, urlForcada);
+  const n = slidesDe(k).length;
+  if (ehCarrossel(k) && n > 1){
+    h = h.replace('<span class="arte-pontos"><i></i><i></i><i></i><i></i></span>',
+      `<span class="arte-pontos">${'<i></i>'.repeat(Math.min(n, 8))}</span><span class="arte-qtd" title="${n} lâminas">${icone('camadas')}${n}</span>`);
+  }
+  return h;
+};
+
+/* ---------- O carrossel em sequência ---------- */
+function laminaHTML(s, i, k){
+  const url = urlSlide(s);
+  const c = clientePorId(k?.cliente_id);
+  if (url && s.tipo === 'video') return `<video src="${esc(url)}#t=0.1" controls playsinline preload="metadata"></video>`;
+  if (url) return `<img src="${esc(url)}" alt="Lâmina ${i + 1}" loading="lazy" draggable="false">`;
+  return `<span class="arte-gerada v${i % 3}" style="--cor:${esc(c?.cor || '#0F766E')}"><span class="ag-cli">${esc(c?.nome || '')}</span><span class="ag-tit">Lâmina ${i + 1}</span></span>`;
+}
+function carrosselHTML(slides, k){
+  const n = slides.length;
+  return `<div class="car" data-car>
+    <div class="car-trilho" tabindex="0" aria-label="Carrossel com ${n} lâminas">
+      ${slides.map((s, i) => `<figure class="car-lam"><span class="arte">${laminaHTML(s, i, k)}</span><figcaption>${i + 1}</figcaption></figure>`).join('')}
+    </div>
+    ${n > 1 ? `<button type="button" class="car-seta esq" data-car-acao="ant" aria-label="Lâmina anterior" hidden>${icone('esq')}</button>
+    <button type="button" class="car-seta dir" data-car-acao="prox" aria-label="Próxima lâmina">${icone('dir')}</button>` : ''}
+    <div class="car-rod"><span class="car-cont">1 de ${n}</span>${n > 1 ? `<span class="car-pontos">${slides.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span>` : ''}</div>
+  </div>`;
+}
+function atualizarCar(car){
+  const t = car.querySelector('.car-trilho'); if (!t) return;
+  const lams = [...t.children]; if (!lams.length) return;
+  const centro = t.scrollLeft + t.clientWidth / 2;
+  let idx = 0, melhor = 1e9;
+  lams.forEach((l, i) => { const d = Math.abs(l.offsetLeft + l.offsetWidth / 2 - centro); if (d < melhor){ melhor = d; idx = i; } });
+  car.dataset.i = idx;
+  const cont = car.querySelector('.car-cont'); if (cont) cont.textContent = `${idx + 1} de ${lams.length}`;
+  car.querySelectorAll('.car-pontos i').forEach((p, i) => p.classList.toggle('on', i === idx));
+  const a = car.querySelector('.car-seta.esq'), b = car.querySelector('.car-seta.dir');
+  if (a) a.hidden = idx === 0; if (b) b.hidden = idx === lams.length - 1;
+  car.closest('.gav-midia')?.querySelectorAll('.car-tira').forEach((x, i) => x.classList.toggle('on', i === idx));
+}
+function irParaLamina(car, idx){
+  const t = car.querySelector('.car-trilho'); const l = t?.children[idx]; if (!l) return;
+  t.scrollTo({ left:l.offsetLeft - (t.clientWidth - l.offsetWidth) / 2, behavior:'smooth' });
+}
+document.addEventListener('scroll', e => {
+  const t = e.target; if (!(t instanceof Element) || !t.classList.contains('car-trilho')) return;
+  clearTimeout(t._tm); t._tm = setTimeout(() => atualizarCar(t.closest('.car')), 60);
+}, true);
+
+/* ---------- Gaveta: montar o carrossel ---------- */
+function garantirSlides(e){
+  if (e.slides) return e.slides;
+  let sl = slidesDe(e.k).map(s => ({ ...s }));
+  if (!sl.length && (e.k.midia_path || e.k.midia_url)) sl = [{ path:e.k.midia_path || null, url:e.k.midia_url || null, tipo:e.k.midia_tipo || 'imagem' }];
+  if (e.arquivo){ sl.push({ file:e.arquivo, preview:e.preview, tipo:e.k.midia_tipo || 'imagem' }); e.arquivo = null; e.preview = null; e.slidesMexeu = true; }
+  e.slides = sl;
+  return sl;
+}
+const formatoNaTela = () => document.querySelector('#form-conteudo [name=formato]:checked')?.value || state.edit?.k.formato;
+const carrosselNaTela = () => formatoNaTela() === 'Carrossel';
+
+const _previewGavetaCar = previewGaveta;
+previewGaveta = function(){
+  const e = state.edit;
+  if (!e || !carrosselNaTela()) return _previewGavetaCar();
+  const sl = garantirSlides(e);
+  const f = document.getElementById('form-conteudo');
+  const k = { ...e.k, cliente_id:f?.cliente_id.value || e.k.cliente_id, titulo:f?.titulo.value || e.k.titulo };
+  if (!sl.length) return `<div class="car-editor"><div class="car-vazio">${_previewGavetaCar()}<p>Carrossel: envie as lâminas na ordem (pode escolher várias de uma vez).</p></div></div>`;
+  return `<div class="car-editor">
+    ${carrosselHTML(sl, k)}
+    <div class="car-tiras" id="car-tiras">
+      ${sl.map((s, i) => `<div class="car-tira" data-i="${i}" title="Lâmina ${i + 1}">
+        <button type="button" class="car-mini" data-car-acao="ir" data-i="${i}" aria-label="Ver lâmina ${i + 1}">${urlSlide(s) ? (s.tipo === 'video' ? `<video src="${esc(urlSlide(s))}#t=0.1" muted preload="metadata"></video>` : `<img src="${esc(urlSlide(s))}" alt="" draggable="false">`) : `<span class="car-mini-vazia">${i + 1}</span>`}</button>
+        <b>${i + 1}${i === 0 ? ' · capa' : ''}</b>
+        <button type="button" class="car-tirar" data-car-acao="remover" data-i="${i}" aria-label="Tirar lâmina ${i + 1}">${icone('x')}</button>
+      </div>`).join('')}
+      <label class="car-add" title="Adicionar lâminas">${icone('mais')}<span>Adicionar</span><input type="file" id="inp-slides" accept="image/*,video/*" multiple hidden></label>
+    </div>
+    <p class="midia-dica car-dica">Arraste as miniaturas para mudar a ordem. A primeira é a capa.</p>
+  </div>`;
+};
+const _atualizarPreviewCar = atualizarPreview;
+atualizarPreview = function(){
+  _atualizarPreviewCar();
+  ajustarBotoesMidia();
+  ligarOrdemLaminas();
+};
+function ajustarBotoesMidia(){
+  const car = carrosselNaTela();
+  const lab = document.querySelector('#gav-midia .midia-acoes label');
+  const inp = document.getElementById('inp-midia');
+  if (!lab || !inp) return;
+  inp.multiple = car;
+  const txt = [...lab.childNodes].find(n => n.nodeType === 3);
+  if (txt) txt.textContent = car ? 'Enviar lâminas' : 'Enviar arte ou vídeo';
+  const link = document.querySelector('#gav-midia [data-acao="midia-link"]'); if (link) link.hidden = car;
+  const rem = document.getElementById('btn-remover-midia');
+  if (rem && car){ rem.hidden = !(state.edit?.slides?.length); rem.textContent = 'Tirar todas'; }
+  else if (rem) rem.textContent = 'Remover';
+  const dica = document.querySelector('#gav-midia > .midia-dica');
+  if (dica) dica.textContent = car ? 'Ou arraste vários arquivos para cá, na ordem do carrossel.' : 'Ou arraste o arquivo para cá. Sem arte, a ANYA mostra uma prévia com o título.';
+  const c = document.querySelector('#gav-preview .car'); if (c) requestAnimationFrame(() => atualizarCar(c));
+}
+function ligarOrdemLaminas(){
+  const lista = document.getElementById('car-tiras'); if (!lista || lista._ligada) return;
+  lista._ligada = true;
+  carregarSortable().then(Sortable => {
+    if (!document.body.contains(lista)) return;
+    Sortable.create(lista, {
+      animation:180, draggable:'.car-tira', filter:'.car-tirar', preventOnFilter:false, forceFallback:true, fallbackTolerance:4,
+      onEnd: ev => {
+        if (ev.oldIndex === ev.newIndex) return;
+        const sl = state.edit.slides; const [m] = sl.splice(ev.oldIndex, 1); sl.splice(ev.newIndex, 0, m);
+        state.edit.slidesMexeu = true; atualizarPreview();
+      }
+    });
+  }).catch(() => {});
+}
+const _abrirGavetaCar = abrirGaveta;
+abrirGaveta = function(k, novo = false){
+  _abrirGavetaCar(k, novo);
+  if (state.edit) ajustarBotoesMidia(), ligarOrdemLaminas();
+  setTimeout(() => {
+    if (!matchMedia('(max-width:820px)').matches || !state.edit) return;
+    if (document.activeElement?.id === 'g-titulo') document.activeElement.blur();
+    document.querySelector('.gav-meio')?.scrollTo(0, 0); document.querySelector('.gav-corpo')?.scrollTo(0, 0);
+  }, 120);
+};
+function adicionarLaminas(files){
+  const e = state.edit; if (!e) return;
+  const sl = garantirSlides(e);
+  let n = 0;
+  for (const f of files){
+    if (!/^image\/|^video\//.test(f.type)){ avisar(`“${f.name}” não é imagem nem vídeo.`); continue; }
+    if (f.size > 50 * 1024 * 1024){ avisar(`“${f.name}” passa de 50 MB.`); continue; }
+    sl.push({ file:f, preview:URL.createObjectURL(f), tipo:f.type.startsWith('video') ? 'video' : 'imagem' }); n++;
+  }
+  if (sl.length > 20) avisar('O Instagram aceita até 20 lâminas por carrossel.');
+  if (!n) return;
+  e.slidesMexeu = true;
+  atualizarPreview();
+  const c = document.querySelector('#gav-preview .car');
+  if (c) setTimeout(() => irParaLamina(c, sl.length - n), 80);
+}
+// arquivos escolhidos ou arrastados quando é carrossel (aceita vários)
+document.addEventListener('change', e => {
+  if (!['inp-midia', 'inp-slides'].includes(e.target.id) || !state.edit || !carrosselNaTela()) return;
+  e.stopImmediatePropagation();
+  adicionarLaminas([...e.target.files]); e.target.value = '';
+}, true);
+document.addEventListener('drop', e => {
+  const midia = e.target.closest?.('#gav-midia');
+  if (!midia || !e.dataTransfer?.files?.length || !state.edit || !carrosselNaTela()) return;
+  e.preventDefault(); e.stopImmediatePropagation(); midia.classList.remove('alvo');
+  adicionarLaminas([...e.dataTransfer.files]);
+}, true);
+document.addEventListener('click', e => {
+  const rem = e.target.closest?.('#btn-remover-midia');
+  if (rem && state.edit && carrosselNaTela()){
+    e.stopImmediatePropagation();
+    if (!confirm('Tirar todas as lâminas deste carrossel?')) return;
+    (state.edit.slides || []).forEach(s => s.file && URL.revokeObjectURL(s.preview));
+    state.edit.slides = []; state.edit.slidesMexeu = true;
+    Object.assign(state.edit.k, { midia_path:null, midia_url:null });
+    atualizarPreview(); return;
+  }
+}, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-car-acao]'); if (!b) return;
+  const car = b.closest('.car') || document.querySelector('#gav-preview .car');
+  const ac = b.dataset.carAcao;
+  if (ac === 'ant' || ac === 'prox'){ const i = +(car.dataset.i || 0) + (ac === 'ant' ? -1 : 1); irParaLamina(car, Math.max(0, i)); }
+  else if (ac === 'ir') irParaLamina(car, +b.dataset.i);
+  else if (ac === 'remover'){
+    const sl = state.edit?.slides; if (!sl) return;
+    const [s] = sl.splice(+b.dataset.i, 1); if (s?.file) URL.revokeObjectURL(s.preview);
+    state.edit.slidesMexeu = true; atualizarPreview();
+  }
+  else if (ac === 'enviar-equipe'){
+    const f = document.getElementById('form-conteudo'); if (!f?.reportValidity()) return;
+    state.edit.enviarEquipe = true; f.requestSubmit();
+  }
+  else if (ac === 'aprovar-equipe') decidirEquipe(true);
+  else if (ac === 'ajuste-equipe'){ const box = document.getElementById('eq-ajuste'); box.hidden = !box.hidden; if (!box.hidden) box.querySelector('textarea').focus(); }
+  else if (ac === 'mandar-ajuste') decidirEquipe(false);
+});
+// teclado: setas no carrossel
+document.addEventListener('keydown', e => {
+  const t = e.target.closest?.('.car-trilho'); if (!t || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault(); const car = t.closest('.car');
+  irParaLamina(car, Math.max(0, +(car.dataset.i || 0) + (e.key === 'ArrowLeft' ? -1 : 1)));
+});
+
+/* ---------- Salvar: sobe as lâminas novas, na ordem ---------- */
+window.antesDeSalvarConteudo = async (obj, e, botao) => {
+  if (obj.formato !== 'Carrossel' || !e.slides) return;
+  const novos = e.slides.filter(s => s.file);
+  let n = 0;
+  for (const s of e.slides){
+    if (!s.file) continue;
+    botao.textContent = `Enviando lâmina ${++n} de ${novos.length}…`;
+    const r = await api.enviarMidia(s.file, obj.cliente_id);
+    s.path = r.midia_path || null; s.url = r.midia_url || null;
+    if (s.path && s.preview) midiaCache[s.path] = s.preview;
+    delete s.file;
+  }
+  obj.slides = e.slides.map(s => ({ path:s.path || null, url:s.url || null, tipo:s.tipo || 'imagem' }));
+  const capa = obj.slides[0];
+  obj.midia_path = capa?.path || null; obj.midia_url = capa?.url || null; obj.midia_tipo = capa?.tipo || null;
+};
+
+/* ---------- Ver uma versão antiga: mostra todas as lâminas dela ---------- */
+const _verVersaoCar = verVersao;
+verVersao = function(id){
+  const e = state.edit; const v = e?.aprov?.versoes.find(x => x.id === id);
+  if (!v || slidesDe(v).length < 2){ _verVersaoCar(id); return; }
+  const atual = e.aprov.versoes[0]?.id === id;
+  document.getElementById('gav-preview').innerHTML = `<div class="ver-versao car-editor"><span class="ver-tag">Vendo V${v.numero}${atual ? ' (atual)' : ''} · ${slidesDe(v).length} lâminas</span>${carrosselHTML(slidesDe(v), e.k)}${v.observacao ? `<p class="ver-obs">“${esc(v.observacao)}”</p>` : ''}<button type="button" class="link" data-acao="versao-voltar">Voltar para o que está sendo editado</button></div>`;
+  document.querySelectorAll('.versao').forEach(b => b.classList.toggle('vendo', b.dataset.id === id));
+};
+
+/* ---------- Aprovação da equipe ---------- */
+apiDemo.enviarParaEquipe = async (id, msg) => {
+  const k = demo.conteudos.find(x => x.id === id); const nome = state.membro?.nome || 'Você';
+  Object.assign(k, { status:'revisao_interna', enviado_equipe_por:state.user?.id || 'demo', enviado_equipe_nome:nome, enviado_equipe_em:new Date().toISOString(), aprovado_equipe_por:null, aprovado_equipe_nome:null, aprovado_equipe_em:null, ajuste_equipe:null, atualizado_em:new Date().toISOString() });
+  (demo.comentarios ||= []).push({ id:novoId(), cliente_id:k.cliente_id, conteudo_id:id, texto:'Enviou para a equipe aprovar' + (msg ? ': ' + msg : '.'), interno:true, do_cliente:false, autor_nome:nome, criado_em:new Date().toISOString() });
+};
+apiSupabase.enviarParaEquipe = async (id, msg) => { const { error } = await sb.rpc('enviar_para_equipe', { p_conteudo:id, p_mensagem:msg || null }); if (error) throw error; };
+apiDemo.aprovarInterno = async (id, ok, msg) => {
+  const k = demo.conteudos.find(x => x.id === id); const nome = state.membro?.nome || 'Você', agora = new Date().toISOString();
+  if (!ok && !msg) throw new Error('Escreva o que precisa ajustar.');
+  if (ok) Object.assign(k, { aprovado_equipe_por:state.user?.id || 'demo', aprovado_equipe_nome:nome, aprovado_equipe_em:agora, ajuste_equipe:null });
+  else Object.assign(k, { status:'em_criacao', ajuste_equipe:msg, aprovado_equipe_por:null, aprovado_equipe_nome:null, aprovado_equipe_em:null });
+  k.atualizado_em = agora;
+  (demo.comentarios ||= []).push({ id:novoId(), cliente_id:k.cliente_id, conteudo_id:id, texto:ok ? 'Aprovou pela equipe' + (msg ? ': ' + msg : '.') : 'Pediu ajuste: ' + msg, interno:true, do_cliente:false, autor_nome:nome, criado_em:agora });
+};
+apiSupabase.aprovarInterno = async (id, ok, msg) => { const { error } = await sb.rpc('aprovar_interno', { p_conteudo:id, p_aprovar:ok, p_mensagem:msg || null }); if (error) throw error; };
+const _enviarAprovDemoCar = apiDemo.enviarParaAprovacao;
+apiDemo.enviarParaAprovacao = async k => {
+  const n = await _enviarAprovDemoCar(k);
+  const v = demo.conteudo_versoes.find(x => x.conteudo_id === k.id && x.numero === n);
+  if (v) v.slides = slidesDe(k).map(s => ({ ...s }));
+  const d = demo.conteudos.find(x => x.id === k.id); if (d) d.ajuste_equipe = null;
+  return n;
+};
+window.enviarParaEquipe = async (salvo, msg) => {
+  await api.enviarParaEquipe(salvo.id, typeof msg === 'string' ? msg : null);
+  const [atual] = await api.list('conteudos', { eq:{ id:salvo.id } });
+  return atual || { ...salvo, status:'revisao_interna' };
+};
+async function decidirEquipe(aprovar){
+  const e = state.edit; if (!e?.k.id) return;
+  const msg = document.getElementById('eq-msg')?.value.trim() || '';
+  if (!aprovar && !msg){ avisar('Escreva o que precisa ajustar.'); document.getElementById('eq-msg')?.focus(); return; }
+  const bs = document.querySelectorAll('.aprov.eq button'); bs.forEach(b => b.disabled = true);
+  try {
+    await api.aprovarInterno(e.k.id, aprovar, aprovar ? null : msg);
+    const [atual] = await api.list('conteudos', { eq:{ id:e.k.id } });
+    if (atual){
+      Object.assign(e.k, atual);
+      const sel = document.getElementById('g-status'); if (sel) sel.value = atual.status;
+      aplicarConteudoSalvo(atual);
+    }
+    avisar(aprovar ? 'Aprovado pela equipe. Agora é só enviar para o cliente.' : 'Pedido de ajuste enviado para quem criou.');
+    window.carregarAprovacaoGaveta(e.k);
+  } catch (err){ avisar(msgErro(err)); bs.forEach(b => b.disabled = false); }
+}
+window.caixaEquipe = k => {
+  const eu = state.user?.id;
+  let corpo;
+  if (k.aprovado_equipe_em && k.status === 'revisao_interna'){
+    corpo = `<div class="eq-estado ok">${icone('check')}<span><b>Aprovado por ${esc(k.aprovado_equipe_nome || 'equipe')}</b> ${tempoRelativo(k.aprovado_equipe_em)}. Agora envie para o cliente (passo 2).</span></div>
+      <button type="button" class="link eq-link" data-car-acao="enviar-equipe">Mudou algo? Enviar de novo para a equipe</button>`;
+  } else if (k.status === 'revisao_interna'){
+    const fuiEu = k.enviado_equipe_por && k.enviado_equipe_por === eu;
+    corpo = `<div class="eq-estado espera">${icone('clientes')}<span><b>Esperando a equipe</b>${k.enviado_equipe_nome ? ` · enviado por ${esc(fuiEu ? 'você' : k.enviado_equipe_nome)}` : ''}${k.enviado_equipe_em ? ` ${tempoRelativo(k.enviado_equipe_em)}` : ''}.</span></div>
+      <div class="eq-botoes">
+        <button type="button" class="btn btn-verde" data-car-acao="aprovar-equipe">${icone('check')}Aprovar</button>
+        <button type="button" class="btn btn-claro" data-car-acao="ajuste-equipe">${icone('editar')}Pedir ajuste</button>
+      </div>
+      <div class="eq-ajuste" id="eq-ajuste" hidden>
+        <textarea id="eq-msg" rows="2" placeholder="O que precisa mudar? Ex.: trocar a lâmina 3, letra maior na capa"></textarea>
+        <button type="button" class="btn btn-verde" data-car-acao="mandar-ajuste">Enviar pedido de ajuste</button>
+      </div>
+      ${fuiEu ? '<p class="aprov-dica">Você enviou. O ideal é outra pessoa da equipe conferir.</p>' : ''}`;
+  } else if (k.ajuste_equipe){
+    corpo = `<div class="eq-estado alt">${icone('editar')}<span><b>A equipe pediu ajuste:</b> “${esc(k.ajuste_equipe)}”</span></div>
+      <button type="button" class="btn btn-claro aprov-enviar" data-car-acao="enviar-equipe">${icone('clientes')}Ajustei, enviar de novo para a equipe</button>`;
+  } else if (['aguardando_cliente', 'alteracao_solicitada', 'aprovado', 'publicado'].includes(k.status) && k.aprovado_equipe_em){
+    corpo = `<div class="eq-estado ok">${icone('check')}<span>Aprovado por ${esc(k.aprovado_equipe_nome || 'equipe')} ${tempoRelativo(k.aprovado_equipe_em)}.</span></div>
+      ${k.status === 'alteracao_solicitada' ? `<button type="button" class="link eq-link" data-car-acao="enviar-equipe">Ajustou? Mandar para a equipe conferir antes</button>` : ''}`;
+  } else {
+    corpo = `<button type="button" class="btn btn-claro aprov-enviar" data-car-acao="enviar-equipe">${icone('clientes')}Enviar para a equipe aprovar</button>
+      <p class="aprov-dica">Salva o que está na tela e avisa todo mundo da equipe. Depois de aprovado, você envia para o cliente.</p>`;
+  }
+  return `<section class="aprov eq"><div class="aprov-cab"><h3><span class="etapa-n">1</span>Aprovação da equipe</h3></div>${corpo}</section>`;
+};
 
 iniciar();
 </script>

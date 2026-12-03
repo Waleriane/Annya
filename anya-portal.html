@@ -467,6 +467,27 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .fd-aprovar small{color:var(--texto-2);font-size:.86rem}
 .fd-celular{max-width:420px;margin:0 auto}
 @media (max-width:600px){.fd-aprovar{flex-wrap:wrap}.fd-aprovar .btn{width:100%}}
+/* ===== Carrossel ===== */
+.arte-qtd{position:absolute;left:8px;top:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;color:#fff;background:rgba(0,0,0,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:3px 8px 3px 6px;border-radius:99px}
+.arte-qtd .i{width:12px;height:12px}
+.car{position:relative;width:min(100%,480px);margin:0 auto}
+.car-trilho{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 7% 14px;scrollbar-width:none;outline:none;overscroll-behavior-x:contain}
+.car-trilho::-webkit-scrollbar{display:none}
+.car-lam{flex:0 0 86%;margin:0;scroll-snap-align:center;position:relative}
+.car-lam .arte{width:100%;aspect-ratio:4/5;border-radius:18px;box-shadow:0 26px 50px -28px rgba(23,26,25,.55)}
+.car-lam figcaption{position:absolute;left:10px;top:10px;z-index:3;min-width:24px;height:24px;padding:0 7px;border-radius:99px;display:grid;place-items:center;font-size:.72rem;font-weight:700;color:#fff;background:rgba(0,0,0,.45)}
+.car-seta{position:absolute;top:calc(50% - 44px);z-index:4;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.95);color:#171A19;box-shadow:0 8px 22px -8px rgba(0,0,0,.45);cursor:pointer}
+.car-seta .i{width:18px;height:18px}
+.car-seta.esq{left:0}.car-seta.dir{right:0}
+.car-seta[hidden]{display:none}
+.car-rod{display:flex;align-items:center;justify-content:center;gap:12px;font-size:.8rem;color:#5C615E}
+.car-cont{font-weight:600;font-variant-numeric:tabular-nums}
+.car-pontos{display:flex;gap:5px}
+.car-pontos i{width:6px;height:6px;border-radius:99px;background:rgba(23,26,25,.22);transition:width .25s,background .25s}
+.car-pontos i.on{width:16px;background:#0F766E}
+.car-dica{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:.8rem;color:#5C615E;text-align:center}
+.car-dica .i{width:14px;height:14px;flex:none}
+@media (hover:none){.car-seta{display:none}}
 </style>
 </head>
 <body>
@@ -1483,6 +1504,99 @@ function dadosDemoFeedPortal(){
 dadosDemoFeedPortal();
 const sairAntesFeedP = sair;
 sair = async function(){ await sairAntesFeedP(); dadosDemoFeedPortal(); };
+
+
+/* =====================================================================
+   CARROSSEL: o cliente vê todas as lâminas em sequência
+   ===================================================================== */
+Object.assign(ICONES, {
+  camadas:'<rect x="7.5" y="3.5" width="13" height="13" rx="2.5"/><path d="M4 7.5v10a2.5 2.5 0 0 0 2.5 2.5h10"/>',
+  esq:'<path d="m14.5 6-6 6 6 6"/>',
+  dir:'<path d="m9.5 6 6 6-6 6"/>'
+});
+const slidesDe = x => Array.isArray(x?.slides) ? x.slides : [];
+const urlSlide = s => s?.url || (s?.path && midias[s.path]) || null;
+const slidesAtuais = k => { const v = versaoAtual(k); return slidesDe(v).length ? slidesDe(v) : slidesDe(k); };
+
+function laminaDemoPortal(n, total, cor, titulo){
+  const textos = ['', 'O que causa', 'O que fazer', 'Erros comuns', 'Agende sua avaliação'];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><rect width="400" height="500" fill="${cor}"/><circle cx="340" cy="70" r="120" fill="#fff" fill-opacity=".12"/><text x="36" y="70" font-family="Arial" font-size="20" fill="#fff" fill-opacity=".8">${n} / ${total}</text><text x="36" y="240" font-family="Arial" font-weight="700" font-size="34" fill="#fff">${n === 1 ? titulo : textos[(n - 1) % textos.length]}</text><rect x="36" y="275" width="260" height="10" rx="5" fill="#fff" fill-opacity=".5"/><rect x="36" y="300" width="200" height="10" rx="5" fill="#fff" fill-opacity=".5"/></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+const _criarDemoCar = criarDemo;
+criarDemo = function(){
+  const d = _criarDemoCar();
+  const k = d.conteudos.find(x => x.id === 'k2');
+  if (k){
+    k.slides = Array.from({ length:5 }, (_, i) => ({ url:laminaDemoPortal(i + 1, 5, '#0F766E', k.titulo), tipo:'imagem' }));
+    k.midia_url = k.slides[0].url; k.midia_tipo = 'imagem';
+    (d.versoes || []).filter(v => v.conteudo_id === 'k2').forEach(v => { v.slides = k.slides; v.midia_url = k.midia_url; v.midia_tipo = 'imagem'; });
+  }
+  return d;
+};
+if (MODO_DEMO) demo = criarDemo();
+
+// links assinados das lâminas
+const _carregarCar = apiSupabase.carregar;
+apiSupabase.carregar = async function(){
+  const r = await _carregarCar.call(this);
+  if (!r) return r;
+  const faltam = [...new Set([...r.conteudos, ...r.versoes].flatMap(x => slidesDe(x).map(s => s.path)).filter(p => p && !midias[p]))];
+  if (faltam.length){
+    const assin = await q(sb.storage.from('arquivos').createSignedUrls(faltam, 3600));
+    assin.forEach(x => { if (x.signedUrl) midias[x.path] = x.signedUrl; });
+  }
+  return r;
+};
+
+const _arteHTMLCar = arteHTML;
+arteHTML = function(k, grande = false){
+  const sl = slidesAtuais(k);
+  if (sl.length < 2) return _arteHTMLCar(k, grande);
+  if (!grande){
+    const h = _arteHTMLCar(k, grande);
+    return h.slice(0, -7) + `<span class="arte-qtd">${icone('camadas')}${sl.length}</span></span>`;
+  }
+  const cor = state.d.cliente.cor || '#0F766E';
+  return `<div class="car" data-car>
+    <div class="car-trilho" tabindex="0" aria-label="Carrossel com ${sl.length} lâminas">
+      ${sl.map((s, i) => { const u = urlSlide(s); return `<figure class="car-lam"><span class="arte">${u ? (s.tipo === 'video' ? `<video src="${esc(u)}#t=0.1" controls playsinline preload="metadata"></video>` : `<img src="${esc(u)}" alt="Lâmina ${i + 1}" draggable="false">`) : `<span class="arte-gerada v${i % 3}" style="--cor:${esc(cor)}"><span class="ag-tit">Lâmina ${i + 1}</span></span>`}</span><figcaption>${i + 1}</figcaption></figure>`; }).join('')}
+    </div>
+    <button type="button" class="car-seta esq" data-car-acao="ant" aria-label="Lâmina anterior" hidden>${icone('esq')}</button>
+    <button type="button" class="car-seta dir" data-car-acao="prox" aria-label="Próxima lâmina">${icone('dir')}</button>
+    <div class="car-rod"><span class="car-cont">1 de ${sl.length}</span><span class="car-pontos">${sl.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span></div>
+    <p class="car-dica">${icone('camadas')}Carrossel com ${sl.length} lâminas. Deslize para o lado para ver todas.</p>
+  </div>`;
+};
+function atualizarCar(car){
+  const t = car?.querySelector('.car-trilho'); if (!t) return;
+  const lams = [...t.children]; const centro = t.scrollLeft + t.clientWidth / 2;
+  let idx = 0, melhor = 1e9;
+  lams.forEach((l, i) => { const d = Math.abs(l.offsetLeft + l.offsetWidth / 2 - centro); if (d < melhor){ melhor = d; idx = i; } });
+  car.dataset.i = idx;
+  car.querySelector('.car-cont').textContent = `${idx + 1} de ${lams.length}`;
+  car.querySelectorAll('.car-pontos i').forEach((p, i) => p.classList.toggle('on', i === idx));
+  car.querySelector('.car-seta.esq').hidden = idx === 0;
+  car.querySelector('.car-seta.dir').hidden = idx === lams.length - 1;
+}
+function irParaLamina(car, idx){
+  const t = car.querySelector('.car-trilho'); const l = t?.children[idx]; if (!l) return;
+  t.scrollTo({ left:l.offsetLeft - (t.clientWidth - l.offsetWidth) / 2, behavior:'smooth' });
+}
+document.addEventListener('scroll', e => {
+  const t = e.target; if (!(t instanceof Element) || !t.classList.contains('car-trilho')) return;
+  clearTimeout(t._tm); t._tm = setTimeout(() => atualizarCar(t.closest('.car')), 60);
+}, true);
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-car-acao]'); if (!b) return;
+  const car = b.closest('.car'); const i = +(car.dataset.i || 0) + (b.dataset.carAcao === 'ant' ? -1 : 1);
+  irParaLamina(car, Math.max(0, i));
+});
+document.addEventListener('keydown', e => {
+  const t = e.target.closest?.('.car-trilho'); if (!t || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  e.preventDefault(); const car = t.closest('.car');
+  irParaLamina(car, Math.max(0, +(car.dataset.i || 0) + (e.key === 'ArrowLeft' ? -1 : 1)));
+});
 
 iniciar();
 </script>
