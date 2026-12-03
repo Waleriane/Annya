@@ -1516,6 +1516,73 @@ details.mais .campos{margin-top:16px}
 .cv-boas b{display:block;font-size:1.1rem;color:var(--verde-escuro)}
 .cv-dica{font-size:.86rem;margin-bottom:14px}
 .aviso-erro{background:#FBE5E2;color:#9E2A1F}
+
+/* ================================================================
+   MINHA ÁREA (privada)
+   ================================================================ */
+.cab-pagina h1 .i{width:24px;height:24px;color:var(--verde);vertical-align:-2px;margin-left:4px}
+.cf-barra{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.cf-busca{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:14px;background:var(--branco);box-shadow:var(--sombra);max-width:520px}
+.cf-busca .i{width:18px;height:18px;color:var(--cinza)}
+.cf-busca input{flex:1;border:none;background:none;outline:none;font-size:.95rem}
+.cf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cf-chips .chip.ativo{background:var(--texto);color:#fff}
+.cf-pasta-acoes{display:flex;gap:16px;margin:-6px 0 14px}
+.cf-pasta-acoes .link{border:none;background:none;cursor:pointer}
+.cf-pasta-acoes .perigo{color:var(--vermelho)}
+.cf-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
+.cf-card{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;cursor:pointer}
+.cf-fotos{display:grid;gap:2px;height:150px;background:#eee}
+.cf-fotos.n2{grid-template-columns:1fr 1fr}
+.cf-fotos.n3{grid-template-columns:2fr 1fr 1fr}
+.cf-fotos.n4{grid-template-columns:repeat(4,1fr)}
+.cf-fotos{position:relative;overflow:hidden;flex:none}
+.cf-fotos img,.cf-fotos video{position:static!important;inset:auto!important;width:100%!important;height:150px!important;object-fit:cover;display:block;pointer-events:none;transform:none!important}
+.cf-card{position:relative}
+.cf-info{display:flex;flex-direction:column;gap:8px;padding:14px 16px 14px}
+.cf-topo{display:flex;align-items:center;justify-content:space-between}
+.cf-estrela{border:none;background:none;font-size:1.25rem;line-height:1;color:#d5d8d6;cursor:pointer;padding:2px;transition:color .2s,transform .2s}
+.cf-estrela:hover{transform:scale(1.15)}
+.cf-estrela.on{color:#E6A700}
+.cf-tit{font-weight:600;font-size:.98rem;line-height:1.3}
+.cf-prompt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5;color:var(--texto-2);background:var(--fundo);padding:10px 12px;border-radius:12px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.cf-rod{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cf-rod small{display:flex;align-items:center;gap:4px;font-size:.74rem;color:var(--cinza);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-rod small .i{width:13px;height:13px;flex:none}
+.cf-rod .btn-p{height:32px;padding:0 11px;font-size:.78rem;flex:none}
+.cf-vazio{max-width:520px;margin:20px auto;padding:34px 26px;text-align:center;border-radius:24px}
+.cf-vazio>span{width:60px;height:60px;margin:0 auto 14px;display:grid;place-items:center;border-radius:18px;background:var(--verde-claro);color:var(--verde)}
+.cf-vazio>span .i{width:28px;height:28px}
+.cf-vazio .sub{margin:6px 0 18px}
+.cf-trancadas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cf-trancada{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;background:repeating-linear-gradient(135deg,#fff 0 10px,#FAFAF8 10px 20px);cursor:not-allowed}
+.cf-trancada>div{flex:1;min-width:0}
+.cf-trancada b{display:block;font-weight:600;font-size:.92rem}
+.cf-trancada small{color:var(--cinza);font-size:.78rem}
+.cf-trancada .avatar{filter:grayscale(.6);opacity:.8}
+.cf-cadeado{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px;background:var(--texto);color:#fff}
+.cf-cadeado .i{width:17px;height:17px}
+.cf-rodape{font-size:.82rem;margin-top:10px}
+.modal-cofre{width:min(720px,100%)}
+.cf-m-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.cf-privado{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;background:var(--texto);color:#fff;font-size:.76rem;font-weight:600}
+.cf-privado .i{width:13px;height:13px}
+.cf-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.5}
+.cf-soltar{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px dashed rgba(15,118,110,.35);border-radius:16px;background:rgba(15,118,110,.04);cursor:pointer;transition:border-color .2s,background .2s;font-weight:400}
+.cf-soltar:hover,.cf-soltar.alvo{border-color:var(--verde);background:rgba(15,118,110,.08)}
+.cf-soltar>.i{width:22px;height:22px;color:var(--verde);flex:none}
+.cf-soltar b{display:block;font-weight:600;color:var(--texto)}
+.cf-soltar small{font-size:.8rem;color:var(--texto-2)}
+.cf-anexos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
+.cf-anexo{position:relative;display:flex;flex-direction:column;gap:4px}
+.cf-anexo-prev{aspect-ratio:1;padding:0;border:none;border-radius:12px;overflow:hidden;background:var(--fundo);cursor:pointer;display:grid;place-items:center}
+.cf-anexo-prev img,.cf-anexo-prev video{width:100%;height:100%;object-fit:cover}
+.cf-anexo-prev span{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--verde)}
+.cf-anexo-prev em{font-style:normal;font-size:.66rem;font-weight:700;color:var(--cinza)}
+.cf-anexo small{font-size:.72rem;color:var(--texto-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-anexo.novo .cf-anexo-prev{box-shadow:inset 0 0 0 2px var(--verde)}
+.cf-x{position:absolute;top:4px;right:4px;width:24px;height:24px;border:none;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1rem;line-height:1;cursor:pointer}
+@media (max-width:700px){.cf-m-cab{flex-wrap:wrap}.modal-cofre .modal-rodape{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -1584,7 +1651,7 @@ const MENU = [
   ['conteudos','Conteúdos','conteudos'], ['agenda','Agenda','agenda'], ['entregas','Entregas','entregas'],
   ['aprovacoes','Aprovações','aprovacoes'], ['financeiro','Financeiro','financeiro'], ['ia','IA','ia']
 ];
-const MENU2 = [['biblioteca','Biblioteca','biblioteca'], ['configuracoes','Configurações','config']];
+const MENU2 = [['biblioteca','Biblioteca','biblioteca'], ['cofre','Minha área','cadeado'], ['configuracoes','Configurações','config']];
 const MENU_MOBILE = [['inicio','Início','inicio'],['clientes','Clientes','clientes'],['conteudos','Conteúdos','conteudos'],['aprovacoes','Aprovações','aprovacoes'],['agenda','Agenda','agenda']];
 
 const EM_BREVE = {
@@ -7023,6 +7090,258 @@ document.addEventListener('click', async e => {
     }
   }
 });
+
+/* =====================================================================
+   MINHA ÁREA — espaço privado de cada pessoa (prompts e materiais)
+   ===================================================================== */
+const FERRAMENTAS_IA = ['ChatGPT', 'Claude', 'Gemini', 'Midjourney', 'Canva IA', 'Leonardo', 'Ideogram', 'Runway', 'CapCut', 'Outra'];
+const cofre = { pastas:null, itens:null, anexos:[], equipe:[], filtro:'todos', busca:'', editando:null, novosArquivos:[] };
+const meuId = () => state.user?.id || 'demo';
+
+/* ---------- dados ---------- */
+function dadosDemoCofre(){
+  demo.cofre_pastas = [{ id:'cp1', user_id:'demo', nome:'Prompts de carrossel', criado_em:dia(-20) }, { id:'cp2', user_id:'demo', nome:'Imagens com IA', criado_em:dia(-12) }];
+  demo.cofre_itens = [
+    { id:'ci1', user_id:'demo', pasta_id:'cp1', tipo:'prompt', titulo:'Carrossel educativo (5 slides)', ferramenta:'ChatGPT', conteudo:'Você é social media de uma clínica de fisioterapia. Crie um carrossel de 5 slides sobre [TEMA] para mulheres de 30 a 50 anos. Slide 1: gancho curto que gera curiosidade. Slides 2 a 4: uma dica prática por slide, com no máximo 20 palavras. Slide 5: chamada para agendar avaliação. Tom acolhedor, sem termos técnicos.', resultado:'Slide 1: Sua dor nas costas pode não ser da coluna 👀\nSlide 2: Fique em pé a cada 50 minutos…', tags:['fisioterapia','carrossel'], favorito:true, criado_em:dia(-9), atualizado_em:dia(-2) },
+    { id:'ci2', user_id:'demo', pasta_id:'cp2', tipo:'prompt', titulo:'Foto de produto em fundo de estúdio', ferramenta:'Midjourney', conteudo:'product photo of [PRODUTO] on a soft beige studio background, natural window light from the left, minimal props, 50mm lens, high detail --ar 4:5 --style raw', tags:['produto','foto'], favorito:false, criado_em:dia(-6), atualizado_em:dia(-6) },
+    { id:'ci3', user_id:'demo', pasta_id:null, tipo:'nota', titulo:'Ideias de gancho que funcionaram', conteudo:'• "Ninguém te conta isso sobre…"\n• "Pare de fazer isso se você quer…"\n• "3 sinais de que…"', tags:['ganchos'], favorito:false, criado_em:dia(-3), atualizado_em:dia(-1) }
+  ];
+  demo.cofre_anexos = [
+    { id:'ca1', user_id:'demo', item_id:'ci2', nome:'resultado-1.png', tipo:'image/png', _url:fotoDemo('Produto', '#C9B79C', '#8a7a63', 1), criado_em:dia(-6) },
+    { id:'ca2', user_id:'demo', item_id:'ci2', nome:'resultado-2.png', tipo:'image/png', _url:fotoDemo('Variação', '#D9C7AA', '#a08c6c', 3), criado_em:dia(-6) },
+    { id:'ca3', user_id:'demo', item_id:'ci1', nome:'carrossel-final.png', tipo:'image/png', _url:fotoDemo('Carrossel', '#0F766E', '#0B5B55', 0), criado_em:dia(-2) }
+  ];
+}
+dadosDemoCofre();
+const sairAntesCofre = sair;
+sair = async function(){ Object.assign(cofre, { pastas:null, itens:null, anexos:[], equipe:[] }); await sairAntesCofre(); dadosDemoCofre(); };
+
+async function carregarCofre(){
+  const filtroEu = MODO_DEMO ? {} : { eq:{ user_id:state.user.id } };
+  const [pastas, itens, anexos, equipe] = await Promise.all([
+    api.list('cofre_pastas', { ...filtroEu, order:'nome' }),
+    api.list('cofre_itens', { ...filtroEu, order:'atualizado_em', desc:true, limit:500 }),
+    api.list('cofre_anexos', { ...filtroEu, order:'criado_em', limit:1000 }),
+    api.list('membros', { in:{ papel:['dono','equipe'] }, ...(MODO_DEMO ? {} : { eq:{ org_id:state.org.id } }), order:'criado_em' }).catch(() => [])
+  ]);
+  Object.assign(cofre, { pastas, itens, anexos, equipe:equipe.filter(m => MODO_DEMO ? m.id !== 'm1' : m.user_id !== state.user.id) });
+  const faltam = anexos.filter(a => a.storage_path && /^(image|video)\//.test(a.tipo || '') && !midiaCache[a.storage_path]).map(a => a.storage_path);
+  if (faltam.length) Object.assign(midiaCache, await api.urlsMidia(faltam).catch(() => ({})));
+}
+async function enviarArquivoCofre(file){
+  if (MODO_DEMO) return { storage_path:null, _url:URL.createObjectURL(file) };
+  const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = `${state.org.id}/privado/${state.user.id}/${novoId()}.${ext}`;
+  const { error } = await sb.storage.from('arquivos').upload(path, file, { contentType:file.type || 'application/octet-stream' });
+  if (error) throw error;
+  if (/^(image|video)\//.test(file.type)) Object.assign(midiaCache, await api.urlsMidia([path]).catch(() => ({})));
+  return { storage_path:path };
+}
+const urlAnexo = a => a._url || (a.storage_path && midiaCache[a.storage_path]) || null;
+async function abrirAnexo(a){
+  let u = urlAnexo(a);
+  if (!u && a.storage_path && !MODO_DEMO){ const { data } = await sb.storage.from('arquivos').createSignedUrl(a.storage_path, 600); u = data?.signedUrl; }
+  if (u) window.open(u, '_blank', 'noopener'); else avisar('Arquivo sem visualização no modo demonstração.');
+}
+
+/* ---------- tela ---------- */
+function paginaCofre(){
+  return `<div class="cab-pagina">
+      <div class="entra"><h1>Minha área ${icone('cadeado')}</h1><p class="sub">Seus prompts, materiais e anotações. Só você vê o que está aqui.</p></div>
+      <div class="cab-acoes entra" style="--i:1">
+        <button class="btn btn-claro" data-acao="cofre-nova-pasta">${icone('mais')}Nova pasta</button>
+        <button class="btn btn-verde" data-acao="cofre-novo">${icone('mais')}Novo prompt</button>
+      </div>
+    </div>
+    <div id="cofre-corpo"><div class="cf-grade">${'<div class="esq" style="height:220px;border-radius:20px"></div>'.repeat(6)}</div></div>`;
+}
+function renderCofre(){
+  const alvo = document.getElementById('cofre-corpo'); if (!alvo || !cofre.itens) return;
+  const q = normalizar(cofre.busca || '');
+  const lista = cofre.itens.filter(i => {
+    if (cofre.filtro === 'favoritos' && !i.favorito) return false;
+    if (cofre.filtro === 'soltos' && i.pasta_id) return false;
+    if (!['todos','favoritos','soltos'].includes(cofre.filtro) && i.pasta_id !== cofre.filtro) return false;
+    if (q && !normalizar([i.titulo, i.conteudo, i.resultado, i.ferramenta, ...(i.tags || [])].join(' ')).includes(q)) return false;
+    return true;
+  });
+  const conta = id => cofre.itens.filter(i => i.pasta_id === id).length;
+  const chips = [['todos', `Tudo (${cofre.itens.length})`], ['favoritos', '★ Favoritos'], ...cofre.pastas.map(p => [p.id, `${p.nome} (${conta(p.id)})`]), ['soltos', 'Sem pasta']];
+  alvo.innerHTML = `
+    <div class="cf-barra entra">
+      <div class="cf-busca">${icone('busca')}<input id="cofre-busca" type="search" placeholder="Buscar nos seus prompts…" value="${esc(cofre.busca)}" aria-label="Buscar"></div>
+      <div class="cf-chips">${chips.map(([v, t]) => `<button class="chip ${cofre.filtro === v ? 'ativo' : ''}" data-acao="cofre-filtro" data-valor="${esc(v)}">${esc(t)}</button>`).join('')}</div>
+    </div>
+    ${['todos','favoritos','soltos'].includes(cofre.filtro) ? '' : `<div class="cf-pasta-acoes"><button class="link" data-acao="cofre-renomear" data-id="${esc(cofre.filtro)}">Renomear pasta</button><button class="link perigo" data-acao="cofre-apagar-pasta" data-id="${esc(cofre.filtro)}">Apagar pasta</button></div>`}
+    ${lista.length ? `<div class="cf-grade">${lista.map(cardCofre).join('')}</div>` : `<div class="card cf-vazio entra"><span>${icone('cadeado')}</span><h2>${cofre.itens.length ? 'Nada encontrado' : 'Sua área está vazia'}</h2><p class="sub">${cofre.itens.length ? 'Tente outra busca ou outra pasta.' : 'Guarde aqui os prompts que funcionaram e o material que eles geraram.'}</p><button class="btn btn-verde" data-acao="cofre-novo">${icone('mais')}Novo prompt</button></div>`}
+    ${cofre.equipe.length ? `<h2 class="sec-tit">Áreas da equipe</h2>
+      <div class="cf-trancadas">${cofre.equipe.map(m => `<div class="card cf-trancada" title="Área privada">
+        <span class="avatar p">${iniciais(m.nome || m.email)}</span>
+        <div><b>Área de ${esc(primeiroNome(m.nome || m.email))}</b><small>Privada</small></div>
+        <span class="cf-cadeado">${icone('cadeado')}</span></div>`).join('')}</div>
+      <p class="sub cf-rodape">Cada pessoa tem a própria área. Ninguém abre a área de outra pessoa, nem a dona da agência.</p>` : ''}`;
+  const b = document.getElementById('cofre-busca');
+  if (b && cofre._focoBusca){ b.focus(); b.setSelectionRange(b.value.length, b.value.length); cofre._focoBusca = false; }
+}
+function cardCofre(i, n){
+  const anexos = cofre.anexos.filter(a => a.item_id === i.id);
+  const imgs = anexos.filter(a => /^(image|video)\//.test(a.tipo || '') && urlAnexo(a)).slice(0, 4);
+  const pasta = cofre.pastas.find(p => p.id === i.pasta_id);
+  return `<article class="card cf-card interativo entra" style="--i:${Math.min(n, 12)}" data-acao="cofre-abrir" data-id="${esc(i.id)}" tabindex="0">
+    ${imgs.length ? `<div class="cf-fotos n${imgs.length}">${imgs.map(a => a.tipo.startsWith('video') ? `<video src="${esc(urlAnexo(a))}#t=0.1" muted preload="metadata"></video>` : `<img src="${esc(urlAnexo(a))}" alt="" loading="lazy">`).join('')}</div>` : ''}
+    <div class="cf-info">
+      <div class="cf-topo">${i.ferramenta ? `<span class="pill tom-verde">${esc(i.ferramenta)}</span>` : `<span class="pill">${i.tipo === 'nota' ? 'Anotação' : i.tipo === 'link' ? 'Link' : 'Prompt'}</span>`}
+        <button class="cf-estrela ${i.favorito ? 'on' : ''}" data-acao="cofre-favorito" data-id="${esc(i.id)}" aria-label="Favorito" title="Favorito">★</button></div>
+      <b class="cf-tit">${esc(i.titulo)}</b>
+      ${i.conteudo ? `<p class="cf-prompt">${esc(i.conteudo)}</p>` : ''}
+      <div class="cf-rod">
+        <small>${pasta ? `${icone('projetos')}${esc(pasta.nome)} · ` : ''}${anexos.length ? `${anexos.length} ${anexos.length === 1 ? 'material' : 'materiais'} · ` : ''}${tempoRelativo(i.atualizado_em || i.criado_em)}</small>
+        ${i.conteudo ? `<button class="btn btn-claro btn-p" data-acao="cofre-copiar" data-id="${esc(i.id)}">${icone('copiar')}Copiar</button>` : ''}
+      </div>
+    </div>
+  </article>`;
+}
+
+/* ---------- abrir / editar ---------- */
+function modalCofre(item){
+  const i = item || { tipo:'prompt', titulo:'', ferramenta:'', conteudo:'', resultado:'', tags:[], pasta_id:['todos','favoritos','soltos'].includes(cofre.filtro) ? null : cofre.filtro };
+  cofre.editando = i.id || null; cofre.novosArquivos = [];
+  const anexos = i.id ? cofre.anexos.filter(a => a.item_id === i.id) : [];
+  abrirModal(`<form class="modal modal-cofre" id="form-cofre" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="cf-m-cab"><h2 id="mt">${i.id ? 'Editar' : 'Guardar na minha área'}</h2><span class="cf-privado">${icone('cadeado')}Só você vê</span></div>
+    <div class="campos">
+      <div class="campo largo"><label for="cf-tit">Título</label><input id="cf-tit" name="titulo" required value="${esc(i.titulo)}" placeholder="Ex.: Carrossel educativo de 5 slides"></div>
+      <div class="campo"><label for="cf-tipo">Tipo</label><select id="cf-tipo" name="tipo">${[['prompt','Prompt'],['nota','Anotação'],['link','Link']].map(([v, t]) => `<option value="${v}" ${i.tipo === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+      <div class="campo"><label for="cf-ferr">Ferramenta</label><input id="cf-ferr" name="ferramenta" list="cf-ferramentas" value="${esc(i.ferramenta || '')}" placeholder="ChatGPT, Midjourney…"><datalist id="cf-ferramentas">${FERRAMENTAS_IA.map(f => `<option value="${f}">`).join('')}</datalist></div>
+      <div class="campo largo"><label for="cf-cont">${i.tipo === 'link' ? 'Link' : i.tipo === 'nota' ? 'Anotação' : 'Prompt'}</label><textarea id="cf-cont" name="conteudo" rows="7" class="cf-mono" placeholder="Cole aqui o prompt completo">${esc(i.conteudo || '')}</textarea></div>
+      <div class="campo largo"><label for="cf-res">Resultado em texto <small>(opcional)</small></label><textarea id="cf-res" name="resultado" rows="3" placeholder="O que a IA respondeu, se quiser guardar">${esc(i.resultado || '')}</textarea></div>
+      <div class="campo"><label for="cf-pasta">Pasta</label><select id="cf-pasta" name="pasta_id"><option value="">Sem pasta</option>${cofre.pastas.map(p => `<option value="${esc(p.id)}" ${i.pasta_id === p.id ? 'selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></div>
+      <div class="campo"><label for="cf-tags">Etiquetas</label><input id="cf-tags" name="tags" value="${esc((i.tags || []).join(', '))}" placeholder="carrossel, fisioterapia"></div>
+      <div class="campo largo"><label>Materiais gerados</label>
+        <label class="cf-soltar" id="cf-soltar">${icone('conteudos')}<span><b>Arraste imagens, vídeos ou PDFs</b><small>O que esse prompt gerou. Fica guardado só para você.</small></span><input type="file" id="cf-arquivos" multiple hidden></label>
+        <div class="cf-anexos" id="cf-anexos">${anexos.map(a => anexoHTML(a)).join('')}</div>
+      </div>
+    </div>
+    <div class="modal-rodape">
+      ${i.id ? `<button type="button" class="btn btn-fantasma btn-perigo" data-acao="cofre-excluir" style="margin-right:auto">${icone('lixo')}Excluir</button>
+        <button type="button" class="btn btn-fantasma" data-acao="cofre-biblioteca" title="Coloca uma cópia do texto na Biblioteca, que a equipe vê">${icone('biblioteca')}Compartilhar na Biblioteca</button>` : ''}
+      <button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button>
+      <button type="submit" class="btn btn-verde">Salvar</button>
+    </div>
+  </form>`);
+}
+function anexoHTML(a, novo = false){
+  const u = urlAnexo(a), img = /^image\//.test(a.tipo || ''), vid = /^video\//.test(a.tipo || '');
+  return `<div class="cf-anexo">
+    <button type="button" class="cf-anexo-prev" ${novo ? '' : `data-acao="cofre-ver-anexo" data-id="${esc(a.id)}"`}>${u && img ? `<img src="${esc(u)}" alt="">` : u && vid ? `<video src="${esc(u)}#t=0.1" muted></video>` : `<span>${icone('doc')}<em>${esc(extArq(a.nome))}</em></span>`}</button>
+    <small title="${esc(a.nome)}">${esc(a.nome)}</small>
+    ${novo ? `<button type="button" class="cf-x" data-acao="cofre-tirar-novo" data-i="${a._i}" aria-label="Tirar">×</button>` : `<button type="button" class="cf-x" data-acao="cofre-apagar-anexo" data-id="${esc(a.id)}" aria-label="Apagar material">×</button>`}
+  </div>`;
+}
+function mostrarNovosArquivos(){
+  const alvo = document.getElementById('cf-anexos'); if (!alvo) return;
+  alvo.querySelectorAll('.cf-anexo.novo').forEach(x => x.remove());
+  cofre.novosArquivos.forEach((f, i) => alvo.insertAdjacentHTML('beforeend', anexoHTML({ nome:f.name, tipo:f.type, _url:URL.createObjectURL(f), _i:i }, true).replace('class="cf-anexo"', 'class="cf-anexo novo"')));
+}
+async function salvarCofre(form){
+  const d = Object.fromEntries(new FormData(form));
+  const b = form.querySelector('[type=submit]'); b.disabled = true; b.textContent = 'Salvando…';
+  const obj = { titulo:d.titulo.trim(), tipo:d.tipo, ferramenta:d.ferramenta.trim() || null, conteudo:d.conteudo.trim() || null, resultado:d.resultado.trim() || null,
+    pasta_id:d.pasta_id || null, tags:d.tags.split(',').map(t => t.trim()).filter(Boolean), atualizado_em:new Date().toISOString() };
+  try {
+    let item;
+    if (cofre.editando){ item = await api.update('cofre_itens', cofre.editando, obj); Object.assign(cofre.itens.find(x => x.id === cofre.editando), item); }
+    else { item = await api.insert('cofre_itens', { ...obj, user_id:meuId(), favorito:false }); cofre.itens.unshift(item); }
+    for (const f of cofre.novosArquivos){
+      if (f.size > 50 * 1024 * 1024){ avisar(`${f.name} passa de 50 MB.`); continue; }
+      const up = await enviarArquivoCofre(f);
+      const a = await api.insert('cofre_anexos', { item_id:item.id, user_id:meuId(), nome:f.name, tipo:f.type || null, tamanho:f.size, storage_path:up.storage_path });
+      if (up._url) a._url = up._url;
+      cofre.anexos.push(a);
+    }
+    fecharModal(); renderCofre(); avisar('Guardado na sua área.');
+  } catch (e){ avisar(msgErro(e)); b.disabled = false; b.textContent = 'Salvar'; }
+}
+
+/* ---------- encaixe ---------- */
+Object.assign(window.PAGINAS_EXTRA, { cofre:paginaCofre });
+Object.assign(window.APOS_RENDER, { cofre: async () => { try { await carregarCofre(); } catch (e){ cofre.pastas = cofre.pastas || []; cofre.itens = cofre.itens || []; avisar(/cofre_/.test(e?.message || '') ? 'Rode o arquivo anya-cofre.sql no Supabase para ativar a Minha área.' : msgErro(e)); } renderCofre(); } });
+
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-acao]'); if (!el) return;
+  const a = el.dataset.acao, id = el.dataset.id;
+  if (!a.startsWith('cofre-')) return;
+  const item = id ? cofre.itens?.find(x => x.id === id) : null;
+  switch (a){
+    case 'cofre-novo': modalCofre(null); break;
+    case 'cofre-abrir': if (item) modalCofre(item); break;
+    case 'cofre-filtro': cofre.filtro = el.dataset.valor; renderCofre(); break;
+    case 'cofre-copiar': e.stopPropagation(); if (item) copiarTexto(item.conteudo, 'Prompt copiado.'); break;
+    case 'cofre-favorito': {
+      e.stopPropagation(); if (!item) break;
+      item.favorito = !item.favorito; renderCofre();
+      api.update('cofre_itens', item.id, { favorito:item.favorito }).catch(err => { item.favorito = !item.favorito; renderCofre(); avisar(msgErro(err)); });
+      break;
+    }
+    case 'cofre-nova-pasta': case 'cofre-renomear': {
+      const atual = a === 'cofre-renomear' ? cofre.pastas.find(p => p.id === id) : null;
+      const nome = (prompt(atual ? 'Novo nome da pasta:' : 'Nome da pasta:', atual?.nome || '') || '').trim(); if (!nome) break;
+      try {
+        if (atual){ await api.update('cofre_pastas', atual.id, { nome }); atual.nome = nome; }
+        else { const p = await api.insert('cofre_pastas', { nome, user_id:meuId() }); cofre.pastas.push(p); cofre.filtro = p.id; }
+        cofre.pastas.sort((x, y) => x.nome.localeCompare(y.nome)); renderCofre();
+      } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'cofre-apagar-pasta': {
+      const p = cofre.pastas.find(x => x.id === id); if (!p || !confirm(`Apagar a pasta "${p.nome}"?\n\nOs prompts dela não são apagados: ficam em "Sem pasta".`)) break;
+      try { await api.remove('cofre_pastas', p.id); cofre.pastas = cofre.pastas.filter(x => x.id !== p.id); cofre.itens.forEach(i => { if (i.pasta_id === p.id) i.pasta_id = null; }); cofre.filtro = 'todos'; renderCofre(); } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'cofre-excluir': {
+      const i = cofre.itens.find(x => x.id === cofre.editando); if (!i || !confirm(`Excluir "${i.titulo}" e os materiais dele?`)) break;
+      try {
+        const paths = cofre.anexos.filter(x => x.item_id === i.id && x.storage_path).map(x => x.storage_path);
+        await api.remove('cofre_itens', i.id);
+        if (paths.length && !MODO_DEMO) sb.storage.from('arquivos').remove(paths).catch(() => {});
+        cofre.itens = cofre.itens.filter(x => x.id !== i.id); cofre.anexos = cofre.anexos.filter(x => x.item_id !== i.id);
+        fecharModal(); renderCofre(); avisar('Excluído.');
+      } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'cofre-biblioteca': {
+      const i = cofre.itens.find(x => x.id === cofre.editando); if (!i) break;
+      if (!confirm('Colocar uma cópia deste texto na Biblioteca?\n\nA equipe toda vai ver a cópia. Os materiais anexados continuam só na sua área.')) break;
+      try {
+        await api.insert('biblioteca', { tipo:'modelo', titulo:i.titulo, categoria:i.ferramenta ? `Prompt · ${i.ferramenta}` : 'Prompt', conteudo:[i.conteudo, i.resultado ? `\n\nExemplo de resultado:\n${i.resultado}` : ''].join('') });
+        avisar('Cópia colocada na Biblioteca.');
+      } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'cofre-ver-anexo': { const x = cofre.anexos.find(y => y.id === id); if (x) abrirAnexo(x); break; }
+    case 'cofre-apagar-anexo': {
+      const x = cofre.anexos.find(y => y.id === id); if (!x || !confirm(`Apagar "${x.nome}"?`)) break;
+      try { await api.remove('cofre_anexos', x.id); if (x.storage_path && !MODO_DEMO) sb.storage.from('arquivos').remove([x.storage_path]).catch(() => {}); cofre.anexos = cofre.anexos.filter(y => y.id !== x.id); el.closest('.cf-anexo')?.remove(); renderCofre(); } catch (err){ avisar(msgErro(err)); }
+      break;
+    }
+    case 'cofre-tirar-novo': cofre.novosArquivos.splice(+el.dataset.i, 1); mostrarNovosArquivos(); break;
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'cofre-busca'){ cofre.busca = e.target.value; cofre._focoBusca = true; clearTimeout(cofre._t); cofre._t = setTimeout(renderCofre, 150); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'cf-arquivos' && e.target.files.length){ cofre.novosArquivos.push(...e.target.files); e.target.value = ''; mostrarNovosArquivos(); }
+});
+document.addEventListener('submit', e => { if (e.target.id === 'form-cofre'){ e.preventDefault(); salvarCofre(e.target); } });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.cf-card') && e.target === document.activeElement){ e.preventDefault(); e.target.click(); } });
+['dragover', 'dragleave', 'drop'].forEach(tipo => document.addEventListener(tipo, e => {
+  const z = e.target.closest?.('#cf-soltar'); if (!z || ![...(e.dataTransfer?.types || [])].includes('Files')) return;
+  e.preventDefault();
+  if (tipo === 'dragover') z.classList.add('alvo');
+  else if (tipo === 'dragleave'){ if (!z.contains(e.relatedTarget)) z.classList.remove('alvo'); }
+  else { z.classList.remove('alvo'); cofre.novosArquivos.push(...e.dataTransfer.files); mostrarNovosArquivos(); }
+}));
 
 iniciar();
 </script>
