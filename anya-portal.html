@@ -1449,9 +1449,11 @@ function telaFeed(){
   const d = state.d, c = d.cliente;
   const lista = d.conteudos.filter(k => k.formato !== 'Stories');
   const futuros = ordenarFeedPortal(lista.filter(k => k.status !== 'publicado'));
-  const publicados = ordenarFeedPortal(lista.filter(k => k.status === 'publicado'));
+  const real = instaRealPortal();
+  const publicados = real ? [] : ordenarFeedPortal(lista.filter(k => k.status === 'publicado'));
   const pend = futuros.filter(k => k.status === 'aguardando_cliente');
-  const usuario = (c.instagram_usuario || c.nome || 'perfil').replace(/^@/, '').toLowerCase().replace(/\s+/g, '');
+  const nf = n => n == null ? '—' : Number(n) >= 10000 ? (Number(n) / 1000).toLocaleString('pt-BR', { maximumFractionDigits:1 }) + ' mil' : Number(n).toLocaleString('pt-BR');
+  const usuario = (real?.perfil.usuario || c.instagram_usuario || c.nome || 'perfil').replace(/^@/, '').toLowerCase().replace(/\s+/g, '');
   const foto = c.instagram_foto_path ? midias[c.instagram_foto_path] : c._instagram_foto;
   const tile = (k, futuro) => {
     const v = versaoAtual(k), fonte = v && (v.midia_path || v.midia_url) ? v : k;
@@ -1469,13 +1471,13 @@ function telaFeed(){
       <div class="fd-tela">
         <div class="fd-barra"><span>${esc(usuario)}</span><span class="fd-barra-ic">${icone('mais')}${icone('menu')}</span></div>
         <div class="fd-perfil">
-          <div class="fd-foto">${foto ? `<img src="${esc(foto)}" alt="">` : `<span style="--cor:${esc(c.cor || '#0F766E')}">${esc(iniciais(c.nome))}</span>`}</div>
-          <div class="fd-nums"><div><b>${lista.length}</b><small>posts</small></div><div><b>${esc(c.instagram_seguidores || '—')}</b><small>seguidores</small></div><div><b>—</b><small>seguindo</small></div></div>
+          <div class="fd-foto">${real?.perfil.foto ? `<img src="${esc(real.perfil.foto)}" alt="" referrerpolicy="no-referrer">` : foto ? `<img src="${esc(foto)}" alt="">` : `<span style="--cor:${esc(c.cor || '#0F766E')}">${esc(iniciais(c.nome))}</span>`}</div>
+          <div class="fd-nums"><div><b>${real ? nf((real.perfil.posts ?? real.posts.length) + futuros.length) : lista.length}</b><small>posts</small></div><div><b>${real ? nf(real.perfil.seguidores) : esc(c.instagram_seguidores || '—')}</b><small>seguidores</small></div><div><b>${real ? nf(real.perfil.seguindo) : '—'}</b><small>seguindo</small></div></div>
         </div>
-        <div class="fd-bio"><b>${esc(c.instagram_nome || c.empresa || c.nome)}</b>${c.instagram_bio ? `<p>${esc(c.instagram_bio)}</p>` : ''}</div>
+        <div class="fd-bio"><b>${esc(real?.perfil.nome || c.instagram_nome || c.empresa || c.nome)}</b>${(real ? real.perfil.bio : c.instagram_bio) ? `<p>${esc(real ? real.perfil.bio : c.instagram_bio)}</p>` : ''}</div>
         <div class="fd-botoes"><span>Seguir</span><span>Mensagem</span></div>
         <div class="fd-abas"><span class="ativa">${icone('grade')}</span><span>${icone('reels')}</span><span>${icone('marcado')}</span></div>
-        <div class="fd-grade">${futuros.map(k => tile(k, true)).join('')}${publicados.map(k => tile(k, false)).join('')}${!lista.length ? '<div class="fd-vazio">Quando a agência montar o seu feed, ele aparece aqui.</div>' : ''}</div>
+        <div class="fd-grade">${futuros.map(k => tile(k, true)).join('')}${real ? real.posts.map(p => `<a class="fd-tile real" href="${esc(p.link || '#')}" target="_blank" rel="noopener">${p.imagem ? `<img src="${esc(p.imagem)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}${p.tipo === 'carrossel' ? `<span class="fd-tipo">${icone('carrossel')}</span>` : p.tipo === 'video' ? `<span class="fd-tipo">${icone('reels')}</span>` : ''}</a>`).join('') : publicados.map(k => tile(k, false)).join('')}${!lista.length ? '<div class="fd-vazio">Quando a agência montar o seu feed, ele aparece aqui.</div>' : ''}</div>
       </div>
     </div>`;
 }
@@ -1598,6 +1600,20 @@ document.addEventListener('keydown', e => {
   irParaLamina(car, Math.max(0, +(car.dataset.i || 0) + (e.key === 'ArrowLeft' ? -1 : 1)));
 });
 
+/* ---------- Feed real do Instagram (se a agência conectou) ---------- */
+let igPortal = null;   // { estado, perfil, posts }
+function instaRealPortal(){
+  const c = state.d?.cliente, org = state.d?.org;
+  if (MODO_DEMO || !c?.instagram_usuario || !org?.instagram_conectado) return null;
+  if (!igPortal){
+    igPortal = { estado:'carregando' };
+    sb.functions.invoke('anya-instagram', { body:{ acao:'feed' } }).then(({ data, error }) => {
+      igPortal = !error && data?.ok ? { estado:'ok', perfil:data.perfil, posts:data.posts || [] } : { estado:'erro' };
+      if (igPortal.estado === 'ok' && rota().pagina === 'feed') render();
+    }).catch(() => { igPortal = { estado:'erro' }; });
+  }
+  return igPortal.estado === 'ok' ? igPortal : null;
+}
 iniciar();
 </script>
 </body>

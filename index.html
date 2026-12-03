@@ -1642,6 +1642,28 @@ details.mais .campos{margin-top:16px}
 .ap-equipe.ok{color:#0B5A4F}
 .ap-equipe .i{width:14px;height:14px}
 @media (max-width:820px){.car{max-width:340px}}
+/* ===== Feed real do Instagram ===== */
+.ig-cab{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.ig-cab b{display:block;font-size:.95rem}
+.ig-cab small{display:block;color:var(--texto-2,#5C615E);font-size:.8rem;line-height:1.4;margin-top:2px}
+.ig-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF)}
+.ig-ic .i{width:20px;height:20px}
+.ig-linha{display:flex;align-items:center;gap:8px;border:1px solid #D9DAD4;border-radius:14px;padding:5px 5px 5px 12px;background:#fff}
+.ig-linha:focus-within{border-color:var(--verde,#0F766E);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.ig-arroba{color:#8A8F8C;font-weight:600}
+.ig-linha input{flex:1;min-width:0;border:0;outline:0;font:inherit;background:transparent;padding:6px 0}
+.ig-linha .btn{height:38px;flex:none}
+.ig-st{margin:10px 0 0;font-size:.8rem;color:var(--texto-2,#5C615E);display:flex;gap:6px;align-items:flex-start;line-height:1.4}
+.ig-st .i{width:15px;height:15px;flex:none;margin-top:1px}
+.ig-st.ok{color:#0B5A4F}
+.ig-st.erro{color:#A12A1F}
+.ig-card .btn{width:100%;justify-content:center}
+.ig-card .ig-linha .btn{width:auto}
+.ig-conectado{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:#F4F4F0;margin:4px 0 12px}
+.ig-conectado b{display:block}.ig-conectado small{color:var(--texto-2,#5C615E);font-size:.8rem}
+.fd-tile.real{cursor:pointer}
+.fd-tile.real img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fd-tile.real:hover{filter:brightness(.92)}
 </style>
 </head>
 <body>
@@ -6790,33 +6812,38 @@ function abaFeed(){
     return `<div class="fd-layout"><div class="esq" style="height:640px;border-radius:44px;max-width:400px;width:100%"></div><div class="esq" style="height:320px;border-radius:22px"></div></div>`;
   }
   const c = state.cli.cliente;
-  const { planejados, publicados, todos } = separarFeed();
+  const { planejados, publicados:publicadosSalvos, todos:todosSalvos } = separarFeed();
+  const real = window.instaDoCliente ? window.instaDoCliente(c) : null;
+  const publicados = real ? [] : publicadosSalvos;
+  const todos = real ? [...planejados, ...real.posts] : todosSalvos;
+  const numFmt = n => n == null ? '—' : Number(n) >= 10000 ? (Number(n) / 1000).toLocaleString('pt-BR', { maximumFractionDigits:1 }) + ' mil' : Number(n).toLocaleString('pt-BR');
   const prontos = planejados.filter(k => PREPARANDO.includes(k.status) && urlMidia(k));
   const semArte = planejados.filter(k => PREPARANDO.includes(k.status) && !urlMidia(k)).length;
   const conta = s => planejados.filter(k => k.status === s).length;
-  const usuario = (c.instagram_usuario || c.nome || 'perfil').replace(/^@/, '').toLowerCase().replace(/\s+/g, '');
+  const usuario = (real?.perfil.usuario || c.instagram_usuario || c.nome || 'perfil').replace(/^@/, '').toLowerCase().replace(/\s+/g, '');
   return `<div class="fd-layout ${feedP.limpa ? 'limpa' : ''}">
     <div class="fd-celular entra">
       <div class="fd-tela" id="fd-tela">
         <div class="fd-barra"><span>${esc(usuario)}</span><span class="fd-barra-ic">${icone('mais')}${icone('menu')}</span></div>
         <div class="fd-perfil">
-          <div class="fd-foto">${fotoPerfil(c)}</div>
+          <div class="fd-foto">${real?.perfil.foto ? `<img src="${esc(real.perfil.foto)}" alt="" referrerpolicy="no-referrer">` : fotoPerfil(c)}</div>
           <div class="fd-nums">
-            <div><b>${todos.length}</b><small>posts</small></div>
-            <div><b>${esc(c.instagram_seguidores || '—')}</b><small>seguidores</small></div>
-            <div><b>—</b><small>seguindo</small></div>
+            <div><b>${real ? numFmt((real.perfil.posts ?? real.posts.length) + planejados.length) : todos.length}</b><small>posts</small></div>
+            <div><b>${real ? numFmt(real.perfil.seguidores) : esc(c.instagram_seguidores || '—')}</b><small>seguidores</small></div>
+            <div><b>${real ? numFmt(real.perfil.seguindo) : '—'}</b><small>seguindo</small></div>
           </div>
         </div>
-        <div class="fd-bio"><b>${esc(c.instagram_nome || c.empresa || c.nome)}</b>${c.instagram_bio ? `<p>${esc(c.instagram_bio)}</p>` : `<p class="vazio-bio" data-acao="feed-perfil">+ Adicionar bio do Instagram</p>`}</div>
+        ${real ? `<div class="fd-bio"><b>${esc(real.perfil.nome || c.instagram_nome || c.nome)}</b>${real.perfil.bio ? `<p>${esc(real.perfil.bio)}</p>` : ''}</div>` : `<div class="fd-bio"><b>${esc(c.instagram_nome || c.empresa || c.nome)}</b>${c.instagram_bio ? `<p>${esc(c.instagram_bio)}</p>` : `<p class="vazio-bio" data-acao="feed-perfil">+ Adicionar bio do Instagram</p>`}</div>`}
         <div class="fd-botoes"><span>Seguir</span><span>Mensagem</span></div>
         <div class="fd-abas"><span class="ativa">${icone('grade')}</span><span>${icone('reels')}</span><span>${icone('marcado')}</span></div>
         <div class="fd-grade ${feedP.formato === 'quadrado' ? 'quadrado' : ''}" id="fd-grade">
-          ${planejados.map((k, i) => tileFeed(k, true, i + 1)).join('')}${publicados.map(k => tileFeed(k, false)).join('')}
+          ${planejados.map((k, i) => tileFeed(k, true, i + 1)).join('')}${real ? real.posts.map(window.tileInstaReal).join('') : publicados.map(k => tileFeed(k, false)).join('')}
           ${!todos.length ? `<div class="fd-vazio">Arraste as artes aqui para montar o feed</div>` : ''}
         </div>
       </div>
     </div>
     <aside class="fd-lado">
+      ${window.cardInstaReal ? window.cardInstaReal(c, real) : ''}
       <div class="card fd-card entra" style="--i:1">
         <h2>Feed de @${esc(usuario)}</h2>
         <p class="sub">Arraste as artes no celular para trocar a ordem. As datas de publicação acompanham a nova ordem.</p>
@@ -6834,8 +6861,8 @@ function abaFeed(){
         <label class="fd-soltar" id="fd-soltar">${icone('conteudos')}<span><b>Adicionar artes ao feed</b><small>Arraste imagens ou vídeos, ou clique. Cada arte vira um post no topo.</small></span><input type="file" id="fd-arquivos" accept="image/*,video/*" multiple hidden></label>
         <div class="fd-acoes">
           <button class="btn btn-claro" data-acao="novo-conteudo" data-cliente="${esc(c.id)}">${icone('mais')}Novo post</button>
-          <label class="btn btn-claro">${icone('arquivo')}Posts já publicados<input type="file" id="fd-publicados" accept="image/*,video/*" multiple hidden></label>
-          <button class="btn btn-claro" data-acao="feed-perfil">${icone('editar')}Perfil do Instagram</button>
+          ${real ? '' : `<label class="btn btn-claro">${icone('arquivo')}Posts já publicados<input type="file" id="fd-publicados" accept="image/*,video/*" multiple hidden></label>
+          <button class="btn btn-claro" data-acao="feed-perfil">${icone('editar')}Perfil do Instagram</button>`}
         </div>
       </div>
       <div class="card fd-card entra" style="--i:3">
@@ -7756,6 +7783,145 @@ window.caixaEquipe = k => {
   }
   return `<section class="aprov eq"><div class="aprov-cab"><h3><span class="etapa-n">1</span>Aprovação da equipe</h3></div>${corpo}</section>`;
 };
+
+
+/* =====================================================================
+   FEED REAL DO INSTAGRAM (pelo @, usando a conta conectada da agência)
+   ===================================================================== */
+Object.assign(ICONES, {
+  instagram:'<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/>',
+  atualizar:'<path d="M20 11a8 8 0 0 0-14.6-4.5L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16"/><path d="M20 20.5V16h-4.5"/>'
+});
+const igReal = {};   // por cliente: { estado:'carregando'|'ok'|'erro', usuario, perfil, posts, erro, quando }
+const igConectado = () => MODO_DEMO ? (state.org?.instagram_conectado ?? 'agencia.demo') : state.org?.instagram_conectado || null;
+
+apiDemo.instagram = async (acao, d = {}) => {
+  await new Promise(r => setTimeout(r, 500));
+  if (acao === 'conectar'){ state.org.instagram_conectado = 'agencia.demo'; return { ok:true, usuario:'agencia.demo', pagina:'Agência Demonstração' }; }
+  if (acao === 'desconectar'){ state.org.instagram_conectado = null; return { ok:true }; }
+  const u = String(d.usuario || '').replace(/^@/, '').toLowerCase();
+  if (!u || u.includes('pessoal')) return Promise.reject(new Error(`Não achei @${u}. Confira se o usuário está certo e se a conta é profissional (Comercial ou Criador de conteúdo). Contas pessoais e privadas não aparecem.`));
+  const temas = ['Depoimento', 'Antes e depois', 'Dica rápida', 'Bastidores', 'Promoção', 'Nossa equipe', 'Pergunta', 'Resultado', 'Agenda aberta', 'Mito ou verdade', 'Cuidado diário', 'Novidade'];
+  const cores = [['#0F766E','#134E4A'],['#C2410C','#7C2D12'],['#1D4ED8','#1E3A8A'],['#BE185D','#831843'],['#4D7C0F','#365314'],['#6D28D9','#4C1D95']];
+  const posts = Array.from({ length:15 }, (_, i) => { const [c1, c2] = cores[i % cores.length]; return { id:'ig' + i, tipo:['imagem','carrossel','video'][i % 3], imagem:fotoDemo(temas[i % temas.length], c1, c2, i), link:'https://www.instagram.com/' + u + '/', data:dia(-3 * (i + 1)), legenda:temas[i % temas.length] + ' — post de exemplo', curtidas:40 + i * 7, comentarios:i % 6 }; });
+  return { ok:true, perfil:{ usuario:u, nome:'Perfil de exemplo', bio:'Este é um feed de demonstração.\nNo sistema de verdade aparecem as postagens reais.', foto:null, seguidores:12840, seguindo:312, posts:186 }, posts, atualizado_em:new Date().toISOString() };
+};
+apiSupabase.instagram = async (acao, d = {}) => {
+  const { data, error } = await sb.functions.invoke('anya-instagram', { body:{ acao, ...d } });
+  if (error){
+    let msg = null; try { msg = (await error.context?.json?.())?.erro; } catch {}
+    throw new Error(msg || 'Não consegui falar com a função "anya-instagram". Confira se ela foi criada no Supabase com esse nome.');
+  }
+  if (data?.erro) throw new Error(data.erro === 'sem_conexao' ? 'O Instagram da agência ainda não foi conectado (Configurações).' : data.erro);
+  return data;
+};
+
+async function puxarInstaReal(c, usuario){
+  const u = String(usuario || c.instagram_usuario || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[/?#\s]/)[0].toLowerCase();
+  if (!u){ avisar('Digite o @ do Instagram do cliente.'); return; }
+  igReal[c.id] = { estado:'carregando', usuario:u };
+  if (state.cli?.aba === 'feed') renderAbaAtual();
+  try {
+    if ((c.instagram_usuario || '').replace(/^@/, '').toLowerCase() !== u){
+      await api.update('clientes', c.id, { instagram_usuario:u });
+      c.instagram_usuario = u;
+      const b = state.base.clientes.find(x => x.id === c.id); if (b) b.instagram_usuario = u;
+    }
+    const r = await api.instagram('feed', { usuario:u, quantidade:30 });
+    igReal[c.id] = { estado:'ok', usuario:u, perfil:r.perfil, posts:r.posts || [], quando:Date.now() };
+  } catch (e){ igReal[c.id] = { estado:'erro', usuario:u, erro:msgErro(e) }; }
+  if (state.cli?.aba === 'feed' && state.cli.cliente.id === c.id) renderAbaAtual();
+}
+window.instaDoCliente = c => {
+  const r = igReal[c.id];
+  if (!r && igConectado() && c.instagram_usuario){ setTimeout(() => puxarInstaReal(c), 0); return null; }
+  return r?.estado === 'ok' ? r : null;
+};
+window.tileInstaReal = p => {
+  const ic = p.tipo === 'carrossel' ? icone('carrossel') : p.tipo === 'video' ? icone('reels') : '';
+  const midia = p.imagem ? `<img src="${esc(p.imagem)}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">`
+    : p.video ? `<video src="${esc(p.video)}#t=0.1" muted playsinline preload="metadata"></video>` : `<span class="fd-gerada"><b>Post</b></span>`;
+  const quando = p.data ? new Date(p.data).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit', year:'2-digit' }) : '';
+  return `<a class="fd-tile publicado real" href="${esc(p.link || '#')}" target="_blank" rel="noopener" title="${esc((quando ? quando + ' · ' : '') + (p.legenda || 'Abrir no Instagram'))}">${midia}${ic ? `<span class="fd-tipo">${ic}</span>` : ''}</a>`;
+};
+window.cardInstaReal = (c, real) => {
+  const r = igReal[c.id];
+  const con = igConectado();
+  if (!con) return `<div class="card fd-card ig-card entra">
+      <div class="ig-cab"><span class="ig-ic">${icone('instagram')}</span><div><b>Mostrar o feed real do Instagram</b><small>Conecte o Instagram da agência uma vez e o feed de verdade de cada cliente aparece aqui, só pelo @.</small></div></div>
+      <button class="btn btn-claro" data-acao="ig-conectar">${icone('link')}Conectar Instagram</button>
+    </div>`;
+  const val = r?.usuario || c.instagram_usuario || '';
+  const status = r?.estado === 'carregando' ? `<p class="ig-st">Buscando as postagens de @${esc(r.usuario)}…</p>`
+    : r?.estado === 'erro' ? `<p class="ig-st erro">${esc(r.erro)}</p>`
+    : real ? `<p class="ig-st ok">${icone('check')}Mostrando ${real.posts.length} posts reais de @${esc(real.perfil.usuario)}. Os novos ficam por cima, numerados.</p>`
+    : `<p class="ig-st">Digite o @ e o feed de verdade aparece no celular ao lado.</p>`;
+  return `<form class="card fd-card ig-card entra" id="form-ig-feed">
+      <div class="ig-cab"><span class="ig-ic">${icone('instagram')}</span><div><b>Feed real do Instagram</b><small>Os posts que já estão no ar só aparecem. Aqui você só adiciona os novos.</small></div></div>
+      <div class="ig-linha"><span class="ig-arroba">@</span><input name="usuario" value="${esc(val)}" placeholder="usuario_do_cliente" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="@ do Instagram do cliente">
+        <button class="btn btn-verde" type="submit" ${r?.estado === 'carregando' ? 'disabled' : ''}>${real ? icone('atualizar') + 'Atualizar' : 'Mostrar feed'}</button></div>
+      ${status}
+    </form>`;
+};
+
+/* ---------- Configurações: conectar o Instagram da agência ---------- */
+function cardInstaConfig(){
+  const con = igConectado();
+  return `<section class="card cfg entra" id="cfg-instagram" style="--i:3">
+    <h2>Instagram</h2><p class="sub">Conecta o Instagram da agência para o Feed mostrar as postagens reais de cada cliente pelo @.</p>
+    ${con ? `<div class="ig-conectado"><span class="ig-ic">${icone('instagram')}</span><div><b>Conectado como @${esc(con)}</b><small>O feed real aparece na aba Feed de cada cliente que tiver o @ preenchido.</small></div></div>
+      <div class="cv-acoes"><button class="btn btn-claro" data-acao="ig-conectar">${icone('atualizar')}Conectar de novo</button><button class="btn btn-fantasma btn-perigo" data-acao="ig-desconectar">Desconectar</button></div>`
+    : `<button class="btn btn-verde" data-acao="ig-conectar">${icone('instagram')}Conectar Instagram</button>`}
+  </section>`;
+}
+const renderConfigAntesInsta = renderConfig;
+renderConfig = function(){
+  renderConfigAntesInsta();
+  const alvo = document.getElementById('cfg'); if (!alvo || document.getElementById('cfg-instagram')) return;
+  const conv = document.getElementById('cfg-convites');
+  if (conv) conv.insertAdjacentHTML('afterend', cardInstaConfig()); else alvo.insertAdjacentHTML('beforeend', cardInstaConfig());
+};
+function modalConectarInsta(){
+  abrirModal(`<form class="modal" id="form-ig-conectar" role="dialog" aria-modal="true" aria-labelledby="ig-mt">
+    <h2 id="ig-mt">Conectar Instagram</h2>
+    <p class="sub">Cole aqui o token que você gerou no <b>Explorador da Graph API</b> da Meta. A ANYA troca por uma conexão que não vence e guarda dentro do Supabase. O site não mostra o token para ninguém.</p>
+    <a class="btn btn-claro" href="https://developers.facebook.com/tools/explorer/" target="_blank" rel="noopener" style="margin-bottom:14px">${icone('link')}Abrir o Explorador da Graph API</a>
+    <div class="campos">
+      <div class="campo largo"><label for="ig-token">Token de acesso</label><textarea id="ig-token" name="token" rows="4" required placeholder="EAAG..." spellcheck="false"></textarea></div>
+      <div class="campo largo"><label for="ig-pref">@ do Instagram que vai ficar conectado (opcional)</label><input id="ig-pref" name="usuario" placeholder="Se você tiver mais de uma conta, diga qual" autocapitalize="none"></div>
+    </div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Conectar</button></div>
+  </form>`);
+}
+document.addEventListener('click', async e => {
+  const el = e.target.closest?.('[data-acao]'); if (!el) return;
+  if (el.dataset.acao === 'ig-conectar') modalConectarInsta();
+  if (el.dataset.acao === 'ig-desconectar'){
+    if (!confirm('Desconectar o Instagram? O Feed volta a mostrar só o que está salvo na ANYA.')) return;
+    try { await api.instagram('desconectar'); state.org.instagram_conectado = null; Object.keys(igReal).forEach(k => delete igReal[k]); renderConfig(); avisar('Instagram desconectado.'); }
+    catch (err){ avisar(msgErro(err)); }
+  }
+});
+document.addEventListener('submit', async e => {
+  if (e.target.id === 'form-ig-feed'){
+    e.preventDefault();
+    if (state.cli) puxarInstaReal(state.cli.cliente, e.target.usuario.value);
+  }
+  if (e.target.id === 'form-ig-conectar'){
+    e.preventDefault();
+    const f = e.target, b = f.querySelector('[type=submit]');
+    b.disabled = true; b.textContent = 'Conectando…';
+    try {
+      const r = await api.instagram('conectar', { token:f.token.value.trim(), usuario:f.usuario.value.trim() });
+      state.org.instagram_conectado = r.usuario;
+      Object.keys(igReal).forEach(k => delete igReal[k]);
+      fecharModal();
+      avisar(`Instagram conectado: @${r.usuario}${r.outras ? ` (você tem mais ${r.outras} conta${r.outras > 1 ? 's' : ''}; se for outra, conecte de novo informando o @)` : ''}.`);
+      if (state.rota.pagina === 'configuracoes') renderConfig();
+      else if (state.cli?.aba === 'feed') renderAbaAtual();
+    } catch (err){ avisar(msgErro(err)); b.disabled = false; b.textContent = 'Conectar'; }
+  }
+});
 
 iniciar();
 </script>
