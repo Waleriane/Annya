@@ -1895,8 +1895,8 @@ details.mais .campos{margin-top:16px}
   .rl-mets{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 /* ===== Vídeos do Google Drive ===== */
-.drive-caixa{position:absolute;inset:0;display:block}
-.drive-video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
+.drive-caixa{position:absolute;inset:0;display:block;overflow:hidden;background:#000}
+.drive-video{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#000}
 .drive-abrir{position:absolute;left:8px;bottom:8px;z-index:2;font-size:.7rem;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:99px;text-decoration:none;backdrop-filter:blur(6px)}
 .drive-mini{position:absolute;inset:0;display:block;background:linear-gradient(135deg,#2B3230,#111614)}
 .drive-mini img{width:100%;height:100%;object-fit:cover;display:block}
@@ -8842,7 +8842,17 @@ function trocarVideoDrive(v){
     el.innerHTML = `<img src="https://drive.google.com/thumbnail?id=${id}&sz=w640" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i>`;
   }
   v.replaceWith(el);
+  if (grande) requestAnimationFrame(() => ajustarDrive(el));
 }
+// o player do Drive se atrapalha em espaços estreitos: desenha maior e reduz
+function ajustarDrive(caixa){
+  const f = caixa.querySelector('iframe'); if (!f) return;
+  const w = caixa.clientWidth; if (!w) return;
+  const k = w < 560 ? 560 / w : 1;
+  f.style.width = 100 * k + '%'; f.style.height = 100 * k + '%';
+  f.style.transform = k === 1 ? '' : `scale(${1 / k})`; f.style.transformOrigin = '0 0';
+}
+window.addEventListener('resize', () => document.querySelectorAll('.drive-caixa').forEach(ajustarDrive));
 function varrerDrive(raiz){ (raiz.querySelectorAll ? raiz : document).querySelectorAll('video[src*="drive.google.com"]').forEach(trocarVideoDrive); }
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1){ if (n.tagName === 'VIDEO') trocarVideoDrive(n); else if (n.querySelector) varrerDrive(n); } })
   .observe(document.documentElement, { childList:true, subtree:true });
