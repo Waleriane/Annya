@@ -1472,7 +1472,7 @@ async function ativarNotificacoes(){
       const { error } = await sb.rpc('salvar_inscricao_push', { p_endpoint:j.endpoint, p_p256dh:j.keys.p256dh, p_auth:j.keys.auth, p_app:APP_TIPO });
       if (error) throw error;
     }
-    reg.showNotification('Notificações ativadas', { body:'Você vai receber os avisos importantes aqui.', icon:APP_TIPO === 'portal' ? 'portal-192.png' : 'anya-192.png', badge:'selo-notificacao.png' });
+    reg.showNotification('Notificações ativadas', { body:'Você vai receber os avisos importantes aqui.', icon:APP_TIPO === 'portal' ? 'portal-192.png' : 'anya-v2-192.png', badge:'selo-notificacao.png' });
     avisar('Pronto! Notificações ativadas neste aparelho.');
   } catch (e){ avisar(e?.message || 'Não foi possível ativar agora.'); }
   atualizarBotoesApp();
@@ -2033,6 +2033,45 @@ iniciar = async function(){
   if (new URLSearchParams(location.search).get('criar') === '1') state.modoLogin = 'criar';
   return _iniciarLink();
 };
+
+
+/* =====================================================================
+   NOTIFICAÇÕES: reconecta o aparelho sozinho + botão de teste
+   ===================================================================== */
+let pushSincronizado = false;
+async function ressincronizarPush(){
+  if (pushSincronizado || MODO_DEMO || !state.user || !('serviceWorker' in navigator)) return;
+  try {
+    if (Notification.permission !== 'granted') return;
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64ParaBytes(VAPID_PUBLICA) });
+    const j = sub.toJSON();
+    const { error } = await sb.rpc('salvar_inscricao_push', { p_endpoint:j.endpoint, p_p256dh:j.keys.p256dh, p_auth:j.keys.auth, p_app:APP_TIPO });
+    if (!error) pushSincronizado = true;
+  } catch {}
+}
+const _atualizarBotoesPush = atualizarBotoesApp;
+atualizarBotoesApp = function(){
+  _atualizarBotoesPush();
+  statusNotificacoes().then(st => {
+    document.querySelectorAll('[data-app-teste]').forEach(b => { b.hidden = st !== 'ativo'; });
+    if (st === 'ativo') ressincronizarPush();
+  });
+};
+setTimeout(() => { try { atualizarBotoesApp(); } catch {} }, 4000);
+async function testarAviso(b){
+  if (MODO_DEMO){ avisar('O teste funciona no site publicado, não no modo demonstração.'); return; }
+  b && (b.disabled = true);
+  try {
+    pushSincronizado = false; await ressincronizarPush();
+    const { error } = await sb.rpc('testar_aviso');
+    if (error) throw /testar_aviso/.test(error.message || '') ? new Error('Falta rodar o SQL anya-teste-aviso.sql no Supabase.') : error;
+    avisar('Teste enviado! Em até 30 segundos deve chegar a notificação aqui e um e-mail para você.');
+  } catch (e){ avisar(typeof msgErro === 'function' ? msgErro(e) : e.message); }
+  b && (b.disabled = false);
+}
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-acao="testar-aviso"]'); if (b) testarAviso(b); });
 
 iniciar();
 </script>

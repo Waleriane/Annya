@@ -1,6 +1,6 @@
 /* ANYA — motor do app (funciona offline e recebe notificações) */
-const VERSAO = 'anya-v14';
-const BASICO = ['./', './index.html', './anya-portal.html', './anya-192.png', './portal-192.png', './selo-notificacao.png'];
+const VERSAO = 'anya-v15';
+const BASICO = ['./', './index.html', './anya-portal.html', './anya-v2-192.png', './portal-192.png', './selo-notificacao.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => Promise.all(BASICO.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
@@ -32,10 +32,11 @@ self.addEventListener('push', e => {
   e.waitUntil(self.clients.matchAll({ type:'window', includeUncontrolled:true }).then(lista => {
     // se a pessoa está com o sistema aberto e olhando para ele, mostra o cartão dentro da tela
     const olhando = lista.filter(c => c.focused || c.visibilityState === 'visible');
-    if (olhando.some(c => c.focused)){ olhando.forEach(c => c.postMessage({ tipo:'aviso-recebido' })); return; }
+    const teste = String(d.titulo || '').startsWith('Teste de notificação');
+    if (!teste && olhando.some(c => c.focused)){ olhando.forEach(c => c.postMessage({ tipo:'aviso-recebido' })); return; }
     return self.registration.showNotification(d.titulo || 'ANYA', {
     body:d.texto || '',
-    icon:portal ? './portal-192.png' : './anya-192.png',
+    icon:portal ? './portal-192.png' : './anya-v2-192.png',
     badge:'./selo-notificacao.png',
     tag:d.tag || undefined,
     data:{ url:d.url || './' },

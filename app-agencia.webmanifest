@@ -12,19 +12,19 @@
   "theme_color": "#0F766E",
   "icons": [
     {
-      "src": "anya-192.png",
+      "src": "anya-v2-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "anya-512.png",
+      "src": "anya-v2-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "anya-maskable.png",
+      "src": "anya-v2-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
