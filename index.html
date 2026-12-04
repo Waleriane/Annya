@@ -9163,24 +9163,7 @@ document.addEventListener('change', async e => {
   box.outerHTML = blocoPessoas(c, box.dataset.url, box.dataset.texto);
   avisar(arr.length ? `Pronto: ${arr.join(', ')}.` : 'Nomes removidos.');
 });
-// no link de vários (janela) e no link de um conteúdo (gaveta)
-const _modalLinkPacoteAprov = modalLinkPacote;
-modalLinkPacote = async function(c, ids, op){
-  await _modalLinkPacoteAprov(c, ids, op);
-  const m = document.querySelector('.pk-modal'); const inp = m?.querySelector('.pk-link input'); if (!inp) return;
-  const url = inp.value, n = ids.length;
-  const texto = `Oi, ${primeiroNome(c.nome)}! ${n === 1 ? 'Tem 1 conteúdo' : `Tem ${n} conteúdos`} esperando sua aprovação. É só abrir o link, não precisa de senha:\n${url}`;
-  m.querySelector('.pk-link').insertAdjacentHTML('afterend', blocoPessoas(c, url, texto));
-};
-const _botoesLinkAprov = window.botoesLinkAprovacao;
-window.botoesLinkAprovacao = k => {
-  const h = _botoesLinkAprov(k);
-  if (!h.includes('class="lkag"')) return h;
-  const c = clientePorId(k.cliente_id); if (!c) return h;
-  const url = urlLinkAprovacao(k);
-  const texto = `Oi, ${primeiroNome(c.nome)}! O conteúdo "${k.titulo}" está pronto para você aprovar. É só abrir o link, não precisa de senha:\n${url}`;
-  return h.replace(/<\/div>\s*$/, blocoPessoas(c, url, texto) + '</div>');
-};
+// (nomes de quem aprova: desligado a pedido — a resposta pelo link sai com o nome do cliente)
 
 iniciar();
 </script>

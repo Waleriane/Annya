@@ -2026,7 +2026,7 @@ function lkRender(){
     decisao = `<div class="lk-estado alt">${icone('editar')}<div><b>${lk.feito ? 'Pedido enviado!' : 'Alteração pedida.'}</b><p>A agência vai ajustar e mandar uma nova versão${c.pedido_alteracao && !lk.feito ? `: “${esc(c.pedido_alteracao)}”` : '.'}</p></div></div>`;
   } else {
     decisao = `<form class="lk-decidir" id="lk-form">
-      ${chipsNomes(cli.aprovadores, nome)}<label class="lk-campo"><span>${(cli.aprovadores || []).length ? 'Ou escreva seu nome' : 'Seu nome'}</span><input name="nome" value="${esc(nome)}" placeholder="Como você se chama?" autocomplete="name" required minlength="2" maxlength="60"></label>
+      <input type="hidden" name="nome" value="${esc(cli.nome || 'Cliente')}">
       ${lk.modo === 'alterar' ? `<label class="lk-campo"><span>O que você quer mudar?</span><textarea name="mensagem" rows="3" required placeholder="Ex.: trocar a foto da lâmina 2 e deixar o título maior"></textarea></label>
         <div class="lk-botoes"><button type="button" class="btn btn-claro" data-lk="cancelar">Voltar</button><button class="btn btn-alterar" type="submit" data-decisao="alteracao_solicitada" ${lk.enviando ? 'disabled' : ''}>${icone('editar')}Enviar pedido</button></div>`
       : `<div class="lk-botoes"><button class="btn btn-verde" type="submit" data-decisao="aprovado" ${lk.enviando ? 'disabled' : ''}>${icone('check')}Aprovar</button><button type="button" class="btn btn-alterar" data-lk="alterar">${icone('editar')}Pedir alteração</button></div>`}
@@ -2064,7 +2064,7 @@ document.addEventListener('submit', async e => {
   if (e.target.id === 'lk-form'){
     e.preventDefault();
     const f = e.target, dec = e.submitter?.dataset.decisao || (lk.modo === 'alterar' ? 'alteracao_solicitada' : 'aprovado');
-    const nome = f.nome.value.trim(); lkGuardarNome(nome);
+    const nome = f.nome.value.trim() || 'Cliente';
     lk.enviando = true; lk.erro = ''; lkRender();
     try {
       await lkChamar({ acao:'decidir', decisao:dec, nome, mensagem:f.mensagem?.value || '' });
@@ -2076,8 +2076,7 @@ document.addEventListener('submit', async e => {
   if (e.target.id === 'lk-coment'){
     e.preventDefault();
     const f = e.target, texto = f.texto.value.trim(); if (!texto) return;
-    let nome = lkNome();
-    if (!nome){ nome = (prompt('Qual o seu nome? (aparece junto do comentário)') || '').trim(); if (nome.length < 2) return; lkGuardarNome(nome); }
+    const nome = lk.dados?.cliente?.nome || 'Cliente';
     const bt = f.querySelector('button'); bt.disabled = true;
     try {
       const r = await lkChamar({ acao:'comentar', nome, texto });
@@ -2203,7 +2202,7 @@ async function pkChamar(corpo){
   return data;
 }
 async function pkCarregar(){ try { pk.dados = await pkChamar({ acao:'ver' }); pk.erro = ''; } catch (e){ pk.erro = e.message; } pkRender(); }
-function pkNomeAtual(){ return (document.getElementById('pk-nome')?.value ?? pk.nomeTemp ?? lkNome()).trim(); }
+function pkNomeAtual(){ return pk.dados?.cliente?.nome || 'Cliente'; }
 function pkRender(){
   const app = document.getElementById('app');
   document.title = 'Aprovar conteúdos';
@@ -2241,7 +2240,7 @@ function pkRender(){
       <p class="lk-pre">${esc(cli.nome)}</p>
       <h1>${esc(titulo || (ks.length === 1 ? '1 conteúdo para aprovar' : `${ks.length} conteúdos para aprovar`))}</h1>
       <div class="pk-prog"><span><i style="width:${ks.length ? resp / ks.length * 100 : 0}%"></i></span><small>${resp} de ${ks.length} respondidos</small></div>
-      ${chipsNomes(cli.aprovadores, pk.nomeTemp ?? lkNome())}<label class="lk-campo pk-nome"><span>${(cli.aprovadores || []).length ? 'Ou escreva seu nome' : 'Seu nome (aparece para a agência)'}</span><input id="pk-nome" value="${esc(pk.nomeTemp ?? lkNome())}" placeholder="Como você se chama?" autocomplete="name" maxlength="60"></label>
+
       ${pend.length > 1 ? `<button class="btn btn-verde pk-todos" data-pk="todos" ${pk.enviando === 'todos' ? 'disabled' : ''}>${icone('check')}Aprovar todos os ${pend.length} que faltam</button>` : ''}
       ${pk.erroTopo ? `<p class="lk-erro">${esc(pk.erroTopo)}</p>` : ''}
       <div class="pk-lista">${ks.map(item).join('')}</div>
@@ -2252,9 +2251,7 @@ function pkRender(){
   requestAnimationFrame(() => document.querySelectorAll('.car').forEach(c => atualizarCar?.(c)));
 }
 function pkPrecisaNome(){
-  const n = pkNomeAtual(); pk.nomeTemp = n;
-  if (n.length < 2){ pk.erroTopo = 'Escreva seu nome lá em cima antes de responder.'; pkRender(); document.getElementById('pk-nome')?.focus(); document.getElementById('pk-nome')?.scrollIntoView({ behavior:'smooth', block:'center' }); return null; }
-  pk.erroTopo = ''; lkGuardarNome(n); return n;
+  pk.erroTopo = ''; return pkNomeAtual();
 }
 async function pkRecarregar(){ try { pk.dados = await pkChamar({ acao:'ver' }); } catch {} }
 document.addEventListener('click', async e => {
