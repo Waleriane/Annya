@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="ANYA">
 
 <title>ANYA — Sistema Operacional da Agência</title>
+<link rel="preconnect" href="https://homikgxxwqjgdrtjhhya.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1897,6 +1899,11 @@ details.mais .campos{margin-top:16px}
 /* ===== Vídeos do Google Drive ===== */
 .drive-caixa{position:absolute;inset:0;display:block;overflow:hidden;background:#000}
 .drive-video{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#000}
+.drive-capa{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(135deg,#2B3230,#111614);cursor:pointer;display:block}
+.drive-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.drive-capa i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#171A19;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.drive-capa i svg{width:26px;height:26px;margin-left:3px}
+.drive-capa span{position:absolute;left:50%;top:calc(50% + 44px);transform:translateX(-50%);font-size:.8rem;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
 .drive-abrir{position:absolute;left:8px;bottom:8px;z-index:2;font-size:.7rem;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:99px;text-decoration:none;backdrop-filter:blur(6px)}
 .drive-mini{position:absolute;inset:0;display:block;background:linear-gradient(135deg,#2B3230,#111614)}
 .drive-mini img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1932,6 +1939,16 @@ details.mais .campos{margin-top:16px}
 .pk-barra>span b{display:block;font-size:.9rem}.pk-barra>span small{color:var(--texto-2);font-size:.8rem}
 .pk-barra-bts{display:flex;flex-wrap:wrap;gap:8px}
 .pk-barra-bts .btn{height:36px;font-size:.84rem}
+/* ===== Quem aprova ===== */
+.pk-pessoas{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding:14px;border-radius:16px;background:#fff;border:1px solid #ECEDE8}
+.pk-pessoas>b{font-size:.88rem}
+.pk-pessoas>small{color:var(--cinza);font-size:.76rem}
+.pk-pessoas-bts{display:flex;flex-wrap:wrap;gap:8px}
+.pk-pessoas-bts .btn{height:36px;font-size:.86rem}
+.pk-pessoas-bts .i{color:#1FA855}
+.pk-pessoas-ed{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--texto-2)}
+.pk-pessoas-ed input{font:inherit;font-size:.88rem;border:1px solid #D9DAD4;border-radius:10px;padding:8px 10px;background:#fff}
+.lkag .pk-pessoas{margin-top:10px}
 </style>
 </head>
 <body>
@@ -8853,7 +8870,7 @@ function trocarVideoDrive(v){
   if (grande){
     el = document.createElement('span');
     el.className = 'drive-caixa';
-    el.innerHTML = `<iframe class="drive-video" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe><a class="drive-abrir" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" title="Se o vídeo estiver escuro, o Google ainda está preparando. Aguarde alguns minutos.">Abrir no Drive ↗</a>`;
+    el.innerHTML = `<button type="button" class="drive-capa" data-drive-play="${id}" aria-label="Assistir ao vídeo"><img src="https://drive.google.com/thumbnail?id=${id}&sz=w800" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span>Toque para assistir</span></button><a class="drive-abrir" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" title="Se o vídeo estiver escuro, o Google ainda está preparando. Aguarde alguns minutos.">Abrir no Drive ↗</a>`;
   } else {
     el = document.createElement('span');
     el.className = 'drive-mini';
@@ -8863,6 +8880,13 @@ function trocarVideoDrive(v){
   if (grande) requestAnimationFrame(() => ajustarDrive(el));
 }
 // o player do Drive se atrapalha em espaços estreitos: desenha maior e reduz
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-drive-play]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const caixa = b.closest('.drive-caixa');
+  b.outerHTML = `<iframe class="drive-video" src="https://drive.google.com/file/d/${b.dataset.drivePlay}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  ajustarDrive(caixa);
+}, true);
 function ajustarDrive(caixa){
   const f = caixa.querySelector('iframe'); if (!f) return;
   const w = caixa.clientWidth; if (!w) return;
@@ -9100,6 +9124,63 @@ document.addEventListener('click', e => {
   const ids = aprovP.itens.filter(k => k.status === 'aguardando_cliente' && k.cliente_id === c.id).sort(ordemNoDia).sort((a, b2) => String(a.data_publicacao || '9').localeCompare(String(b2.data_publicacao || '9'))).map(k => k.id);
   modalLinkPacote(c, ids, { titulo:'Conteúdos para aprovar' });
 });
+
+
+/* =====================================================================
+   QUEM APROVA (ex.: Laercio, Canuto): botões com o nome no link
+   ===================================================================== */
+const listaAprov = c => (Array.isArray(c?.aprovadores) ? c.aprovadores : []).filter(Boolean);
+async function salvarAprovadores(c, texto){
+  const arr = [...new Set(String(texto || '').split(/[,;\n]/).map(s => s.trim()).filter(Boolean))].slice(0, 8);
+  try {
+    if (!MODO_DEMO) await api.update('clientes', c.id, { aprovadores:arr });
+    c.aprovadores = arr; const b = (state.base?.clientes || []).find(x => x.id === c.id); if (b) b.aprovadores = arr;
+    if (state.cli?.cliente?.id === c.id) state.cli.cliente.aprovadores = arr;
+    return arr;
+  } catch (e){ avisar(/aprovadores/.test(String(e?.message)) ? 'Falta rodar o SQL anya-aprovadores.sql no Supabase.' : msgErro(e)); return null; }
+}
+const comNome = (url, n) => { try { const u = new URL(url); u.searchParams.set('nome', n); return u.href; } catch { return url; } };
+function blocoPessoas(c, url, texto){
+  const ps = listaAprov(c);
+  return `<div class="pk-pessoas" data-cli="${esc(c.id)}" data-url="${esc(url)}" data-texto="${esc(texto)}">
+    <b>Mandar para quem aprova</b>
+    ${ps.length ? `<div class="pk-pessoas-bts">${ps.map(n => `<button type="button" class="btn btn-claro" data-pessoa-zap="${esc(n)}">${icone('whatsapp')}${esc(n)}</button>`).join('')}</div>` : ''}
+    <label class="pk-pessoas-ed"><span>Nomes de quem aprova no ${esc(c.nome)}</span><input data-pessoas-ed value="${esc(ps.join(', '))}" placeholder="Ex.: Laercio, Canuto"></label>
+    <small>Na página, a pessoa só toca no nome dela. E cada link de WhatsApp já abre com o nome preenchido.</small>
+  </div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-pessoa-zap]'); if (!b) return;
+  const box = b.closest('.pk-pessoas'); const c = clientePorId(box.dataset.cli); const n = b.dataset.pessoaZap;
+  const url = comNome(box.dataset.url, n);
+  const txt = box.dataset.texto.replace(/^Oi, [^!]*!/, `Oi, ${n}!`).replace(box.dataset.url, url);
+  zapPara(c, txt.includes(url) ? txt : txt + '\n' + url);
+});
+document.addEventListener('change', async e => {
+  const inp = e.target.closest?.('[data-pessoas-ed]'); if (!inp) return;
+  const box = inp.closest('.pk-pessoas'); const c = clientePorId(box.dataset.cli); if (!c) return;
+  const arr = await salvarAprovadores(c, inp.value); if (!arr) return;
+  box.outerHTML = blocoPessoas(c, box.dataset.url, box.dataset.texto);
+  avisar(arr.length ? `Pronto: ${arr.join(', ')}.` : 'Nomes removidos.');
+});
+// no link de vários (janela) e no link de um conteúdo (gaveta)
+const _modalLinkPacoteAprov = modalLinkPacote;
+modalLinkPacote = async function(c, ids, op){
+  await _modalLinkPacoteAprov(c, ids, op);
+  const m = document.querySelector('.pk-modal'); const inp = m?.querySelector('.pk-link input'); if (!inp) return;
+  const url = inp.value, n = ids.length;
+  const texto = `Oi, ${primeiroNome(c.nome)}! ${n === 1 ? 'Tem 1 conteúdo' : `Tem ${n} conteúdos`} esperando sua aprovação. É só abrir o link, não precisa de senha:\n${url}`;
+  m.querySelector('.pk-link').insertAdjacentHTML('afterend', blocoPessoas(c, url, texto));
+};
+const _botoesLinkAprov = window.botoesLinkAprovacao;
+window.botoesLinkAprovacao = k => {
+  const h = _botoesLinkAprov(k);
+  if (!h.includes('class="lkag"')) return h;
+  const c = clientePorId(k.cliente_id); if (!c) return h;
+  const url = urlLinkAprovacao(k);
+  const texto = `Oi, ${primeiroNome(c.nome)}! O conteúdo "${k.titulo}" está pronto para você aprovar. É só abrir o link, não precisa de senha:\n${url}`;
+  return h.replace(/<\/div>\s*$/, blocoPessoas(c, url, texto) + '</div>');
+};
 
 iniciar();
 </script>

@@ -13,6 +13,8 @@
 
 <meta name="theme-color" content="#F8F8F5">
 <title>Portal do cliente</title>
+<link rel="preconnect" href="https://homikgxxwqjgdrtjhhya.supabase.co" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -619,6 +621,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* ===== Vídeos do Google Drive ===== */
 .drive-caixa{position:absolute;inset:0;display:block;overflow:hidden;background:#000}
 .drive-video{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#000}
+.drive-capa{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(135deg,#2B3230,#111614);cursor:pointer;display:block}
+.drive-capa img{width:100%;height:100%;object-fit:cover;display:block}
+.drive-capa i{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#171A19;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}
+.drive-capa i svg{width:26px;height:26px;margin-left:3px}
+.drive-capa span{position:absolute;left:50%;top:calc(50% + 44px);transform:translateX(-50%);font-size:.8rem;font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
 .drive-abrir{position:absolute;left:8px;bottom:8px;z-index:2;font-size:.7rem;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:99px;text-decoration:none;backdrop-filter:blur(6px)}
 .drive-mini{position:absolute;inset:0;display:block;background:linear-gradient(135deg,#2B3230,#111614)}
 .drive-mini img{width:100%;height:100%;object-fit:cover;display:block}
@@ -645,6 +652,14 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .pk-conv summary::-webkit-details-marker{display:none}
 .pk-conv summary .i{width:16px;height:16px}
 .pk-conv .lk-conversa{margin-top:8px}
+/* ===== Quem aprova + carregando ===== */
+.lk-quem{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.lk-quem>span{font-size:.84rem;font-weight:500;color:var(--texto-2)}
+.lk-quem>div{display:flex;flex-wrap:wrap;gap:8px}
+.lk-chip{font:inherit;font-size:.95rem;font-weight:600;padding:10px 18px;border-radius:99px;border:1.5px solid #D9DAD4;background:#fff;color:var(--texto);cursor:pointer;transition:all .15s}
+.lk-chip.on{border-color:var(--verde);background:#E7F4EF;color:#0B5A4F}
+.lk-esq{display:block;border-radius:8px;background:linear-gradient(90deg,#ECEDE8 25%,#F6F6F2 50%,#ECEDE8 75%);background-size:200% 100%;animation:lk-brilho 1.2s linear infinite}
+@keyframes lk-brilho{to{background-position:-200% 0}}
 </style>
 </head>
 <body>
@@ -1931,7 +1946,22 @@ document.addEventListener('click', async e => {
    ===================================================================== */
 const TOKEN_APROVAR = new URLSearchParams(location.search).get('aprovar');
 const lk = { dados:null, erro:'', enviando:false, feito:null, modo:null };
-const lkNome = () => { try { return localStorage.getItem('anya-nome-link') || ''; } catch { return ''; } };
+const NOME_URL = (new URLSearchParams(location.search).get('nome') || '').trim().slice(0, 60);
+const lkNome = () => { if (NOME_URL) return NOME_URL; try { return localStorage.getItem('anya-nome-link') || ''; } catch { return ''; } };
+function chipsNomes(lista, atual){
+  if (!lista || !lista.length) return '';
+  return `<div class="lk-quem"><span>Quem é você?</span><div>${lista.map(n => `<button type="button" class="lk-chip ${atual === n ? 'on' : ''}" data-nome-chip="${esc(n)}">${esc(n)}</button>`).join('')}</div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-nome-chip]'); if (!b) return;
+  const inp = document.querySelector('#pk-nome, #lk-form [name=nome]'); if (!inp) return;
+  inp.value = b.dataset.nomeChip;
+  document.querySelectorAll('[data-nome-chip]').forEach(x => x.classList.toggle('on', x === b));
+  if (typeof lk !== 'undefined') lk.nomeTemp = inp.value;
+  if (typeof pk !== 'undefined') pk.nomeTemp = inp.value;
+  try { localStorage.setItem('anya-nome-link', inp.value); } catch {}
+});
+const ESQ_LINK = '<div class="lk"><div class="lk-topo"><span class="lk-esq" style="width:42px;height:42px;border-radius:12px"></span><span class="lk-esq" style="width:160px;height:16px"></span></div><div class="lk-caixa"><span class="lk-esq" style="width:40%;height:12px"></span><span class="lk-esq" style="width:80%;height:26px;margin-top:12px"></span><span class="lk-esq" style="width:min(100%,420px);aspect-ratio:4/5;border-radius:20px;margin:22px auto 0;display:block"></span></div></div>';
 const lkGuardarNome = n => { try { localStorage.setItem('anya-nome-link', n); } catch {} };
 
 async function lkChamar(corpo){
@@ -1942,7 +1972,7 @@ async function lkChamar(corpo){
     if (corpo.acao === 'comentar'){ const m = { texto:corpo.texto, autor_nome:corpo.nome + ' (pelo link)', do_cliente:true, criado_em:new Date().toISOString() }; return { ok:true, comentario:m }; }
     const v = (demo.versoes || []).filter(x => x.conteudo_id === k.id).sort((x, y) => y.numero - x.numero)[0] || k; const sl = slidesDe(v).length ? slidesDe(v) : slidesDe(k);
     lk.conv = lk.conv || [{ tipo:'comentario', texto:'Oi! Segue o carrossel da semana. Qualquer ajuste é só falar 😊', autor:'Agência', do_cliente:false, quando:dia(-1) }];
-    return { ok:true, agencia:{ id:null, nome:demo.org?.nome || 'Agência Demonstração', logo:null }, cliente:{ nome:demo.cliente?.nome || 'Cliente', cor:demo.cliente?.cor || '#0F766E', usuario:demo.cliente?.instagram_usuario || null, foto:null },
+    return { ok:true, agencia:{ id:null, nome:demo.org?.nome || 'Agência Demonstração', logo:null }, cliente:{ nome:demo.cliente?.nome || 'Cliente', cor:demo.cliente?.cor || '#0F766E', usuario:demo.cliente?.instagram_usuario || null, foto:null, aprovadores:demo.cliente?.aprovadores || ['Laercio', 'Canuto'] },
       conteudo:{ numero:k.numero, titulo:v.titulo || k.titulo, formato:k.formato, status:k.status, legenda:v.legenda ?? k.legenda, observacao:v.observacao || k.observacao_agencia, data_publicacao:k.data_publicacao, versao:v.numero || 1, pedido_alteracao:k.pedido_alteracao, midia:v.midia_url || k.midia_url, midia_tipo:v.midia_tipo || k.midia_tipo, slides:sl.map(s => ({ url:s.url, tipo:s.tipo })) },
       conversa:lk.conv };
   }
@@ -1976,7 +2006,7 @@ function lkMidia(c, cor){
 function lkRender(){
   const app = document.getElementById('app');
   document.title = 'Aprovar conteúdo';
-  if (!lk.dados && !lk.erro){ app.innerHTML = '<div class="carregando">Carregando…</div>'; return; }
+  if (!lk.dados && !lk.erro){ app.innerHTML = ESQ_LINK; return; }
   if (lk.erro && !lk.dados){
     app.innerHTML = `<div class="lk"><div class="lk-caixa entra"><h1>Não deu para abrir</h1><p class="lk-sub">${esc(lk.erro)}</p></div></div>`; return;
   }
@@ -1996,7 +2026,7 @@ function lkRender(){
     decisao = `<div class="lk-estado alt">${icone('editar')}<div><b>${lk.feito ? 'Pedido enviado!' : 'Alteração pedida.'}</b><p>A agência vai ajustar e mandar uma nova versão${c.pedido_alteracao && !lk.feito ? `: “${esc(c.pedido_alteracao)}”` : '.'}</p></div></div>`;
   } else {
     decisao = `<form class="lk-decidir" id="lk-form">
-      <label class="lk-campo"><span>Seu nome</span><input name="nome" value="${esc(nome)}" placeholder="Como você se chama?" autocomplete="name" required minlength="2" maxlength="60"></label>
+      ${chipsNomes(cli.aprovadores, nome)}<label class="lk-campo"><span>${(cli.aprovadores || []).length ? 'Ou escreva seu nome' : 'Seu nome'}</span><input name="nome" value="${esc(nome)}" placeholder="Como você se chama?" autocomplete="name" required minlength="2" maxlength="60"></label>
       ${lk.modo === 'alterar' ? `<label class="lk-campo"><span>O que você quer mudar?</span><textarea name="mensagem" rows="3" required placeholder="Ex.: trocar a foto da lâmina 2 e deixar o título maior"></textarea></label>
         <div class="lk-botoes"><button type="button" class="btn btn-claro" data-lk="cancelar">Voltar</button><button class="btn btn-alterar" type="submit" data-decisao="alteracao_solicitada" ${lk.enviando ? 'disabled' : ''}>${icone('editar')}Enviar pedido</button></div>`
       : `<div class="lk-botoes"><button class="btn btn-verde" type="submit" data-decisao="aprovado" ${lk.enviando ? 'disabled' : ''}>${icone('check')}Aprovar</button><button type="button" class="btn btn-alterar" data-lk="alterar">${icone('editar')}Pedir alteração</button></div>`}
@@ -2119,7 +2149,7 @@ function trocarVideoDrive(v){
   if (grande){
     el = document.createElement('span');
     el.className = 'drive-caixa';
-    el.innerHTML = `<iframe class="drive-video" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe><a class="drive-abrir" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" title="Se o vídeo estiver escuro, o Google ainda está preparando. Aguarde alguns minutos.">Abrir no Drive ↗</a>`;
+    el.innerHTML = `<button type="button" class="drive-capa" data-drive-play="${id}" aria-label="Assistir ao vídeo"><img src="https://drive.google.com/thumbnail?id=${id}&sz=w800" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i><span>Toque para assistir</span></button><a class="drive-abrir" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" title="Se o vídeo estiver escuro, o Google ainda está preparando. Aguarde alguns minutos.">Abrir no Drive ↗</a>`;
   } else {
     el = document.createElement('span');
     el.className = 'drive-mini';
@@ -2129,6 +2159,13 @@ function trocarVideoDrive(v){
   if (grande) requestAnimationFrame(() => ajustarDrive(el));
 }
 // o player do Drive se atrapalha em espaços estreitos: desenha maior e reduz
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-drive-play]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const caixa = b.closest('.drive-caixa');
+  b.outerHTML = `<iframe class="drive-video" src="https://drive.google.com/file/d/${b.dataset.drivePlay}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  ajustarDrive(caixa);
+}, true);
 function ajustarDrive(caixa){
   const f = caixa.querySelector('iframe'); if (!f) return;
   const w = caixa.clientWidth; if (!w) return;
@@ -2158,7 +2195,7 @@ async function pkChamar(corpo){
     pk.conv = pk.conv || {};
     const lista = ks.map(k => { const v = (demo.versoes || []).filter(x => x.conteudo_id === k.id).sort((a, b) => b.numero - a.numero)[0] || k; const sl = slidesDe(v).length ? slidesDe(v) : slidesDe(k);
       return { id:k.id, numero:k.numero, titulo:v.titulo || k.titulo, formato:k.formato, status:k.status, legenda:v.legenda ?? k.legenda, observacao:v.observacao || k.observacao_agencia, data_publicacao:k.data_publicacao, versao:v.numero || 1, pedido_alteracao:k.pedido_alteracao, midia:v.midia_url || k.midia_url, midia_tipo:v.midia_tipo || k.midia_tipo, slides:sl.map(s => ({ url:s.url, tipo:s.tipo })), conversa:pk.conv[k.id] || [] }; });
-    return { ok:true, titulo:'Conteúdos da semana', agencia:{ id:null, nome:demo.org?.nome || 'Agência Demonstração', logo:null }, cliente:{ nome:demo.cliente?.nome || 'Cliente', cor:demo.cliente?.cor || '#0F766E' }, conteudos:lista };
+    return { ok:true, titulo:'Conteúdos da semana', agencia:{ id:null, nome:demo.org?.nome || 'Agência Demonstração', logo:null }, cliente:{ nome:demo.cliente?.nome || 'Cliente', cor:demo.cliente?.cor || '#0F766E', aprovadores:demo.cliente?.aprovadores || ['Laercio', 'Canuto'] }, conteudos:lista };
   }
   const { data, error } = await sb.functions.invoke('anya-link-aprovacao', { body:{ pacote:TOKEN_PACOTE, ...corpo } });
   if (error) throw new Error('Não consegui abrir agora. Confira a internet e tente de novo.');
@@ -2170,7 +2207,7 @@ function pkNomeAtual(){ return (document.getElementById('pk-nome')?.value ?? pk.
 function pkRender(){
   const app = document.getElementById('app');
   document.title = 'Aprovar conteúdos';
-  if (!pk.dados && !pk.erro){ app.innerHTML = '<div class="carregando">Carregando…</div>'; return; }
+  if (!pk.dados && !pk.erro){ app.innerHTML = ESQ_LINK; return; }
   if (!pk.dados){ app.innerHTML = `<div class="lk"><div class="lk-caixa entra"><h1>Não deu para abrir</h1><p class="lk-sub">${esc(pk.erro)}</p></div></div>`; return; }
   const { agencia:ag, cliente:cli, conteudos:ks, titulo } = pk.dados;
   const pend = ks.filter(k => k.status === 'aguardando_cliente');
@@ -2204,7 +2241,7 @@ function pkRender(){
       <p class="lk-pre">${esc(cli.nome)}</p>
       <h1>${esc(titulo || (ks.length === 1 ? '1 conteúdo para aprovar' : `${ks.length} conteúdos para aprovar`))}</h1>
       <div class="pk-prog"><span><i style="width:${ks.length ? resp / ks.length * 100 : 0}%"></i></span><small>${resp} de ${ks.length} respondidos</small></div>
-      <label class="lk-campo pk-nome"><span>Seu nome (aparece para a agência)</span><input id="pk-nome" value="${esc(pk.nomeTemp ?? lkNome())}" placeholder="Como você se chama?" autocomplete="name" maxlength="60"></label>
+      ${chipsNomes(cli.aprovadores, pk.nomeTemp ?? lkNome())}<label class="lk-campo pk-nome"><span>${(cli.aprovadores || []).length ? 'Ou escreva seu nome' : 'Seu nome (aparece para a agência)'}</span><input id="pk-nome" value="${esc(pk.nomeTemp ?? lkNome())}" placeholder="Como você se chama?" autocomplete="name" maxlength="60"></label>
       ${pend.length > 1 ? `<button class="btn btn-verde pk-todos" data-pk="todos" ${pk.enviando === 'todos' ? 'disabled' : ''}>${icone('check')}Aprovar todos os ${pend.length} que faltam</button>` : ''}
       ${pk.erroTopo ? `<p class="lk-erro">${esc(pk.erroTopo)}</p>` : ''}
       <div class="pk-lista">${ks.map(item).join('')}</div>
