@@ -488,6 +488,134 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .car-dica{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:.8rem;color:#5C615E;text-align:center}
 .car-dica .i{width:14px;height:14px;flex:none}
 @media (hover:none){.car-seta{display:none}}
+/* ===== Relatório de resultados (documento) ===== */
+.rel-doc{--rv:#0F766E;width:100%;max-width:794px;margin:0 auto;background:#fff;color:#171A19;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(23,26,25,.45),0 0 0 1px rgba(23,26,25,.05)}
+.rel-doc h1,.rel-doc h2,.rel-doc p{margin:0}
+.rd-capa{padding:40px 44px 34px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#14B8A6 0%,#0F766E 45%,#0B4F4A 100%);position:relative}
+.rd-marcas{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}
+.rd-ag{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem}
+.rd-logo{width:44px;height:44px;border-radius:12px;object-fit:cover;background:#fff}
+.rd-logo.cli{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+.rd-cli-ini{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);font-weight:700;font-size:1.3rem}
+.rd-pre{font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.rd-capa h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.02em;margin-top:8px;font-weight:700}
+.rd-cliente{margin-top:6px;font-size:1rem;opacity:.9}
+.rd-periodos{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.rd-periodos div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;min-width:150px}
+.rd-periodos small{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.rd-periodos b{font-size:.9rem;font-weight:600}
+.rd-sec{padding:28px 44px 0}
+.rd-sec:last-of-type{padding-bottom:8px}
+.rd-sec h2{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B7370;margin-bottom:14px}
+.rd-resumo p{font-size:1.02rem;line-height:1.65;color:#2B302E}
+.rd-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rd-kpi{border:1px solid #E7E8E3;border-radius:16px;padding:14px 14px 12px;background:linear-gradient(180deg,#fff,#FAFBF9)}
+.rd-kpi small{display:block;font-size:.74rem;color:#5C615E;line-height:1.3;min-height:2.6em}
+.rd-kpi b{display:block;font-size:1.35rem;font-weight:700;letter-spacing:-.02em;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.rd-kpi-rod{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.7rem;color:#8A8F8C}
+.rv-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:99px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.rv-pill.bom{background:#E1F3EC;color:#0B6B4F}
+.rv-pill.ruim{background:#FCE8E6;color:#B42318}
+.rv-pill.neutro{background:#F0F1EE;color:#6B7370}
+.rd-legenda{display:flex;gap:16px;font-size:.76rem;color:#5C615E;margin:-4px 0 12px}
+.rd-legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rd-legenda i.antes,.rd-trilho i.antes{background:#C9CDC8}
+.rd-legenda i.agora,.rd-trilho i.agora{background:linear-gradient(90deg,#14B8A6,#0F766E)}
+.rd-trilho i.agora.ruim{background:linear-gradient(90deg,#F4A79D,#D9483B)}
+.rd-barras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+.rd-barra-cab{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.rd-barra-cab b{font-size:.84rem;font-weight:600}
+.rd-linha{display:flex;align-items:center;gap:10px;margin-top:4px}
+.rd-trilho{flex:1;height:10px;border-radius:99px;background:#F2F3EF;overflow:hidden}
+.rd-trilho i{display:block;height:100%;border-radius:99px}
+.rd-num{width:96px;text-align:right;font-size:.76rem;color:#6B7370;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-num.forte{color:#171A19;font-weight:700}
+.rd-lista{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.rd-lista li{position:relative;padding:10px 14px 10px 40px;border-radius:12px;background:#F4F8F7;font-size:.92rem;line-height:1.5}
+.rd-lista li::before{content:"✓";position:absolute;left:14px;top:10px;width:18px;height:18px;border-radius:50%;background:#0F766E;color:#fff;font-size:.66rem;display:grid;place-items:center;font-weight:700}
+.rd-tabela-env{overflow-x:auto}
+.rd-tabela{width:100%;border-collapse:collapse;font-size:.82rem}
+.rd-tabela th{text-align:left;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:#6B7370;font-weight:600;padding:8px 10px;border-bottom:1px solid #E7E8E3}
+.rd-tabela td{padding:10px;border-bottom:1px solid #F0F1EE;font-variant-numeric:tabular-nums}
+.rd-tabela td:first-child{font-weight:600;max-width:240px}
+.rd-tabela small{color:#8A8F8C}
+.rd-passos{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
+.rd-passos li{counter-increment:p;position:relative;padding-left:40px;font-size:.92rem;line-height:1.55}
+.rd-passos li::before{content:counter(p);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:8px;background:#171A19;color:#fff;display:grid;place-items:center;font-size:.76rem;font-weight:700}
+.rd-rodape{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding:16px 44px 20px;border-top:1px solid #EFF0EC;font-size:.74rem;color:#8A8F8C}
+.rel-pdf-caixa{position:fixed;left:0;top:0;width:794px;height:0;overflow:hidden;pointer-events:none;z-index:-1}
+.rel-doc.pdf{margin:0!important;border-radius:0!important;box-shadow:none!important;max-width:none!important;width:794px!important}
+.rel-doc.pdf *{font-variant-numeric:normal!important}
+.rel-doc.pdf .rd-capa h1{font-size:2.1rem!important}.rel-doc.pdf .rd-rodape{padding:16px 44px 20px!important}.rel-doc.pdf .rd-num{width:96px!important}
+@media (max-width:700px){
+  .rd-capa{padding:28px 22px 24px}.rd-sec{padding:24px 22px 0}.rd-rodape{padding:14px 22px 18px}
+  .rd-capa h1{font-size:1.6rem}
+  .rd-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rd-barras{grid-template-columns:1fr}
+  .rd-num{width:84px}
+}
+.rel-doc.pdf .rd-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.rel-doc.pdf .rd-barras{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.rel-doc.pdf .rd-capa{padding:40px 44px 34px!important}.rel-doc.pdf .rd-sec{padding:28px 44px 0!important}
+/* ===== Resultados (portal) ===== */
+.rp-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.rp-doc{margin:0 -4px}
+.rp-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}
+.rp-card{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:22px;background:var(--branco);box-shadow:var(--sombra);text-decoration:none;color:inherit;transition:box-shadow .25s,transform .25s}
+.rp-card:hover{box-shadow:var(--sombra-hover);transform:translateY(-2px)}
+.rp-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#14B8A6,#0F766E);margin-bottom:8px}
+.rp-ic .i{width:20px;height:20px}
+.rp-card>small{color:var(--texto-2);font-size:.8rem}
+.rp-mets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rp-mets div{background:var(--fundo);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.rp-mets small{font-size:.7rem;color:var(--texto-2)}.rp-mets b{font-size:1rem}
+.rp-mets .rv-pill{align-self:flex-start}
+/* ===== Link de aprovação ===== */
+.lk{min-height:100vh;padding:18px 16px 40px;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 60% at 50% 0%,#EAF5F2 0%,var(--fundo) 60%)}
+.lk-topo{width:100%;max-width:640px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.lk-topo b{display:block;font-size:.95rem}.lk-topo small{color:var(--cinza);font-size:.78rem}
+.lk-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;background:#fff;box-shadow:var(--sombra)}
+.lk-logo-txt{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--verde);color:#fff;font-weight:700}
+.lk-caixa{width:100%;max-width:640px;background:var(--branco);border-radius:28px;padding:26px 22px;box-shadow:0 30px 60px -40px rgba(15,118,110,.4),var(--sombra)}
+.lk-pre{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--verde)}
+.lk-caixa h1{margin-top:6px}
+.lk-sub{color:var(--texto-2);margin-top:6px}
+.lk-midia{margin:22px -6px 6px;display:flex;justify-content:center}
+.lk-arte{width:min(100%,420px);aspect-ratio:4/5;border-radius:20px;box-shadow:0 26px 50px -28px rgba(23,26,25,.5)}
+.lk-arte.vertical{aspect-ratio:9/16;width:min(100%,320px)}
+.lk-arte img,.lk-arte video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lk-bloco{margin-top:24px}
+.lk-bloco h2{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);margin-bottom:8px}
+.lk-legenda{white-space:pre-line;line-height:1.6}
+.lk-bloco.nota{background:#F6F6F2;border-radius:16px;padding:14px 16px}
+.lk-decidir{display:flex;flex-direction:column;gap:12px}
+.lk-campo{display:flex;flex-direction:column;gap:6px;font-size:.84rem;font-weight:500;color:var(--texto-2)}
+.lk-campo input,.lk-campo textarea,.lk-coment textarea{font:inherit;font-size:16px;border:1px solid #D9DAD4;border-radius:14px;padding:12px 14px;background:#fff;color:var(--texto);resize:vertical}
+.lk-campo input:focus,.lk-campo textarea:focus,.lk-coment textarea:focus{outline:0;border-color:var(--verde);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.lk-botoes{display:flex;gap:10px;flex-wrap:wrap}
+.lk-botoes .btn{flex:1;min-width:150px;justify-content:center;height:50px;font-size:1rem}
+.lk-erro{color:var(--vermelho);font-size:.86rem}
+.lk-estado{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:18px}
+.lk-estado .i{width:22px;height:22px;flex:none;margin-top:2px}
+.lk-estado p{margin-top:2px;font-size:.9rem}
+.lk-estado.ok{background:#E7F4EF;color:#0B5A4F}
+.lk-estado.alt{background:#FFF1E8;color:#8A3A0B}
+.lk-conversa{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.lk-msg{max-width:85%;padding:10px 14px;border-radius:16px;background:#F3F4F1;font-size:.9rem}
+.lk-msg.cli{align-self:flex-end;background:#E3F2EF}
+.lk-msg b{display:block;font-size:.76rem;color:var(--texto-2)}
+.lk-msg p{white-space:pre-line;margin-top:2px}
+.lk-msg small{display:block;margin-top:4px;font-size:.7rem;color:var(--cinza)}
+.lk-vazio{color:var(--cinza);font-size:.88rem}
+.lk-coment{display:flex;gap:8px;align-items:flex-end}
+.lk-coment textarea{flex:1;min-width:0}
+.lk-conta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#0F766E,#0B5B55);color:#fff}
+.lk-conta>.i{width:28px;height:28px;flex:none}
+.lk-conta div{flex:1;min-width:200px}
+.lk-conta p{font-size:.86rem;opacity:.85;margin-top:2px}
+.lk-conta .btn{background:#fff;color:var(--verde);box-shadow:none}
+.lk-rodape{margin-top:16px;font-size:.76rem;color:var(--cinza);text-align:center}
+@media (max-width:520px){.lk-caixa{padding:22px 16px;border-radius:24px}.lk-coment{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -841,7 +969,7 @@ function render(){
   const r = rota();
   const pagina = r.pagina === 'aprovar' ? 'aprovacoes' : r.pagina;
   const n = pendentes().length, nn = state.d.notificacoes.filter(x => !x.lida).length;
-  const corpo = ({ inicio:telaInicio, aprovacoes:telaAprovacoes, aprovar:() => telaAprovar(r.id), feed:() => telaFeed(), conteudos:telaConteudos, arquivos:telaArquivos, insights:telaInsights, mensagens:telaMensagens, agenda:telaAgenda, financeiro:telaFinanceiro }[r.pagina] || telaInicio)();
+  const corpo = ({ inicio:telaInicio, aprovacoes:telaAprovacoes, aprovar:() => telaAprovar(r.id), feed:() => telaFeed(), conteudos:telaConteudos, arquivos:telaArquivos, insights:telaInsights, resultados:() => telaResultados(r.id), mensagens:telaMensagens, agenda:telaAgenda, financeiro:telaFinanceiro }[r.pagina] || telaInicio)();
   app.innerHTML = `<div class="app">
     <aside class="lateral">
       <div class="marca">${urlDe({ midia_path:state.d.org?.logo_path }) ? `<img class="marca-logo" src="${esc(urlDe({ midia_path:state.d.org.logo_path }))}" alt="">` : ''}<b>${esc(state.d.org?.nome || 'Portal')}</b><small>Portal de ${esc(state.d.cliente.nome)}</small></div>
@@ -862,7 +990,7 @@ function render(){
     </div>
     <nav class="nav-mob" aria-label="Menu">
       ${[['inicio','Início','inicio'],['aprovacoes','Aprovar','aprovacoes'],['feed','Feed','grade'],['mensagens','Mensagens','mensagens']].map(([k, l, ic]) => `<a href="#/${k}" class="${pagina === k ? 'ativo' : ''}">${icone(ic)}${l}${k === 'aprovacoes' && n ? `<span class="qtd">${n}</span>` : ''}</a>`).join('')}
-      <button data-acao="mais" class="${['conteudos','arquivos','insights','agenda','financeiro'].includes(pagina) ? 'ativo' : ''}">${icone('mais')}Mais</button>
+      <button data-acao="mais" class="${['conteudos','arquivos','resultados','insights','agenda','financeiro'].includes(pagina) ? 'ativo' : ''}">${icone('mais')}Mais</button>
     </nav>
   </div>`;
 }
@@ -1182,7 +1310,7 @@ document.addEventListener('click', async e => {
     }
     case 'mais':
       modal(`<div class="modal folha" role="dialog" aria-modal="true" aria-label="Mais opções">
-        ${[['conteudos','Conteúdos','conteudos'],['arquivos','Arquivos','arquivos'],['insights','Insights','insights'],['agenda','Agenda','agenda'],['financeiro','Financeiro','financeiro']].map(([k, l, ic]) => `<a href="#/${k}" data-acao="fechar-modal">${icone(ic)}${l}</a>`).join('')}
+        ${[['conteudos','Conteúdos','conteudos'],['arquivos','Arquivos','arquivos'],['resultados','Resultados','grafico'],['insights','Insights','insights'],['agenda','Agenda','agenda'],['financeiro','Financeiro','financeiro']].map(([k, l, ic]) => `<a href="#/${k}" data-acao="fechar-modal">${icone(ic)}${l}</a>`).join('')}
         <button data-acao="instalar-app" data-app-instalar hidden>${icone('baixar')}Instalar app</button>
         <button data-acao="ativar-notificacoes" data-app-notif hidden>${icone('sino')}Ativar notificações</button>
         <button data-acao="sair">${icone('sair')}Sair</button>
@@ -1614,6 +1742,298 @@ function instaRealPortal(){
   }
   return igPortal.estado === 'ok' ? igPortal : null;
 }
+
+/* =====================================================================
+   RELATÓRIO DE RESULTADOS — desenho (igual na agência e no portal)
+   ===================================================================== */
+const REL_FMT = {
+  numero:v => Number(v).toLocaleString('pt-BR', { maximumFractionDigits:0 }),
+  decimal:v => Number(v).toLocaleString('pt-BR', { maximumFractionDigits:2 }),
+  moeda:v => Number(v).toLocaleString('pt-BR', { style:'currency', currency:'BRL' }),
+  percentual:v => Number(v).toLocaleString('pt-BR', { maximumFractionDigits:2 }) + '%'
+};
+const relValor = (v, f) => v == null || v === '' || isNaN(Number(v)) ? '—' : (REL_FMT[f] || REL_FMT.numero)(v);
+function relVariacao(m){
+  const a = Number(m.anterior), b = Number(m.atual);
+  if (m.anterior == null || m.anterior === '' || isNaN(a) || isNaN(b)) return null;
+  if (a === 0) return b === 0 ? { pct:0, bom:null } : { pct:null, bom:m.melhor !== 'menor' };
+  const pct = (b - a) / Math.abs(a) * 100;
+  return { pct, bom:Math.abs(pct) < 0.5 ? null : (m.melhor === 'menor' ? pct < 0 : pct > 0) };
+}
+function relPill(m){
+  const v = relVariacao(m); if (!v) return '<span class="rv-pill neutro">sem comparação</span>';
+  if (v.pct == null) return `<span class="rv-pill ${v.bom ? 'bom' : 'ruim'}">novo</span>`;
+  const seta = v.pct > 0.5 ? '▲' : v.pct < -0.5 ? '▼' : '•';
+  return `<span class="rv-pill ${v.bom == null ? 'neutro' : v.bom ? 'bom' : 'ruim'}">${seta} ${Math.abs(v.pct).toLocaleString('pt-BR', { maximumFractionDigits:v.pct && Math.abs(v.pct) < 10 ? 1 : 0 })}%</span>`;
+}
+function relPeriodo(i, f){
+  if (!i && !f) return '';
+  const d = s => s ? new Date(s + 'T12:00').toLocaleDateString('pt-BR', { day:'numeric', month:'short', year:'numeric' }).replace(/\./g, '').replace(/ de /g, ' ') : '…';
+  return i && f ? `${d(i)} a ${d(f)}` : d(i || f);
+}
+function relatorioHTML(r, ctx = {}){
+  const d = r.dados || {};
+  const mets = (d.metricas || []).filter(m => m && m.rotulo);
+  const principais = mets.slice(0, 8);
+  const comBarras = mets.filter(m => m.anterior != null && m.anterior !== '' && !isNaN(Number(m.anterior)) && !isNaN(Number(m.atual)));
+  const camps = (d.campanhas || []).filter(c => c && c.nome);
+  const temAnt = r.anterior_inicio || r.anterior_fim;
+  const bons = mets.map(relVariacao).filter(v => v && v.bom === true).length;
+  const ruins = mets.map(relVariacao).filter(v => v && v.bom === false).length;
+  const img = (u, cls) => u ? `<img class="${cls}" src="${esc(u)}" alt="" crossorigin="anonymous">` : '';
+  return `<article class="rel-doc">
+    <header class="rd-capa">
+      <div class="rd-marcas">
+        <div class="rd-ag">${img(ctx.agenciaLogo, 'rd-logo')}<span>${esc(ctx.agenciaNome || '')}</span></div>
+        ${ctx.clienteLogo ? img(ctx.clienteLogo, 'rd-logo cli') : `<span class="rd-cli-ini">${esc(String(ctx.clienteNome || '?').trim().slice(0, 1).toUpperCase())}</span>`}
+      </div>
+      <p class="rd-pre">Relatório de resultados${r.plataforma ? ' · ' + esc(r.plataforma) : ''}</p>
+      <h1>${esc(r.titulo)}</h1>
+      <p class="rd-cliente">${esc(ctx.clienteNome || '')}</p>
+      <div class="rd-periodos">
+        <div><small>Período</small><b>${esc(relPeriodo(r.periodo_inicio, r.periodo_fim) || '—')}</b></div>
+        ${temAnt ? `<div><small>Comparado com</small><b>${esc(relPeriodo(r.anterior_inicio, r.anterior_fim))}</b></div>` : ''}
+        ${comBarras.length ? `<div><small>Em resumo</small><b>${bons} ${bons === 1 ? 'métrica melhorou' : 'métricas melhoraram'}${ruins ? ` · ${ruins} ${ruins === 1 ? 'caiu' : 'caíram'}` : ''}</b></div>` : ''}
+      </div>
+    </header>
+    ${d.resumo ? `<section class="rd-sec rd-resumo"><h2>Resumo</h2><p>${esc(d.resumo)}</p></section>` : ''}
+    ${principais.length ? `<section class="rd-sec"><h2>Números principais</h2>
+      <div class="rd-kpis">${principais.map(m => `<div class="rd-kpi">
+        <small>${esc(m.rotulo)}</small>
+        <b>${relValor(m.atual, m.formato)}</b>
+        <div class="rd-kpi-rod">${relPill(m)}${m.anterior != null && m.anterior !== '' ? `<span>antes ${relValor(m.anterior, m.formato)}</span>` : ''}</div>
+      </div>`).join('')}</div></section>` : ''}
+    ${comBarras.length ? `<section class="rd-sec"><h2>Como era × como ficou</h2>
+      <div class="rd-legenda"><span><i class="antes"></i>Antes</span><span><i class="agora"></i>Agora</span></div>
+      <div class="rd-barras">${comBarras.map(m => { const a = Math.abs(Number(m.anterior)), b = Math.abs(Number(m.atual)), mx = Math.max(a, b) || 1; const v = relVariacao(m);
+        return `<div class="rd-barra">
+          <div class="rd-barra-cab"><b>${esc(m.rotulo)}</b>${relPill(m)}</div>
+          <div class="rd-linha"><span class="rd-trilho"><i class="antes" style="width:${Math.max(2, a / mx * 100)}%"></i></span><span class="rd-num">${relValor(m.anterior, m.formato)}</span></div>
+          <div class="rd-linha"><span class="rd-trilho"><i class="agora ${v?.bom === false ? 'ruim' : ''}" style="width:${Math.max(2, b / mx * 100)}%"></i></span><span class="rd-num forte">${relValor(m.atual, m.formato)}</span></div>
+        </div>`; }).join('')}</div></section>` : ''}
+    ${(d.destaques || []).filter(Boolean).length ? `<section class="rd-sec"><h2>Destaques</h2><ul class="rd-lista">${d.destaques.filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>` : ''}
+    ${camps.length ? `<section class="rd-sec"><h2>Campanhas</h2><div class="rd-tabela-env"><table class="rd-tabela">
+      <thead><tr><th>Campanha</th><th>Investido</th><th>Resultados</th><th>Custo por resultado</th><th>Alcance</th></tr></thead>
+      <tbody>${camps.map(c => `<tr><td>${esc(c.nome)}</td><td>${relValor(c.investimento, 'moeda')}</td><td>${relValor(c.resultados, 'numero')}${c.resultado_tipo ? ` <small>${esc(c.resultado_tipo)}</small>` : ''}</td><td>${relValor(c.custo_por_resultado, 'moeda')}</td><td>${relValor(c.alcance, 'numero')}</td></tr>`).join('')}</tbody>
+    </table></div></section>` : ''}
+    ${(d.recomendacoes || []).filter(Boolean).length ? `<section class="rd-sec"><h2>Próximos passos</h2><ol class="rd-passos">${d.recomendacoes.filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>` : ''}
+    <footer class="rd-rodape"><span>Preparado por ${esc(ctx.agenciaNome || 'sua agência')}</span><span>${new Date(r.atualizado_em || r.criado_em || Date.now()).toLocaleDateString('pt-BR')}</span></footer>
+  </article>`;
+}
+async function carregarHtml2pdf(){
+  if (window.html2pdf) return window.html2pdf;
+  await new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js'; s.onload = ok; s.onerror = () => erro(new Error('Não consegui carregar o gerador de PDF. Confira a internet.')); document.head.appendChild(s); });
+  return window.html2pdf;
+}
+async function relatorioPdf(r, ctx){
+  const h2p = await carregarHtml2pdf();
+  const caixa = document.createElement('div');
+  caixa.className = 'rel-pdf-caixa';
+  caixa.innerHTML = relatorioHTML(r, ctx);
+  const doc = caixa.firstElementChild; doc.classList.add('pdf');
+  document.body.appendChild(caixa);
+  await Promise.all([...caixa.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(ok => { i.onload = i.onerror = ok; })));
+  try {
+    const nome = (r.titulo || 'Relatório').replace(/[\\/:*?"<>|]+/g, '-').slice(0, 80) + '.pdf';
+    const blob = await h2p().set({
+      margin:0, filename:nome, image:{ type:'jpeg', quality:0.95 },
+      html2canvas:{ scale:2, useCORS:true, backgroundColor:'#ffffff', scrollX:0, scrollY:0 },
+      jsPDF:{ unit:'mm', format:'a4', orientation:'portrait' },
+      pagebreak:{ mode:['css', 'legacy'], avoid:['.rd-kpi', '.rd-barra', '.rd-linha', '.rd-sec h2', 'tr', '.rd-capa', 'li', '.rd-resumo'] }
+    }).from(doc).outputPdf('blob');
+    return { blob, nome };
+  } finally { caixa.remove(); }
+}
+function baixarBlob(blob, nome){
+  const u = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+
+/* ---------- Resultados (relatórios enviados pela agência) ---------- */
+Object.assign(ICONES, {
+  grafico:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+  baixar:ICONES.baixar || '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>'
+});
+if (!MENU.some(m => m[0] === 'resultados')) MENU.splice(MENU.findIndex(m => m[0] === 'insights') + 1, 0, ['resultados', 'Resultados', 'grafico']);
+const _carregarRel = apiSupabase.carregar;
+apiSupabase.carregar = async function(){
+  const r = await _carregarRel.call(this);
+  if (!r) return r;
+  try {
+    const { data } = await sb.from('relatorios').select('*').eq('cliente_id', r.cliente.id).eq('visivel_cliente', true).order('periodo_fim', { ascending:false, nullsFirst:false }).limit(60);
+    r.relatorios = data || [];
+  } catch { r.relatorios = []; }
+  return r;
+};
+const _criarDemoRel = criarDemo;
+criarDemo = function(){
+  const d = _criarDemoRel();
+  d.relatorios = [{ id:'r1', titulo:'Resultados de novembro/2026', plataforma:'Meta Ads + Instagram', periodo_inicio:'2026-11-01', periodo_fim:'2026-11-30', anterior_inicio:'2026-10-01', anterior_fim:'2026-10-31', criado_em:dia(-2), atualizado_em:dia(-2),
+    dados:{ metricas:[{ rotulo:'Alcance', atual:48210, anterior:31480, formato:'numero', melhor:'maior' }, { rotulo:'Conversas no WhatsApp', atual:186, anterior:121, formato:'numero', melhor:'maior' }, { rotulo:'Custo por conversa', atual:4.38, anterior:6.12, formato:'moeda', melhor:'menor' }, { rotulo:'Valor investido', atual:815.4, anterior:740, formato:'moeda', melhor:'menor' }],
+      destaques:['O alcance cresceu 53% com quase o mesmo investimento.', 'Cada conversa ficou R$ 1,74 mais barata.'], resumo:'Novembro foi o melhor mês até agora: mais gente viu os anúncios e cada conversa custou menos.', recomendacoes:['Manter a campanha de avaliação gratuita.', 'Gravar mais 2 Reels.'] } }];
+  return d;
+};
+if (MODO_DEMO) demo = criarDemo();
+const relCtxPortal = () => ({ agenciaNome:state.d.org?.nome || 'Agência', agenciaLogo:urlDe({ midia_path:state.d.org?.logo_path }), clienteNome:state.d.cliente.nome,
+  clienteLogo:(state.d.cliente.instagram_foto_path && midias[state.d.cliente.instagram_foto_path]) || state.d.cliente._instagram_foto || null });
+function telaResultados(id){
+  const lista = state.d.relatorios || [];
+  const r = id && lista.find(x => x.id === id);
+  if (r) return `<div class="rp-topo entra"><a class="btn btn-fantasma" href="#/resultados">← Todos os relatórios</a><button class="btn btn-verde" data-acao="rel-baixar" data-id="${esc(r.id)}">${icone('baixar')}Baixar PDF</button></div>
+    <div class="rp-doc entra">${relatorioHTML(r, relCtxPortal())}</div>`;
+  return `<header class="cab entra"><h1>Resultados</h1><p class="sub">Os relatórios que a agência preparou para você, com o antes e o depois.</p></header>
+    ${lista.length ? `<div class="rp-grade">${lista.map((x, i) => { const ms = (x.dados?.metricas || []).slice(0, 2);
+      return `<a class="rp-card entra" style="--i:${i}" href="#/resultados/${esc(x.id)}"><span class="rp-ic">${icone('grafico')}</span><b>${esc(x.titulo)}</b><small>${esc(relPeriodo(x.periodo_inicio, x.periodo_fim))}</small>
+        <div class="rp-mets">${ms.map(m => `<div><small>${esc(m.rotulo)}</small><b>${relValor(m.atual, m.formato)}</b>${relPill(m)}</div>`).join('')}</div></a>`; }).join('')}</div>`
+    : `<div class="vazio entra">${icone('grafico')}<p>Quando a agência enviar um relatório de resultados, ele aparece aqui.</p></div>`}`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-acao="rel-baixar"]'); if (!b) return;
+  const r = (state.d.relatorios || []).find(x => x.id === b.dataset.id); if (!r) return;
+  const txt = b.innerHTML; b.disabled = true; b.textContent = 'Gerando PDF…';
+  try { const { blob, nome } = await relatorioPdf(r, relCtxPortal()); baixarBlob(blob, nome); }
+  catch (err){ alert(err.message); }
+  b.disabled = false; b.innerHTML = txt;
+});
+
+/* =====================================================================
+   LINK DE APROVAÇÃO (sem conta): portal?aprovar=CÓDIGO
+   ===================================================================== */
+const TOKEN_APROVAR = new URLSearchParams(location.search).get('aprovar');
+const lk = { dados:null, erro:'', enviando:false, feito:null, modo:null };
+const lkNome = () => { try { return localStorage.getItem('anya-nome-link') || ''; } catch { return ''; } };
+const lkGuardarNome = n => { try { localStorage.setItem('anya-nome-link', n); } catch {} };
+
+async function lkChamar(corpo){
+  if (MODO_DEMO){
+    await new Promise(r => setTimeout(r, 400));
+    const k = demo.conteudos.find(x => x.id === 'k2') || demo.conteudos[0];
+    if (corpo.acao === 'decidir'){ k.status = corpo.decisao === 'aprovado' ? 'aprovado' : 'alteracao_solicitada'; k.pedido_alteracao = corpo.mensagem || null; lk.conv.push({ tipo:corpo.decisao, texto:corpo.mensagem, autor:corpo.nome + ' (pelo link)', do_cliente:true, quando:new Date().toISOString() }); return { ok:true }; }
+    if (corpo.acao === 'comentar'){ const m = { texto:corpo.texto, autor_nome:corpo.nome + ' (pelo link)', do_cliente:true, criado_em:new Date().toISOString() }; return { ok:true, comentario:m }; }
+    const v = (demo.versoes || []).filter(x => x.conteudo_id === k.id).sort((x, y) => y.numero - x.numero)[0] || k; const sl = slidesDe(v).length ? slidesDe(v) : slidesDe(k);
+    lk.conv = lk.conv || [{ tipo:'comentario', texto:'Oi! Segue o carrossel da semana. Qualquer ajuste é só falar 😊', autor:'Agência', do_cliente:false, quando:dia(-1) }];
+    return { ok:true, agencia:{ id:null, nome:demo.org?.nome || 'Agência Demonstração', logo:null }, cliente:{ nome:demo.cliente?.nome || 'Cliente', cor:demo.cliente?.cor || '#0F766E', usuario:demo.cliente?.instagram_usuario || null, foto:null },
+      conteudo:{ numero:k.numero, titulo:v.titulo || k.titulo, formato:k.formato, status:k.status, legenda:v.legenda ?? k.legenda, observacao:v.observacao || k.observacao_agencia, data_publicacao:k.data_publicacao, versao:v.numero || 1, pedido_alteracao:k.pedido_alteracao, midia:v.midia_url || k.midia_url, midia_tipo:v.midia_tipo || k.midia_tipo, slides:sl.map(s => ({ url:s.url, tipo:s.tipo })) },
+      conversa:lk.conv };
+  }
+  const { data, error } = await sb.functions.invoke('anya-link-aprovacao', { body:{ token:TOKEN_APROVAR, ...corpo } });
+  if (error) throw new Error('Não consegui abrir agora. Confira a internet e tente de novo.');
+  if (data?.erro) throw new Error(data.erro);
+  return data;
+}
+async function lkCarregar(){
+  try { lk.dados = await lkChamar({ acao:'ver' }); lk.erro = ''; }
+  catch (e){ lk.erro = e.message; }
+  lkRender();
+}
+function lkMidia(c, cor){
+  const sl = (c.slides || []).filter(s => s.url);
+  if (sl.length > 1){
+    return `<div class="car" data-car>
+      <div class="car-trilho" tabindex="0" aria-label="Carrossel com ${sl.length} lâminas">${sl.map((s, i) => `<figure class="car-lam"><span class="arte">${s.tipo === 'video' ? `<video src="${esc(s.url)}#t=0.1" controls playsinline preload="metadata"></video>` : `<img src="${esc(s.url)}" alt="Lâmina ${i + 1}" draggable="false">`}</span><figcaption>${i + 1}</figcaption></figure>`).join('')}</div>
+      <button type="button" class="car-seta esq" data-car-acao="ant" aria-label="Lâmina anterior" hidden>${icone('esq')}</button>
+      <button type="button" class="car-seta dir" data-car-acao="prox" aria-label="Próxima lâmina">${icone('dir')}</button>
+      <div class="car-rod"><span class="car-cont">1 de ${sl.length}</span><span class="car-pontos">${sl.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</span></div>
+      <p class="car-dica">${icone('camadas')}Carrossel com ${sl.length} lâminas. Deslize para ver todas.</p>
+    </div>`;
+  }
+  const u = c.midia || sl[0]?.url;
+  const tipo = c.midia || !sl[0] ? c.midia_tipo : sl[0].tipo;
+  const vert = /reels|stories|vídeo/i.test(c.formato || '');
+  if (!u) return `<span class="arte lk-arte ${vert ? 'vertical' : ''}"><span class="arte-gerada" style="--cor:${esc(cor || '#0F766E')}"><span class="ag-tit">${esc(c.titulo)}</span></span></span>`;
+  return `<span class="arte lk-arte ${vert ? 'vertical' : ''}">${tipo === 'video' ? `<video src="${esc(u)}" controls playsinline preload="metadata"></video>` : `<img src="${esc(u)}" alt="">`}</span>`;
+}
+function lkRender(){
+  const app = document.getElementById('app');
+  document.title = 'Aprovar conteúdo';
+  if (!lk.dados && !lk.erro){ app.innerHTML = '<div class="carregando">Carregando…</div>'; return; }
+  if (lk.erro && !lk.dados){
+    app.innerHTML = `<div class="lk"><div class="lk-caixa entra"><h1>Não deu para abrir</h1><p class="lk-sub">${esc(lk.erro)}</p></div></div>`; return;
+  }
+  const { agencia:ag, cliente:cli, conteudo:c, conversa } = lk.dados;
+  const cadastro = (() => { const u = new URL(location.href); u.search = ''; if (ag.id) u.searchParams.set('ag', ag.id); u.searchParams.set('criar', '1'); u.hash = ''; return u.href; })();
+  const st = c.status;
+  const nome = lk.nomeTemp ?? lkNome();
+  const quando = c.data_publicacao ? new Date(c.data_publicacao + 'T12:00').toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' }) : null;
+  const balao = m => {
+    const ic = m.tipo === 'aprovado' ? '✓ Aprovou' : m.tipo === 'alteracao_solicitada' ? 'Pediu alteração' : '';
+    return `<div class="lk-msg ${m.do_cliente ? 'cli' : 'ag'}"><b>${esc(m.autor || (m.do_cliente ? cli.nome : ag.nome))}${ic ? ` · ${ic}` : ''}</b>${m.texto ? `<p>${esc(m.texto)}</p>` : ''}<small>${new Date(m.quando).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })}</small></div>`;
+  };
+  let decisao;
+  if (lk.feito === 'aprovado' || (st === 'aprovado' && !lk.feito) || st === 'publicado'){
+    decisao = `<div class="lk-estado ok">${icone('check')}<div><b>${lk.feito ? 'Pronto, aprovado!' : 'Este conteúdo já foi aprovado.'}</b><p>${lk.feito ? 'A agência já recebeu o aviso. Obrigado!' : 'Se quiser mudar algo, deixe um comentário abaixo.'}</p></div></div>`;
+  } else if (lk.feito === 'alteracao_solicitada' || st === 'alteracao_solicitada'){
+    decisao = `<div class="lk-estado alt">${icone('editar')}<div><b>${lk.feito ? 'Pedido enviado!' : 'Alteração pedida.'}</b><p>A agência vai ajustar e mandar uma nova versão${c.pedido_alteracao && !lk.feito ? `: “${esc(c.pedido_alteracao)}”` : '.'}</p></div></div>`;
+  } else {
+    decisao = `<form class="lk-decidir" id="lk-form">
+      <label class="lk-campo"><span>Seu nome</span><input name="nome" value="${esc(nome)}" placeholder="Como você se chama?" autocomplete="name" required minlength="2" maxlength="60"></label>
+      ${lk.modo === 'alterar' ? `<label class="lk-campo"><span>O que você quer mudar?</span><textarea name="mensagem" rows="3" required placeholder="Ex.: trocar a foto da lâmina 2 e deixar o título maior"></textarea></label>
+        <div class="lk-botoes"><button type="button" class="btn btn-claro" data-lk="cancelar">Voltar</button><button class="btn btn-alterar" type="submit" data-decisao="alteracao_solicitada" ${lk.enviando ? 'disabled' : ''}>${icone('editar')}Enviar pedido</button></div>`
+      : `<div class="lk-botoes"><button class="btn btn-verde" type="submit" data-decisao="aprovado" ${lk.enviando ? 'disabled' : ''}>${icone('check')}Aprovar</button><button type="button" class="btn btn-alterar" data-lk="alterar">${icone('editar')}Pedir alteração</button></div>`}
+      ${lk.erro ? `<p class="lk-erro">${esc(lk.erro)}</p>` : ''}
+    </form>`;
+  }
+  app.innerHTML = `<div class="lk">
+    <header class="lk-topo">${ag.logo ? `<img class="lk-logo" src="${esc(ag.logo)}" alt="">` : `<span class="lk-logo-txt">${esc(iniciais(ag.nome))}</span>`}<div><b>${esc(ag.nome)}</b><small>Aprovação de conteúdo</small></div></header>
+    <main class="lk-caixa entra">
+      <p class="lk-pre">${esc(cli.nome)} · #${esc(c.numero)}${c.versao ? ` · versão ${esc(c.versao)}` : ''}</p>
+      <h1>${esc(c.titulo)}</h1>
+      <p class="lk-sub">${esc(c.formato || 'Conteúdo')}${quando ? ` · publicação prevista para ${esc(quando)}` : ''}</p>
+      <div class="lk-midia">${lkMidia(c, cli.cor)}</div>
+      ${c.legenda ? `<section class="lk-bloco"><h2>Legenda</h2><p class="lk-legenda">${esc(c.legenda)}</p></section>` : ''}
+      ${c.observacao ? `<section class="lk-bloco nota"><h2>Recado da agência</h2><p>${esc(c.observacao)}</p></section>` : ''}
+      <section class="lk-bloco">${decisao}</section>
+      <section class="lk-bloco"><h2>Conversa</h2>
+        <div class="lk-conversa">${conversa.length ? conversa.map(balao).join('') : '<p class="lk-vazio">Nenhuma mensagem ainda.</p>'}</div>
+        <form class="lk-coment" id="lk-coment"><textarea name="texto" rows="2" required placeholder="Escreva um comentário para a agência"></textarea><button class="btn btn-claro" type="submit">${icone('mensagens')}Enviar</button></form>
+      </section>
+      <aside class="lk-conta">${icone('sino')}<div><b>Quer acompanhar tudo num lugar só?</b><p>Com uma conta você vê todos os conteúdos, o feed, os arquivos e os relatórios, e recebe os avisos no celular.</p></div><a class="btn btn-verde" href="${esc(cadastro)}">Criar minha conta</a></aside>
+    </main>
+    <p class="lk-rodape">Quem tem este link pode ver e responder este conteúdo.</p>
+  </div>`;
+  requestAnimationFrame(() => document.querySelectorAll('.car').forEach(c => atualizarCar?.(c)));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-lk]'); if (!b || !TOKEN_APROVAR) return;
+  const ni = document.querySelector('#lk-form [name=nome]'); if (ni) lk.nomeTemp = ni.value;
+  if (b.dataset.lk === 'alterar'){ lk.modo = 'alterar'; lk.erro = ''; lkRender(); document.querySelector('#lk-form textarea')?.focus(); }
+  if (b.dataset.lk === 'cancelar'){ lk.modo = null; lk.erro = ''; lkRender(); }
+});
+document.addEventListener('submit', async e => {
+  if (!TOKEN_APROVAR) return;
+  if (e.target.id === 'lk-form'){
+    e.preventDefault();
+    const f = e.target, dec = e.submitter?.dataset.decisao || (lk.modo === 'alterar' ? 'alteracao_solicitada' : 'aprovado');
+    const nome = f.nome.value.trim(); lkGuardarNome(nome);
+    lk.enviando = true; lk.erro = ''; lkRender();
+    try {
+      await lkChamar({ acao:'decidir', decisao:dec, nome, mensagem:f.mensagem?.value || '' });
+      lk.feito = dec; lk.modo = null; lk.enviando = false;
+      lk.dados = await lkChamar({ acao:'ver' }).catch(() => lk.dados);
+    } catch (err){ lk.erro = err.message; lk.enviando = false; }
+    lkRender();
+  }
+  if (e.target.id === 'lk-coment'){
+    e.preventDefault();
+    const f = e.target, texto = f.texto.value.trim(); if (!texto) return;
+    let nome = lkNome();
+    if (!nome){ nome = (prompt('Qual o seu nome? (aparece junto do comentário)') || '').trim(); if (nome.length < 2) return; lkGuardarNome(nome); }
+    const bt = f.querySelector('button'); bt.disabled = true;
+    try {
+      const r = await lkChamar({ acao:'comentar', nome, texto });
+      lk.dados.conversa.push({ tipo:'comentario', texto, autor:r.comentario?.autor_nome || nome + ' (pelo link)', do_cliente:true, quando:new Date().toISOString() });
+      lkRender();
+    } catch (err){ alert(err.message); bt.disabled = false; }
+  }
+});
+const _iniciarLink = iniciar;
+iniciar = async function(){
+  if (TOKEN_APROVAR){ lkRender(); lkCarregar(); return; }
+  if (new URLSearchParams(location.search).get('criar') === '1') state.modoLogin = 'criar';
+  return _iniciarLink();
+};
+
 iniciar();
 </script>
 </body>
