@@ -1895,7 +1895,9 @@ details.mais .campos{margin-top:16px}
   .rl-mets{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 /* ===== Vídeos do Google Drive ===== */
+.drive-caixa{position:absolute;inset:0;display:block}
 .drive-video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
+.drive-abrir{position:absolute;left:8px;bottom:8px;z-index:2;font-size:.7rem;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:99px;text-decoration:none;backdrop-filter:blur(6px)}
 .drive-mini{position:absolute;inset:0;display:block;background:linear-gradient(135deg,#2B3230,#111614)}
 .drive-mini img{width:100%;height:100%;object-fit:cover;display:block}
 .drive-mini i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px)}
@@ -1915,7 +1917,7 @@ details.mais .campos{margin-top:16px}
 </style>
 </head>
 <body>
-<div id="abertura" aria-hidden="true"><i class="ab-luz l1"></i><i class="ab-luz l2"></i><div class="ab-centro"><div class="ab-simb"><span class="ab-logo"></span></div><div class="ab-nome">ANYA</div><div class="ab-sub">Sistema da agência</div></div></div><script>(function(){var el=document.getElementById('abertura');if(!el)return;try{if(sessionStorage.getItem('anya-abertura')||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}sessionStorage.setItem('anya-abertura','1')}catch(e){}function sai(){el.classList.add('sai');setTimeout(function(){el.remove()},750)}setTimeout(sai,2400);el.addEventListener('click',sai)})();</script>
+<div id="abertura" aria-hidden="true"><i class="ab-luz l1"></i><i class="ab-luz l2"></i><div class="ab-centro"><div class="ab-simb"><span class="ab-logo"></span></div><div class="ab-nome">ANYA</div><div class="ab-sub">Sistema da agência</div></div></div><script>(function(){var el=document.getElementById('abertura');if(!el)return;try{if(sessionStorage.getItem('anya-abertura')||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}sessionStorage.setItem('anya-abertura','1')}catch(e){}function sai(){el.classList.add('sai');setTimeout(function(){el.remove()},750)}var t0=Date.now();(function esperar(){var pronto=!document.querySelector('#app > .carregando');if((pronto&&Date.now()-t0>2200)||Date.now()-t0>9000)sai();else setTimeout(esperar,150)})();el.addEventListener('click',sai)})();</script>
 <div id="app"><div class="carregando">ANYA</div></div>
 <div id="modal"></div>
 
@@ -3658,7 +3660,7 @@ function previewGaveta(){
     k.cliente_id = f.cliente_id.value;
   }
   const html = arteHTML(k, e.preview);
-  return html.includes('<video') ? html.replace('<video ', '<video controls ') : html;
+  return html.includes('<video') ? html.replace('<video ', '<video controls ').replace(' muted ', ' ').replace(' loop ', ' ') : html;
 }
 function atualizarPreview(){
   const alvo = document.getElementById('gav-preview'); if (!alvo) return;
@@ -5093,7 +5095,7 @@ function verVersao(id){
   const e = state.edit; const v = e?.aprov?.versoes.find(x => x.id === id); if (!v) return;
   const atual = e.aprov.versoes[0]?.id === id;
   const k = { ...e.k, titulo:v.titulo || e.k.titulo, midia_tipo:v.midia_tipo || e.k.midia_tipo, midia_path:v.midia_path, midia_url:v.midia_url };
-  document.getElementById('gav-preview').innerHTML = `<div class="ver-versao"><span class="ver-tag">Vendo V${v.numero}${atual ? ' (atual)' : ''}</span>${arteHTML(k).replace('<video ', '<video controls ')}${v.observacao ? `<p class="ver-obs">“${esc(v.observacao)}”</p>` : ''}<button type="button" class="link" data-acao="versao-voltar">Voltar para o que está sendo editado</button></div>`;
+  document.getElementById('gav-preview').innerHTML = `<div class="ver-versao"><span class="ver-tag">Vendo V${v.numero}${atual ? ' (atual)' : ''}</span>${arteHTML(k).replace('<video ', '<video controls ').replace(' muted ', ' ').replace(' loop ', ' ')}${v.observacao ? `<p class="ver-obs">“${esc(v.observacao)}”</p>` : ''}<button type="button" class="link" data-acao="versao-voltar">Voltar para o que está sendo editado</button></div>`;
   document.querySelectorAll('.versao').forEach(b => b.classList.toggle('vendo', b.dataset.id === id));
 }
 
@@ -8823,16 +8825,17 @@ document.addEventListener('click', e => { const b = e.target.closest?.('[data-ac
 const DRIVE_RE = /drive\.google\.com\/file\/d\/([\w-]{10,})/;
 const driveId = u => (String(u || '').match(DRIVE_RE) || [])[1] || null;
 const GRANDE_DRIVE = '#gav-preview, .ap-midia, .lk-midia, .car, .ver-versao, .modal, .visualizar, .lightbox, .ap-arte, .fd-ver';
+window.driveLocal = window.driveLocal || {};
 function trocarVideoDrive(v){
   const id = driveId(v.getAttribute('src')); if (!id || v.dataset.driveOk) return;
   v.dataset.driveOk = '1';
   const grande = !!v.closest(GRANDE_DRIVE) && !v.closest('.car-tira, .car-mini');
+  if (window.driveLocal[id]){ v.src = window.driveLocal[id] + '#t=0.1'; if (grande){ v.controls = true; v.muted = false; v.loop = false; } return; }
   let el;
   if (grande){
-    el = document.createElement('iframe');
-    el.src = `https://drive.google.com/file/d/${id}/preview`;
-    el.allow = 'autoplay; fullscreen'; el.setAttribute('allowfullscreen', ''); el.loading = 'lazy';
-    el.className = 'drive-video';
+    el = document.createElement('span');
+    el.className = 'drive-caixa';
+    el.innerHTML = `<iframe class="drive-video" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe><a class="drive-abrir" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" title="Se o vídeo estiver escuro, o Google ainda está preparando. Aguarde alguns minutos.">Abrir no Drive ↗</a>`;
   } else {
     el = document.createElement('span');
     el.className = 'drive-mini';
@@ -8928,6 +8931,7 @@ async function enviarVideoDrive(file, clienteId){
       body:JSON.stringify({ role:'reader', type:'anyone' }) });
     progressoDrive(file.name, 100);
     setTimeout(() => progressoDrive(null, null), 1500);
+    try { window.driveLocal[id] = URL.createObjectURL(file); } catch {}
     return `https://drive.google.com/file/d/${id}/view`;
   } catch (e){ progressoDrive(null, null); throw e; }
 }

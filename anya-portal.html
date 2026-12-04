@@ -617,7 +617,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lk-rodape{margin-top:16px;font-size:.76rem;color:var(--cinza);text-align:center}
 @media (max-width:520px){.lk-caixa{padding:22px 16px;border-radius:24px}.lk-coment{flex-direction:column;align-items:stretch}}
 /* ===== Vídeos do Google Drive ===== */
+.drive-caixa{position:absolute;inset:0;display:block}
 .drive-video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
+.drive-abrir{position:absolute;left:8px;bottom:8px;z-index:2;font-size:.7rem;font-weight:600;color:#fff;background:rgba(0,0,0,.55);padding:4px 9px;border-radius:99px;text-decoration:none;backdrop-filter:blur(6px)}
 .drive-mini{position:absolute;inset:0;display:block;background:linear-gradient(135deg,#2B3230,#111614)}
 .drive-mini img{width:100%;height:100%;object-fit:cover;display:block}
 .drive-mini i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px)}
@@ -2086,16 +2088,17 @@ document.addEventListener('click', e => { const b = e.target.closest?.('[data-ac
 const DRIVE_RE = /drive\.google\.com\/file\/d\/([\w-]{10,})/;
 const driveId = u => (String(u || '').match(DRIVE_RE) || [])[1] || null;
 const GRANDE_DRIVE = '#gav-preview, .ap-midia, .lk-midia, .car, .ver-versao, .modal, .visualizar, .lightbox, .ap-arte, .fd-ver';
+window.driveLocal = window.driveLocal || {};
 function trocarVideoDrive(v){
   const id = driveId(v.getAttribute('src')); if (!id || v.dataset.driveOk) return;
   v.dataset.driveOk = '1';
   const grande = !!v.closest(GRANDE_DRIVE) && !v.closest('.car-tira, .car-mini');
+  if (window.driveLocal[id]){ v.src = window.driveLocal[id] + '#t=0.1'; if (grande){ v.controls = true; v.muted = false; v.loop = false; } return; }
   let el;
   if (grande){
-    el = document.createElement('iframe');
-    el.src = `https://drive.google.com/file/d/${id}/preview`;
-    el.allow = 'autoplay; fullscreen'; el.setAttribute('allowfullscreen', ''); el.loading = 'lazy';
-    el.className = 'drive-video';
+    el = document.createElement('span');
+    el.className = 'drive-caixa';
+    el.innerHTML = `<iframe class="drive-video" src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe><a class="drive-abrir" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener" title="Se o vídeo estiver escuro, o Google ainda está preparando. Aguarde alguns minutos.">Abrir no Drive ↗</a>`;
   } else {
     el = document.createElement('span');
     el.className = 'drive-mini';
