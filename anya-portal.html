@@ -616,6 +616,12 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lk-conta .btn{background:#fff;color:var(--verde);box-shadow:none}
 .lk-rodape{margin-top:16px;font-size:.76rem;color:var(--cinza);text-align:center}
 @media (max-width:520px){.lk-caixa{padding:22px 16px;border-radius:24px}.lk-coment{flex-direction:column;align-items:stretch}}
+/* ===== Vídeos do Google Drive ===== */
+.drive-video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
+.drive-mini{position:absolute;inset:0;display:block;background:linear-gradient(135deg,#2B3230,#111614)}
+.drive-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.drive-mini i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px)}
+.drive-mini i svg{width:18px;height:18px;margin-left:2px}
 </style>
 </head>
 <body>
@@ -2072,6 +2078,34 @@ async function testarAviso(b){
   b && (b.disabled = false);
 }
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-acao="testar-aviso"]'); if (b) testarAviso(b); });
+
+
+/* =====================================================================
+   VÍDEOS DO GOOGLE DRIVE: tocam dentro da ANYA (e no portal)
+   ===================================================================== */
+const DRIVE_RE = /drive\.google\.com\/file\/d\/([\w-]{10,})/;
+const driveId = u => (String(u || '').match(DRIVE_RE) || [])[1] || null;
+const GRANDE_DRIVE = '#gav-preview, .ap-midia, .lk-midia, .car, .ver-versao, .modal, .visualizar, .lightbox, .ap-arte, .fd-ver';
+function trocarVideoDrive(v){
+  const id = driveId(v.getAttribute('src')); if (!id || v.dataset.driveOk) return;
+  v.dataset.driveOk = '1';
+  const grande = !!v.closest(GRANDE_DRIVE) && !v.closest('.car-tira, .car-mini');
+  let el;
+  if (grande){
+    el = document.createElement('iframe');
+    el.src = `https://drive.google.com/file/d/${id}/preview`;
+    el.allow = 'autoplay; fullscreen'; el.setAttribute('allowfullscreen', ''); el.loading = 'lazy';
+    el.className = 'drive-video';
+  } else {
+    el = document.createElement('span');
+    el.className = 'drive-mini';
+    el.innerHTML = `<img src="https://drive.google.com/thumbnail?id=${id}&sz=w640" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i>`;
+  }
+  v.replaceWith(el);
+}
+function varrerDrive(raiz){ (raiz.querySelectorAll ? raiz : document).querySelectorAll('video[src*="drive.google.com"]').forEach(trocarVideoDrive); }
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1){ if (n.tagName === 'VIDEO') trocarVideoDrive(n); else if (n.querySelector) varrerDrive(n); } })
+  .observe(document.documentElement, { childList:true, subtree:true });
 
 iniciar();
 </script>

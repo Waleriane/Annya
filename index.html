@@ -1894,6 +1894,24 @@ details.mais .campos{margin-top:16px}
   .rt-met{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 58px 92px 30px}
   .rl-mets{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* ===== Vídeos do Google Drive ===== */
+.drive-video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111}
+.drive-mini{position:absolute;inset:0;display:block;background:linear-gradient(135deg,#2B3230,#111614)}
+.drive-mini img{width:100%;height:100%;object-fit:cover;display:block}
+.drive-mini i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px)}
+.drive-mini i svg{width:18px;height:18px;margin-left:2px}
+/* ===== Google Drive (agência) ===== */
+.ig-ic.drive{background:linear-gradient(135deg,#1FA463,#4285F4 55%,#FFC107)}
+#drive-prog{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:12px;width:min(360px,calc(100vw - 32px));padding:14px 16px;border-radius:18px;background:#171A19;color:#fff;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+#drive-prog .dp-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);flex:none}
+#drive-prog .dp-ic .i{width:18px;height:18px}
+#drive-prog div{flex:1;min-width:0}
+#drive-prog div b{display:block;font-size:.84rem}
+#drive-prog small{display:block;font-size:.74rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dp-barra{display:block;height:5px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}
+.dp-barra i{display:block;height:100%;background:#2DD4BF;border-radius:9px;transition:width .3s}
+.dp-pct{font-variant-numeric:tabular-nums;font-size:.9rem}
+@media (max-width:900px){#drive-prog{bottom:84px;right:16px}}
 </style>
 </head>
 <body>
@@ -3651,7 +3669,7 @@ function atualizarPreview(){
 function escolherArquivo(file){
   if (!file) return;
   if (!/^image\/|^video\//.test(file.type)){ avisar('Envie uma imagem ou um vídeo.'); return; }
-  if (file.size > 50 * 1024 * 1024){ avisar('O arquivo passa de 50 MB. Envie uma versão menor.'); return; }
+  if (grandeDemais(file)){ avisar('O arquivo passa de 50 MB. Envie uma versão menor.' + dicaDrive(file)); return; }
   const e = state.edit;
   if (e.preview && e.arquivo) URL.revokeObjectURL(e.preview);
   e.arquivo = file;
@@ -5241,7 +5259,7 @@ async function enviarArquivos(form){
       if (!files.length){ avisar('Escolha pelo menos um arquivo.'); b.disabled = false; return; }
       for (let i = 0; i < files.length; i++){
         const f = files[i];
-        if (f.size > 50 * 1024 * 1024){ avisar(`${f.name} passa de 50 MB e ficou de fora.`); continue; }
+        if (grandeDemais(f)){ avisar(`${f.name} passa de 50 MB e ficou de fora.${dicaDrive(f)}`); continue; }
         b.textContent = `Enviando ${i + 1} de ${files.length}…`;
         const up = await api.enviarArquivo(f, c.id);
         novos.push(await api.insert('arquivos', { ...base, ...up, nome:f.name, tipo:f.type || null, tamanho:f.size }));
@@ -5258,7 +5276,7 @@ async function enviarSoltosNaPasta(pastaId, files){
   const c = state.cli.cliente, novos = [];
   try {
     for (const f of files){
-      if (f.size > 50 * 1024 * 1024){ avisar(`${f.name} passa de 50 MB.`); continue; }
+      if (grandeDemais(f)){ avisar(`${f.name} passa de 50 MB.${dicaDrive(f)}`); continue; }
       const up = await api.enviarArquivo(f, c.id);
       novos.push(await api.insert('arquivos', { cliente_id:c.id, pasta_id:pastaId, ...up, nome:f.name, tipo:f.type || null, tamanho:f.size, visivel_cliente:false, pode_baixar:false, enviado_pelo_cliente:false, enviado_por:state.user?.id || null }));
     }
@@ -6521,7 +6539,7 @@ const acharDoc = id => state.cli?.docs?.find(d => d.id === id);
 async function enviarDocumentos(files, pasta){
   const c = state.cli.cliente; const novos = [];
   for (const f of files){
-    if (f.size > 50 * 1024 * 1024){ avisar(`${f.name} passa de 50 MB.`); continue; }
+    if (grandeDemais(f)){ avisar(`${f.name} passa de 50 MB.${dicaDrive(f)}`); continue; }
     try {
       const up = await api.enviarDocumento(f, c.id);
       const d = await api.insert('documentos', { cliente_id:c.id, pasta:pasta || 'Documentos do cliente', nome:f.name, tipo:f.type || null, tamanho:f.size, storage_path:up.storage_path, status_leitura:'nao_lido', enviado_por:state.user?.id || null });
@@ -7170,7 +7188,7 @@ async function adicionarArtes(files, publicados = false){
   avisar(`Enviando ${lista.length} ${lista.length === 1 ? 'arte' : 'artes'}…`);
   let dataPub = publicados ? (() => { const { publicados:p } = separarFeed(); const d = p.length ? paraData(p[p.length - 1].data_publicacao || dia(0)) : new Date(); return d; })() : null;
   for (const f of (publicados ? lista : [...lista].reverse())){
-    if (f.size > 50 * 1024 * 1024){ avisar(`${f.name} passa de 50 MB.`); continue; }
+    if (grandeDemais(f)){ avisar(`${f.name} passa de 50 MB.${dicaDrive(f)}`); continue; }
     try {
       const up = await api.enviarMidia(f, c.id);
       const video = f.type.startsWith('video');
@@ -7578,7 +7596,7 @@ async function salvarCofre(form){
     if (cofre.editando){ item = await api.update('cofre_itens', cofre.editando, obj); Object.assign(cofre.itens.find(x => x.id === cofre.editando), item); }
     else { item = await api.insert('cofre_itens', { ...obj, user_id:meuId(), favorito:false }); cofre.itens.unshift(item); }
     for (const f of cofre.novosArquivos){
-      if (f.size > 50 * 1024 * 1024){ avisar(`${f.name} passa de 50 MB.`); continue; }
+      if (grandeDemais(f)){ avisar(`${f.name} passa de 50 MB.${dicaDrive(f)}`); continue; }
       const up = await enviarArquivoCofre(f);
       const a = await api.insert('cofre_anexos', { item_id:item.id, user_id:meuId(), nome:f.name, tipo:f.type || null, tamanho:f.size, storage_path:up.storage_path });
       if (up._url) a._url = up._url;
@@ -7853,7 +7871,7 @@ function adicionarLaminas(files){
   let n = 0;
   for (const f of files){
     if (!/^image\/|^video\//.test(f.type)){ avisar(`“${f.name}” não é imagem nem vídeo.`); continue; }
-    if (f.size > 50 * 1024 * 1024){ avisar(`“${f.name}” passa de 50 MB.`); continue; }
+    if (grandeDemais(f)){ avisar(`“${f.name}” passa de 50 MB.${dicaDrive(f)}`); continue; }
     sl.push({ file:f, preview:URL.createObjectURL(f), tipo:f.type.startsWith('video') ? 'video' : 'imagem' }); n++;
   }
   if (sl.length > 20) avisar('O Instagram aceita até 20 lâminas por carrossel.');
@@ -8797,6 +8815,185 @@ async function testarAviso(b){
   b && (b.disabled = false);
 }
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-acao="testar-aviso"]'); if (b) testarAviso(b); });
+
+
+/* =====================================================================
+   VÍDEOS DO GOOGLE DRIVE: tocam dentro da ANYA (e no portal)
+   ===================================================================== */
+const DRIVE_RE = /drive\.google\.com\/file\/d\/([\w-]{10,})/;
+const driveId = u => (String(u || '').match(DRIVE_RE) || [])[1] || null;
+const GRANDE_DRIVE = '#gav-preview, .ap-midia, .lk-midia, .car, .ver-versao, .modal, .visualizar, .lightbox, .ap-arte, .fd-ver';
+function trocarVideoDrive(v){
+  const id = driveId(v.getAttribute('src')); if (!id || v.dataset.driveOk) return;
+  v.dataset.driveOk = '1';
+  const grande = !!v.closest(GRANDE_DRIVE) && !v.closest('.car-tira, .car-mini');
+  let el;
+  if (grande){
+    el = document.createElement('iframe');
+    el.src = `https://drive.google.com/file/d/${id}/preview`;
+    el.allow = 'autoplay; fullscreen'; el.setAttribute('allowfullscreen', ''); el.loading = 'lazy';
+    el.className = 'drive-video';
+  } else {
+    el = document.createElement('span');
+    el.className = 'drive-mini';
+    el.innerHTML = `<img src="https://drive.google.com/thumbnail?id=${id}&sz=w640" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i>`;
+  }
+  v.replaceWith(el);
+}
+function varrerDrive(raiz){ (raiz.querySelectorAll ? raiz : document).querySelectorAll('video[src*="drive.google.com"]').forEach(trocarVideoDrive); }
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1){ if (n.tagName === 'VIDEO') trocarVideoDrive(n); else if (n.querySelector) varrerDrive(n); } })
+  .observe(document.documentElement, { childList:true, subtree:true });
+
+/* =====================================================================
+   GOOGLE DRIVE: vídeos da equipe vão para o Drive da agência
+   ===================================================================== */
+Object.assign(ICONES, { drive:'<path d="M8.5 3.5h7l6 10.5-3.5 6h-12L2.5 14z"/><path d="M8.5 3.5l6.5 10.5M15.5 3.5L9 14M2.5 14h19"/>' });
+const driveAtivo = () => !MODO_DEMO && !!state.org?.drive_conectado;
+function grandeDemais(f){ return f.size > 50 * 1024 * 1024 && !(driveAtivo() && /^video\//.test(f.type)); }
+function dicaDrive(f){ return /^video\//.test(f?.type || '') && !driveAtivo() ? ' Conecte o Google Drive em Configurações para enviar vídeos grandes.' : ''; }
+async function chamarDrive(corpo){
+  const { data, error } = await sb.functions.invoke('anya-drive', { body:corpo });
+  if (error){ let m = null; try { m = (await error.context?.json?.())?.erro; } catch {} throw new Error(m || 'Não consegui falar com a função "anya-drive". Confira se ela foi criada no Supabase com esse nome.'); }
+  if (data?.erro) throw new Error(data.erro);
+  return data;
+}
+let driveTok = null;
+async function tokenDrive(){
+  if (driveTok && driveTok.vence > Date.now() + 120000) return driveTok;
+  const d = await chamarDrive({ acao:'token' });
+  driveTok = { token:d.access_token, pasta:d.pasta_id, vence:Date.now() + (d.expires_in || 3000) * 1000 };
+  return driveTok;
+}
+const pastasDrive = {};
+async function pastaDoCliente(t, clienteId){
+  if (pastasDrive[clienteId]) return pastasDrive[clienteId];
+  const c = clientePorId(clienteId);
+  const nome = (c?.nome || 'Cliente').replace(/'/g, '');
+  const q = encodeURIComponent(`name='${nome}' and '${t.pasta}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`, { headers:{ Authorization:'Bearer ' + t.token } }).then(x => x.json());
+  let id = r.files?.[0]?.id;
+  if (!id){
+    const n = await fetch('https://www.googleapis.com/drive/v3/files?fields=id', { method:'POST', headers:{ Authorization:'Bearer ' + t.token, 'Content-Type':'application/json' },
+      body:JSON.stringify({ name:nome, mimeType:'application/vnd.google-apps.folder', parents:[t.pasta] }) }).then(x => x.json());
+    id = n.id;
+  }
+  if (!id) throw new Error('Não consegui criar a pasta do cliente no Drive.');
+  return pastasDrive[clienteId] = id;
+}
+/* barra de progresso */
+function progressoDrive(nome, pct){
+  let el = document.getElementById('drive-prog');
+  if (pct == null){ el?.remove(); return; }
+  if (!el){ el = document.createElement('div'); el.id = 'drive-prog'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+  el.innerHTML = `<span class="dp-ic">${icone('drive')}</span><div><b>Enviando para o Drive</b><small>${esc(nome)}</small><span class="dp-barra"><i style="width:${Math.max(2, pct)}%"></i></span></div><b class="dp-pct">${Math.round(pct)}%</b>`;
+}
+function putParte(url, blob, ini, total, aoProgresso){
+  return new Promise((ok, erro) => {
+    const x = new XMLHttpRequest();
+    x.open('PUT', url);
+    x.setRequestHeader('Content-Range', `bytes ${ini}-${ini + blob.size - 1}/${total}`);
+    x.upload.onprogress = e => e.lengthComputable && aoProgresso(e.loaded);
+    x.onload = () => ok({ status:x.status, corpo:x.responseText });
+    x.onerror = () => erro(new Error('A internet caiu durante o envio.'));
+    x.send(blob);
+  });
+}
+async function enviarVideoDrive(file, clienteId){
+  const t = await tokenDrive();
+  const pasta = await pastaDoCliente(t, clienteId);
+  progressoDrive(file.name, 0);
+  try {
+    const ini = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', {
+      method:'POST',
+      headers:{ Authorization:'Bearer ' + t.token, 'Content-Type':'application/json; charset=UTF-8', 'X-Upload-Content-Type':file.type || 'video/mp4', 'X-Upload-Content-Length':String(file.size) },
+      body:JSON.stringify({ name:file.name, parents:[pasta] })
+    });
+    const url = ini.headers.get('Location');
+    if (!ini.ok || !url) throw new Error('O Google Drive recusou o envio (' + ini.status + '). Tente conectar o Drive de novo em Configurações.');
+    const PARTE = 32 * 1024 * 1024;
+    let pos = 0, id = null;
+    while (pos < file.size){
+      const fim = Math.min(pos + PARTE, file.size);
+      let r, tent = 0;
+      for (;;){
+        try { r = await putParte(url, file.slice(pos, fim), pos, file.size, n => progressoDrive(file.name, (pos + n) / file.size * 100)); break; }
+        catch (e){ if (++tent >= 4) throw e; await new Promise(z => setTimeout(z, 2000 * tent)); }
+      }
+      if (r.status === 200 || r.status === 201){ id = JSON.parse(r.corpo || '{}').id; break; }
+      if (r.status !== 308) throw new Error('O Google Drive interrompeu o envio (' + r.status + ').');
+      pos = fim;
+    }
+    if (!id) throw new Error('O envio terminou, mas o Drive não confirmou o arquivo.');
+    await fetch(`https://www.googleapis.com/drive/v3/files/${id}/permissions`, { method:'POST', headers:{ Authorization:'Bearer ' + t.token, 'Content-Type':'application/json' },
+      body:JSON.stringify({ role:'reader', type:'anyone' }) });
+    progressoDrive(file.name, 100);
+    setTimeout(() => progressoDrive(null, null), 1500);
+    return `https://drive.google.com/file/d/${id}/view`;
+  } catch (e){ progressoDrive(null, null); throw e; }
+}
+const _enviarMidiaDrive = apiSupabase.enviarMidia;
+apiSupabase.enviarMidia = async (file, clienteId) => {
+  if (driveAtivo() && /^video\//.test(file.type)) return { midia_path:null, midia_url:await enviarVideoDrive(file, clienteId) };
+  return _enviarMidiaDrive(file, clienteId);
+};
+const _enviarArquivoDrive = apiSupabase.enviarArquivo;
+apiSupabase.enviarArquivo = async (file, clienteId) => {
+  if (driveAtivo() && /^video\//.test(file.type)) return { storage_path:null, link_url:await enviarVideoDrive(file, clienteId) };
+  return _enviarArquivoDrive(file, clienteId);
+};
+
+/* ---------- Configurações: conectar ---------- */
+function cardDriveConfig(){
+  const con = state.org?.drive_conectado;
+  return `<section class="card cfg entra" id="cfg-drive" style="--i:3">
+    <h2>Vídeos no Google Drive</h2><p class="sub">Os vídeos que a equipe envia vão para uma pasta “ANYA — Vídeos” no Drive, sem o limite de 50 MB. O cliente assiste normalmente no portal e no link de aprovação.</p>
+    ${con ? `<div class="ig-conectado"><span class="ig-ic drive">${icone('drive')}</span><div><b>Conectado: ${esc(con)}</b><small>Cada cliente ganha uma pasta com o nome dele dentro de “ANYA — Vídeos”.</small></div></div>
+      <div class="cv-acoes"><button class="btn btn-claro" data-acao="drive-conectar">${icone('atualizar')}Conectar de novo</button><button class="btn btn-fantasma btn-perigo" data-acao="drive-desconectar">Desconectar</button></div>`
+    : `<button class="btn btn-verde" data-acao="drive-conectar">${icone('drive')}Conectar Google Drive</button>`}
+  </section>`;
+}
+const renderConfigAntesDrive = renderConfig;
+renderConfig = function(){
+  renderConfigAntesDrive();
+  if (document.getElementById('cfg-drive')) return;
+  const ref = document.getElementById('cfg-instagram') || document.getElementById('cfg-convites');
+  if (ref) ref.insertAdjacentHTML('afterend', cardDriveConfig()); else document.getElementById('cfg')?.insertAdjacentHTML('beforeend', cardDriveConfig());
+};
+const voltaDrive = () => location.origin + location.pathname;
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-acao]'); if (!b) return;
+  if (b.dataset.acao === 'drive-conectar'){
+    if (MODO_DEMO){ avisar('O Google Drive funciona no site publicado, não no modo demonstração.'); return; }
+    b.disabled = true;
+    try { const d = await chamarDrive({ acao:'url', redirect_uri:voltaDrive() }); location.href = d.url; }
+    catch (err){ avisar(msgErro(err)); b.disabled = false; }
+  }
+  if (b.dataset.acao === 'drive-desconectar'){
+    if (!confirm('Desconectar o Google Drive? Os vídeos que já estão lá continuam funcionando; os novos voltam a ter limite de 50 MB.')) return;
+    try { await chamarDrive({ acao:'desconectar' }); state.org.drive_conectado = null; driveTok = null; document.getElementById('cfg-drive')?.remove(); renderConfig(); avisar('Google Drive desconectado.'); }
+    catch (err){ avisar(msgErro(err)); }
+  }
+});
+// volta do Google com ?code=...&state=anya-drive
+(function(){
+  const q = new URLSearchParams(location.search);
+  if (q.get('state') !== 'anya-drive' || (!q.get('code') && !q.get('error'))) return;
+  const code = q.get('code'), erro = q.get('error');
+  history.replaceState(null, '', location.pathname + '#/configuracoes');
+  let n = 0;
+  const tentar = async () => {
+    if (!state.user || !state.org){ if (++n < 60) setTimeout(tentar, 500); return; }
+    if (erro){ avisar('A conexão com o Google foi cancelada.'); return; }
+    try {
+      const d = await chamarDrive({ acao:'conectar', code, redirect_uri:voltaDrive() });
+      state.org.drive_conectado = d.email || 'Google Drive';
+      avisar(`Google Drive conectado${d.email ? ': ' + d.email : ''}. Os próximos vídeos já vão para lá.`);
+      document.getElementById('cfg-drive')?.remove();
+      if (state.rota?.pagina === 'configuracoes') renderConfig();
+    } catch (err){ avisar(msgErro(err)); }
+  };
+  setTimeout(tentar, 300);
+})();
 
 iniciar();
 </script>
