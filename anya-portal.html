@@ -624,6 +624,27 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .drive-mini img{width:100%;height:100%;object-fit:cover;display:block}
 .drive-mini i{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(6px)}
 .drive-mini i svg{width:18px;height:18px;margin-left:2px}
+/* ===== Link de vários conteúdos ===== */
+.pk-prog{display:flex;align-items:center;gap:12px;margin:14px 0 18px}
+.pk-prog span{flex:1;height:8px;border-radius:99px;background:#EDEEEA;overflow:hidden}
+.pk-prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14B8A6,#0F766E);transition:width .4s}
+.pk-prog small{font-size:.8rem;color:var(--texto-2);white-space:nowrap;font-weight:600}
+.pk-nome{margin-bottom:12px}
+.pk-todos{width:100%;justify-content:center;height:52px;font-size:1rem;margin-bottom:8px}
+.pk-lista{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.pk-item{border:1px solid #ECEDE8;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;background:#FCFCFA}
+.pk-cab{display:flex;gap:12px;align-items:center}
+.pk-cab b{display:block;font-size:1rem}.pk-cab small{color:var(--texto-2);font-size:.8rem}
+.pk-num{width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;background:#171A19;color:#fff;font-weight:700;font-size:.85rem}
+.pk-item .lk-midia{margin:4px -6px 0}
+.pk-legenda{font-size:.92rem;color:#2B302E}
+.pk-nota{font-size:.86rem;background:#F3F4F0;border-radius:12px;padding:10px 12px;margin:0}
+.pk-alt{display:flex;flex-direction:column;gap:10px}
+.pk-alt textarea{font:inherit;font-size:16px;border:1px solid #D9DAD4;border-radius:14px;padding:12px 14px;resize:vertical}
+.pk-conv summary{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:var(--texto-2);list-style:none;padding:6px 0}
+.pk-conv summary::-webkit-details-marker{display:none}
+.pk-conv summary .i{width:16px;height:16px}
+.pk-conv .lk-conversa{margin-top:8px}
 </style>
 </head>
 <body>
@@ -2119,6 +2140,123 @@ window.addEventListener('resize', () => document.querySelectorAll('.drive-caixa'
 function varrerDrive(raiz){ (raiz.querySelectorAll ? raiz : document).querySelectorAll('video[src*="drive.google.com"]').forEach(trocarVideoDrive); }
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1){ if (n.tagName === 'VIDEO') trocarVideoDrive(n); else if (n.querySelector) varrerDrive(n); } })
   .observe(document.documentElement, { childList:true, subtree:true });
+
+
+/* =====================================================================
+   LINK PARA APROVAR VÁRIOS (sem conta): portal?pacote=CÓDIGO
+   ===================================================================== */
+const TOKEN_PACOTE = new URLSearchParams(location.search).get('pacote');
+const pk = { dados:null, erro:'', abertos:{}, alterar:{}, enviando:null, msgErro:{} };
+async function pkChamar(corpo){
+  if (MODO_DEMO){
+    await new Promise(r => setTimeout(r, 350));
+    const ks = demo.conteudos.filter(k => ['aguardando_cliente', 'alteracao_solicitada', 'aprovado'].includes(k.status)).slice(0, 4);
+    const nome = (corpo.nome || '') + ' (pelo link)';
+    if (corpo.acao === 'aprovar_todos'){ ks.filter(k => k.status === 'aguardando_cliente').forEach(k => { k.status = 'aprovado'; (pk.conv[k.id] ||= []).push({ tipo:'aprovado', autor:nome, do_cliente:true, quando:new Date().toISOString() }); }); return { ok:true }; }
+    if (corpo.acao === 'decidir'){ const k = ks.find(x => x.id === corpo.conteudo_id); k.status = corpo.decisao === 'aprovado' ? 'aprovado' : 'alteracao_solicitada'; k.pedido_alteracao = corpo.mensagem || null; (pk.conv[k.id] ||= []).push({ tipo:corpo.decisao, texto:corpo.mensagem, autor:nome, do_cliente:true, quando:new Date().toISOString() }); return { ok:true }; }
+    if (corpo.acao === 'comentar'){ (pk.conv[corpo.conteudo_id] ||= []).push({ tipo:'comentario', texto:corpo.texto, autor:nome, do_cliente:true, quando:new Date().toISOString() }); return { ok:true }; }
+    pk.conv = pk.conv || {};
+    const lista = ks.map(k => { const v = (demo.versoes || []).filter(x => x.conteudo_id === k.id).sort((a, b) => b.numero - a.numero)[0] || k; const sl = slidesDe(v).length ? slidesDe(v) : slidesDe(k);
+      return { id:k.id, numero:k.numero, titulo:v.titulo || k.titulo, formato:k.formato, status:k.status, legenda:v.legenda ?? k.legenda, observacao:v.observacao || k.observacao_agencia, data_publicacao:k.data_publicacao, versao:v.numero || 1, pedido_alteracao:k.pedido_alteracao, midia:v.midia_url || k.midia_url, midia_tipo:v.midia_tipo || k.midia_tipo, slides:sl.map(s => ({ url:s.url, tipo:s.tipo })), conversa:pk.conv[k.id] || [] }; });
+    return { ok:true, titulo:'Conteúdos da semana', agencia:{ id:null, nome:demo.org?.nome || 'Agência Demonstração', logo:null }, cliente:{ nome:demo.cliente?.nome || 'Cliente', cor:demo.cliente?.cor || '#0F766E' }, conteudos:lista };
+  }
+  const { data, error } = await sb.functions.invoke('anya-link-aprovacao', { body:{ pacote:TOKEN_PACOTE, ...corpo } });
+  if (error) throw new Error('Não consegui abrir agora. Confira a internet e tente de novo.');
+  if (data?.erro) throw new Error(data.erro);
+  return data;
+}
+async function pkCarregar(){ try { pk.dados = await pkChamar({ acao:'ver' }); pk.erro = ''; } catch (e){ pk.erro = e.message; } pkRender(); }
+function pkNomeAtual(){ return (document.getElementById('pk-nome')?.value ?? pk.nomeTemp ?? lkNome()).trim(); }
+function pkRender(){
+  const app = document.getElementById('app');
+  document.title = 'Aprovar conteúdos';
+  if (!pk.dados && !pk.erro){ app.innerHTML = '<div class="carregando">Carregando…</div>'; return; }
+  if (!pk.dados){ app.innerHTML = `<div class="lk"><div class="lk-caixa entra"><h1>Não deu para abrir</h1><p class="lk-sub">${esc(pk.erro)}</p></div></div>`; return; }
+  const { agencia:ag, cliente:cli, conteudos:ks, titulo } = pk.dados;
+  const pend = ks.filter(k => k.status === 'aguardando_cliente');
+  const resp = ks.length - pend.length;
+  const cadastro = (() => { const u = new URL(location.href); u.search = ''; if (ag.id) u.searchParams.set('ag', ag.id); u.searchParams.set('criar', '1'); u.hash = ''; return u.href; })();
+  const quando = d => d ? new Date(d + 'T12:00').toLocaleDateString('pt-BR', { weekday:'short', day:'numeric', month:'short' }) : null;
+  const balao = m => `<div class="lk-msg ${m.do_cliente ? 'cli' : 'ag'}"><b>${esc(m.autor || (m.do_cliente ? cli.nome : ag.nome))}${m.tipo === 'aprovado' ? ' · ✓ Aprovou' : m.tipo === 'alteracao_solicitada' ? ' · Pediu alteração' : ''}</b>${m.texto ? `<p>${esc(m.texto)}</p>` : ''}<small>${new Date(m.quando).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })}</small></div>`;
+  const item = (k, i) => {
+    let acoes;
+    if (k.status === 'aprovado' || k.status === 'publicado') acoes = `<div class="lk-estado ok">${icone('check')}<div><b>Aprovado</b></div></div>`;
+    else if (k.status === 'alteracao_solicitada') acoes = `<div class="lk-estado alt">${icone('editar')}<div><b>Alteração pedida</b>${k.pedido_alteracao ? `<p>“${esc(k.pedido_alteracao)}”</p>` : ''}</div></div>`;
+    else if (pk.alterar[k.id]) acoes = `<form class="pk-alt" data-pk-alt="${esc(k.id)}"><textarea name="mensagem" rows="3" required placeholder="O que você quer mudar neste conteúdo?"></textarea><div class="lk-botoes"><button type="button" class="btn btn-claro" data-pk="voltar" data-id="${esc(k.id)}">Voltar</button><button class="btn btn-alterar" type="submit" ${pk.enviando === k.id ? 'disabled' : ''}>${icone('editar')}Enviar pedido</button></div></form>`;
+    else acoes = `<div class="lk-botoes"><button class="btn btn-verde" data-pk="aprovar" data-id="${esc(k.id)}" ${pk.enviando === k.id ? 'disabled' : ''}>${icone('check')}Aprovar</button><button class="btn btn-alterar" data-pk="alterar" data-id="${esc(k.id)}">${icone('editar')}Pedir alteração</button></div>`;
+    const conv = k.conversa || [];
+    return `<article class="pk-item entra" style="--i:${i}" id="pk-${esc(k.id)}">
+      <header class="pk-cab"><span class="pk-num">${i + 1}</span><div><b>${esc(k.titulo)}</b><small>${esc(k.formato || 'Conteúdo')}${quando(k.data_publicacao) ? ' · ' + esc(quando(k.data_publicacao)) : ''}</small></div></header>
+      <div class="lk-midia">${lkMidia(k, cli.cor)}</div>
+      ${k.legenda ? `<p class="lk-legenda pk-legenda">${esc(k.legenda)}</p>` : ''}
+      ${k.observacao ? `<p class="pk-nota"><b>Recado da agência:</b> ${esc(k.observacao)}</p>` : ''}
+      ${pk.msgErro[k.id] ? `<p class="lk-erro">${esc(pk.msgErro[k.id])}</p>` : ''}
+      ${acoes}
+      <details class="pk-conv" ${pk.abertos[k.id] ? 'open' : ''} data-id="${esc(k.id)}"><summary>${icone('mensagens')}Comentários${conv.length ? ` (${conv.length})` : ''}</summary>
+        <div class="lk-conversa">${conv.map(balao).join('') || '<p class="lk-vazio">Nenhum comentário ainda.</p>'}</div>
+        <form class="lk-coment" data-pk-coment="${esc(k.id)}"><textarea name="texto" rows="2" required placeholder="Comentário sobre este conteúdo"></textarea><button class="btn btn-claro" type="submit">Enviar</button></form>
+      </details>
+    </article>`;
+  };
+  app.innerHTML = `<div class="lk">
+    <header class="lk-topo">${ag.logo ? `<img class="lk-logo" src="${esc(ag.logo)}" alt="">` : `<span class="lk-logo-txt">${esc(iniciais(ag.nome))}</span>`}<div><b>${esc(ag.nome)}</b><small>Aprovação de conteúdos</small></div></header>
+    <main class="lk-caixa pk entra">
+      <p class="lk-pre">${esc(cli.nome)}</p>
+      <h1>${esc(titulo || (ks.length === 1 ? '1 conteúdo para aprovar' : `${ks.length} conteúdos para aprovar`))}</h1>
+      <div class="pk-prog"><span><i style="width:${ks.length ? resp / ks.length * 100 : 0}%"></i></span><small>${resp} de ${ks.length} respondidos</small></div>
+      <label class="lk-campo pk-nome"><span>Seu nome (aparece para a agência)</span><input id="pk-nome" value="${esc(pk.nomeTemp ?? lkNome())}" placeholder="Como você se chama?" autocomplete="name" maxlength="60"></label>
+      ${pend.length > 1 ? `<button class="btn btn-verde pk-todos" data-pk="todos" ${pk.enviando === 'todos' ? 'disabled' : ''}>${icone('check')}Aprovar todos os ${pend.length} que faltam</button>` : ''}
+      ${pk.erroTopo ? `<p class="lk-erro">${esc(pk.erroTopo)}</p>` : ''}
+      <div class="pk-lista">${ks.map(item).join('')}</div>
+      <aside class="lk-conta">${icone('sino')}<div><b>Quer acompanhar tudo num lugar só?</b><p>Com uma conta você vê todos os conteúdos, o feed, os arquivos e os relatórios, e recebe os avisos no celular.</p></div><a class="btn btn-verde" href="${esc(cadastro)}">Criar minha conta</a></aside>
+    </main>
+    <p class="lk-rodape">Quem tem este link pode ver e responder estes conteúdos.</p>
+  </div>`;
+  requestAnimationFrame(() => document.querySelectorAll('.car').forEach(c => atualizarCar?.(c)));
+}
+function pkPrecisaNome(){
+  const n = pkNomeAtual(); pk.nomeTemp = n;
+  if (n.length < 2){ pk.erroTopo = 'Escreva seu nome lá em cima antes de responder.'; pkRender(); document.getElementById('pk-nome')?.focus(); document.getElementById('pk-nome')?.scrollIntoView({ behavior:'smooth', block:'center' }); return null; }
+  pk.erroTopo = ''; lkGuardarNome(n); return n;
+}
+async function pkRecarregar(){ try { pk.dados = await pkChamar({ acao:'ver' }); } catch {} }
+document.addEventListener('click', async e => {
+  if (!TOKEN_PACOTE) return;
+  const b = e.target.closest?.('[data-pk]'); if (!b) return;
+  pk.nomeTemp = pkNomeAtual();
+  const id = b.dataset.id, ac = b.dataset.pk;
+  if (ac === 'alterar'){ pk.alterar[id] = true; pkRender(); document.querySelector(`[data-pk-alt="${CSS.escape(id)}"] textarea`)?.focus(); return; }
+  if (ac === 'voltar'){ pk.alterar[id] = false; pkRender(); return; }
+  const nome = pkPrecisaNome(); if (!nome) return;
+  pk.enviando = ac === 'todos' ? 'todos' : id; pk.msgErro[id] = ''; pkRender();
+  try {
+    if (ac === 'todos') await pkChamar({ acao:'aprovar_todos', nome });
+    else await pkChamar({ acao:'decidir', conteudo_id:id, decisao:'aprovado', nome });
+    await pkRecarregar();
+  } catch (err){ if (ac === 'todos') pk.erroTopo = err.message; else pk.msgErro[id] = err.message; }
+  pk.enviando = null; pkRender();
+});
+document.addEventListener('submit', async e => {
+  if (!TOKEN_PACOTE) return;
+  const fa = e.target.closest?.('[data-pk-alt]'), fc = e.target.closest?.('[data-pk-coment]');
+  if (!fa && !fc) return;
+  e.preventDefault();
+  pk.nomeTemp = pkNomeAtual();
+  const nome = pkPrecisaNome(); if (!nome) return;
+  const id = (fa || fc).dataset.pkAlt || (fa || fc).dataset.pkComent;
+  try {
+    if (fa){ pk.enviando = id; await pkChamar({ acao:'decidir', conteudo_id:id, decisao:'alteracao_solicitada', mensagem:fa.mensagem.value, nome }); pk.alterar[id] = false; }
+    else { await pkChamar({ acao:'comentar', conteudo_id:id, texto:fc.texto.value, nome }); pk.abertos[id] = true; }
+    await pkRecarregar();
+  } catch (err){ pk.msgErro[id] = err.message; }
+  pk.enviando = null; pkRender();
+});
+document.addEventListener('toggle', e => { const d = e.target; if (TOKEN_PACOTE && d.classList?.contains('pk-conv')) pk.abertos[d.dataset.id] = d.open; }, true);
+const _iniciarPacote = iniciar;
+iniciar = async function(){
+  if (TOKEN_PACOTE){ pkRender(); pkCarregar(); return; }
+  return _iniciarPacote();
+};
 
 iniciar();
 </script>
