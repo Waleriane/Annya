@@ -1949,6 +1949,10 @@ details.mais .campos{margin-top:16px}
 .pk-pessoas-ed{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--texto-2)}
 .pk-pessoas-ed input{font:inherit;font-size:.88rem;border:1px solid #D9DAD4;border-radius:10px;padding:8px 10px;background:#fff}
 .lkag .pk-pessoas{margin-top:10px}
+/* ===== Desfazer resposta ===== */
+.lkag-desf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding-top:12px;border-top:1px dashed #D7E3E0;font-size:.8rem;color:var(--texto-2)}
+.lkag-desf span{flex:1;min-width:180px}
+.lkag-desf .btn{height:34px;font-size:.82rem}
 </style>
 </head>
 <body>
@@ -5085,7 +5089,7 @@ function htmlThread(comentarios, decisoes){
     .sort((a, b) => String(a.criado_em).localeCompare(String(b.criado_em)));
   if (!itens.length) return '<p class="thread-vazia">Nenhuma conversa ainda.</p>';
   return itens.map(x => {
-    if (x._t === 'd') return `<div class="t-sistema ${x.decisao === 'aprovado' ? 'ok' : 'alt'}">${icone(x.decisao === 'aprovado' ? 'check' : 'mensagem')}<span>${x.autor_nome ? esc(x.autor_nome) + (x.decisao === 'aprovado' ? ' aprovou' : ' pediu alteração') : x.decisao === 'aprovado' ? 'Cliente aprovou' : 'Cliente pediu alteração'}${x.mensagem ? `: “${esc(x.mensagem)}”` : ''}</span><small>${tempoRelativo(x.criado_em)}</small></div>`;
+    if (x._t === 'd') return `<div class="t-sistema ${x.decisao === 'aprovado' ? 'ok' : 'alt'}">${icone(x.decisao === 'aprovado' ? 'check' : 'mensagem')}<span>${x.autor_nome ? esc(x.autor_nome) + (x.decisao === 'aprovado' ? ' aprovou' : ' pediu alteração') : x.decisao === 'aprovado' ? 'Cliente aprovou' : 'Cliente pediu alteração'}${x.anulada ? ' (desfeito: foi engano)' : ''}${x.mensagem ? `: “${esc(x.mensagem)}”` : ''}</span><small>${tempoRelativo(x.criado_em)}</small></div>`;
     return `<div class="bolha ${x.do_cliente ? 'cliente' : 'agencia'} ${x.interno ? 'interno' : ''}">
       <div class="bolha-cab"><b>${esc(x.autor_nome || (x.do_cliente ? 'Cliente' : 'Equipe'))}</b>${x.interno ? `<span class="bolha-tag">${icone('cadeado')}Só equipe</span>` : ''}<small>${tempoRelativo(x.criado_em)}${String(x.criado_em || '').length > 10 ? ', ' + hora(x.criado_em) : ''}</small></div>
       <p>${esc(x.texto)}</p></div>`;
@@ -9164,6 +9168,62 @@ document.addEventListener('change', async e => {
   avisar(arr.length ? `Pronto: ${arr.join(', ')}.` : 'Nomes removidos.');
 });
 // (nomes de quem aprova: desligado a pedido — a resposta pelo link sai com o nome do cliente)
+
+
+/* =====================================================================
+   LINK DO CLIENTE: equipe só vê (prévia) + desfazer resposta por engano
+   ===================================================================== */
+// marca este aparelho como "da equipe": o link do cliente abre em modo prévia aqui
+(function marcarAparelho(){
+  if (state.user && state.membro && ['dono', 'equipe'].includes(state.membro.papel)){ try { localStorage.setItem('anya-aparelho-equipe', '1'); } catch {} return; }
+  setTimeout(marcarAparelho, 2000);
+})();
+const comPrevia = url => { try { const u = new URL(url); u.searchParams.set('previa', '1'); return u.href; } catch { return url; } };
+apiDemo.desfazerResposta = async id => {
+  const k = demo.conteudos.find(x => x.id === id); if (!k) return;
+  k.status = 'aguardando_cliente'; k.pedido_alteracao = null;
+  (demo.comentarios ||= []).push({ id:novoId(), cliente_id:k.cliente_id, conteudo_id:id, texto:'Desfez a resposta do cliente (foi engano).', interno:true, do_cliente:false, autor_nome:state.membro?.nome || 'Você', criado_em:new Date().toISOString() });
+};
+apiSupabase.desfazerResposta = async id => {
+  const { error } = await sb.rpc('desfazer_resposta', { p_conteudo:id });
+  if (error) throw /desfazer_resposta/.test(error.message || '') ? new Error('Falta rodar o SQL anya-desfazer.sql no Supabase.') : error;
+};
+const _botoesLinkDesf = window.botoesLinkAprovacao;
+window.botoesLinkAprovacao = k => {
+  let h = _botoesLinkDesf(k);
+  if (!h.includes('class="lkag"')) return h;
+  const prev = `<button type="button" class="btn btn-claro" data-lkag-previa="${esc(k.id)}" title="Abre como o cliente vê, sem os botões de resposta">${icone('olho')}Ver prévia</button>`;
+  h = h.replace('<button type="button" class="link lkag-novo"', prev + '<button type="button" class="link lkag-novo"');
+  if (['aprovado', 'alteracao_solicitada'].includes(k.status)){
+    h = h.replace(/<\/div>\s*$/, `<div class="lkag-desf"><span>${k.status === 'aprovado' ? 'Aprovado' : 'Alteração pedida'} por engano? (ex.: alguém da equipe clicou no link)</span><button type="button" class="btn btn-claro" data-lkag-desfazer="${esc(k.id)}">${icone('atualizar')}Desfazer resposta</button></div></div>`);
+  }
+  return h;
+};
+document.addEventListener('click', async e => {
+  const pv = e.target.closest?.('[data-lkag-previa]');
+  if (pv){ const k = conteudoParaLink(pv.dataset.lkagPrevia); if (k) window.open(comPrevia(urlLinkAprovacao(k)), '_blank', 'noopener'); return; }
+  const pvp = e.target.closest?.('[data-pk-previa]');
+  if (pvp){ window.open(comPrevia(pvp.dataset.pkPrevia), '_blank', 'noopener'); return; }
+  const d = e.target.closest?.('[data-lkag-desfazer]'); if (!d) return;
+  const k = conteudoParaLink(d.dataset.lkagDesfazer); if (!k) return;
+  if (!confirm('Desfazer a resposta do cliente? O conteúdo volta para "Aguardando cliente" e o link volta a mostrar os botões. Fica registrado no histórico que foi engano.')) return;
+  d.disabled = true;
+  try {
+    await api.desfazerResposta(k.id);
+    const [atual] = await api.list('conteudos', { eq:{ id:k.id } });
+    if (atual){ Object.assign(k, atual); const sel = document.getElementById('g-status'); if (sel && state.edit?.k?.id === k.id) sel.value = atual.status; window.aplicarConteudoSalvo?.(atual); }
+    if (state.edit?.k?.id === k.id) window.carregarAprovacaoGaveta?.(state.edit.k);
+    avisar('Pronto: a resposta foi desfeita e o conteúdo voltou a esperar o cliente.');
+  } catch (err){ avisar(msgErro(err)); d.disabled = false; }
+});
+// janela do link de vários: botão de prévia
+const _modalLinkPacoteDesf = modalLinkPacote;
+modalLinkPacote = async function(c, ids, op){
+  await _modalLinkPacoteDesf(c, ids, op);
+  const m = document.querySelector('.pk-modal'); const inp = m?.querySelector('.pk-link input'); if (!inp) return;
+  inp.closest('.linha-copiar').insertAdjacentHTML('beforeend', `<button class="btn btn-claro" data-pk-previa="${esc(inp.value)}" title="Abre como o cliente vê, sem os botões">${icone('olho')}Prévia</button>`);
+  m.querySelector('.pk-link small').textContent = 'O cliente vê tudo em sequência e aprova sem criar conta. Para conferir, use “Prévia”: se alguém da equipe abrir o link de verdade e clicar, conta como resposta do cliente.';
+};
 
 iniciar();
 </script>

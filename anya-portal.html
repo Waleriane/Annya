@@ -660,6 +660,14 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lk-chip.on{border-color:var(--verde);background:#E7F4EF;color:#0B5A4F}
 .lk-esq{display:block;border-radius:8px;background:linear-gradient(90deg,#ECEDE8 25%,#F6F6F2 50%,#ECEDE8 75%);background-size:200% 100%;animation:lk-brilho 1.2s linear infinite}
 @keyframes lk-brilho{to{background-position:-200% 0}}
+/* ===== Prévia e confirmação ===== */
+.lk-previa{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#EEF2FF;color:#2E3A8C;margin-bottom:18px}
+.lk-previa .i{width:20px;height:20px;flex:none;margin-top:2px}
+.lk-previa p{margin:2px 0 0;font-size:.86rem;line-height:1.45}
+.lk-previa .link{margin-top:6px;font:inherit;font-size:.8rem;background:none;border:0;padding:0;color:#2E3A8C;text-decoration:underline;cursor:pointer}
+.lk-estado.espera{background:#F3F4F0;color:#5C615E}
+.lk-confirma{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:#E7F4EF;color:#0B5A4F;margin-bottom:6px}
+.lk-confirma p{margin:0 0 6px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -1961,6 +1969,22 @@ document.addEventListener('click', e => {
   if (typeof pk !== 'undefined') pk.nomeTemp = inp.value;
   try { localStorage.setItem('anya-nome-link', inp.value); } catch {}
 });
+Object.assign(ICONES, { olho:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' });
+const PARAM_PREVIA = new URLSearchParams(location.search).get('previa') === '1';
+function aparelhoDaEquipe(){ try { return localStorage.getItem('anya-aparelho-equipe') === '1' && sessionStorage.getItem('anya-sou-cliente') !== '1'; } catch { return false; } }
+function emPrevia(d){ return !!(d?.equipe || PARAM_PREVIA || aparelhoDaEquipe()); }
+function avisoPrevia(d){
+  if (!emPrevia(d)) return '';
+  const porLogin = d?.equipe;
+  return `<div class="lk-previa">${icone('olho')}<div><b>Modo prévia</b><p>${porLogin ? 'Você está conectado como equipe da agência. Este link é só para o cliente responder, então aqui você só vê.' : PARAM_PREVIA ? 'É assim que o cliente vai ver. Os botões de resposta só aparecem no link do cliente.' : 'Este aparelho é usado pela equipe da agência, então aqui você só vê como o cliente vai ver.'}</p>${!porLogin && !PARAM_PREVIA ? '<button type="button" class="link" data-sou-cliente>Não sou da agência, quero responder</button>' : ''}</div></div>`;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest?.('[data-sou-cliente]')) return;
+  if (!confirm('Confirma que você é o cliente e quer responder por este link?')) return;
+  try { sessionStorage.setItem('anya-sou-cliente', '1'); } catch {}
+  if (typeof lkRender === 'function' && TOKEN_APROVAR) lkRender();
+  if (typeof pkRender === 'function' && TOKEN_PACOTE) pkRender();
+});
 const ESQ_LINK = '<div class="lk"><div class="lk-topo"><span class="lk-esq" style="width:42px;height:42px;border-radius:12px"></span><span class="lk-esq" style="width:160px;height:16px"></span></div><div class="lk-caixa"><span class="lk-esq" style="width:40%;height:12px"></span><span class="lk-esq" style="width:80%;height:26px;margin-top:12px"></span><span class="lk-esq" style="width:min(100%,420px);aspect-ratio:4/5;border-radius:20px;margin:22px auto 0;display:block"></span></div></div>';
 const lkGuardarNome = n => { try { localStorage.setItem('anya-nome-link', n); } catch {} };
 
@@ -2024,18 +2048,22 @@ function lkRender(){
     decisao = `<div class="lk-estado ok">${icone('check')}<div><b>${lk.feito ? 'Pronto, aprovado!' : 'Este conteúdo já foi aprovado.'}</b><p>${lk.feito ? 'A agência já recebeu o aviso. Obrigado!' : 'Se quiser mudar algo, deixe um comentário abaixo.'}</p></div></div>`;
   } else if (lk.feito === 'alteracao_solicitada' || st === 'alteracao_solicitada'){
     decisao = `<div class="lk-estado alt">${icone('editar')}<div><b>${lk.feito ? 'Pedido enviado!' : 'Alteração pedida.'}</b><p>A agência vai ajustar e mandar uma nova versão${c.pedido_alteracao && !lk.feito ? `: “${esc(c.pedido_alteracao)}”` : '.'}</p></div></div>`;
+  } else if (emPrevia(lk.dados)){
+    decisao = `<div class="lk-estado espera">${icone('relogio')}<div><b>Esperando a resposta do cliente</b><p>Os botões de aprovar e pedir alteração só aparecem para o cliente.</p></div></div>`;
   } else {
     decisao = `<form class="lk-decidir" id="lk-form">
       <input type="hidden" name="nome" value="${esc(cli.nome || 'Cliente')}">
       ${lk.modo === 'alterar' ? `<label class="lk-campo"><span>O que você quer mudar?</span><textarea name="mensagem" rows="3" required placeholder="Ex.: trocar a foto da lâmina 2 e deixar o título maior"></textarea></label>
         <div class="lk-botoes"><button type="button" class="btn btn-claro" data-lk="cancelar">Voltar</button><button class="btn btn-alterar" type="submit" data-decisao="alteracao_solicitada" ${lk.enviando ? 'disabled' : ''}>${icone('editar')}Enviar pedido</button></div>`
-      : `<div class="lk-botoes"><button class="btn btn-verde" type="submit" data-decisao="aprovado" ${lk.enviando ? 'disabled' : ''}>${icone('check')}Aprovar</button><button type="button" class="btn btn-alterar" data-lk="alterar">${icone('editar')}Pedir alteração</button></div>`}
+      : lk.confirmar ? `<div class="lk-confirma"><b>Confirmar a aprovação?</b><p>Depois de aprovado, a agência segue para publicar.</p><div class="lk-botoes"><button type="button" class="btn btn-claro" data-lk="nao-confirma">Cancelar</button><button class="btn btn-verde" type="submit" data-decisao="aprovado" ${lk.enviando ? 'disabled' : ''}>${icone('check')}Sim, aprovar</button></div></div>`
+      : `<div class="lk-botoes"><button type="button" class="btn btn-verde" data-lk="confirmar">${icone('check')}Aprovar</button><button type="button" class="btn btn-alterar" data-lk="alterar">${icone('editar')}Pedir alteração</button></div>`}
       ${lk.erro ? `<p class="lk-erro">${esc(lk.erro)}</p>` : ''}
     </form>`;
   }
   app.innerHTML = `<div class="lk">
     <header class="lk-topo">${ag.logo ? `<img class="lk-logo" src="${esc(ag.logo)}" alt="">` : `<span class="lk-logo-txt">${esc(iniciais(ag.nome))}</span>`}<div><b>${esc(ag.nome)}</b><small>Aprovação de conteúdo</small></div></header>
     <main class="lk-caixa entra">
+      ${avisoPrevia(lk.dados)}
       <p class="lk-pre">${esc(cli.nome)} · #${esc(c.numero)}${c.versao ? ` · versão ${esc(c.versao)}` : ''}</p>
       <h1>${esc(c.titulo)}</h1>
       <p class="lk-sub">${esc(c.formato || 'Conteúdo')}${quando ? ` · publicação prevista para ${esc(quando)}` : ''}</p>
@@ -2045,7 +2073,7 @@ function lkRender(){
       <section class="lk-bloco">${decisao}</section>
       <section class="lk-bloco"><h2>Conversa</h2>
         <div class="lk-conversa">${conversa.length ? conversa.map(balao).join('') : '<p class="lk-vazio">Nenhuma mensagem ainda.</p>'}</div>
-        <form class="lk-coment" id="lk-coment"><textarea name="texto" rows="2" required placeholder="Escreva um comentário para a agência"></textarea><button class="btn btn-claro" type="submit">${icone('mensagens')}Enviar</button></form>
+        <form class="lk-coment" id="lk-coment" ${emPrevia(lk.dados) ? 'hidden' : ''}><textarea name="texto" rows="2" required placeholder="Escreva um comentário para a agência"></textarea><button class="btn btn-claro" type="submit">${icone('mensagens')}Enviar</button></form>
       </section>
       <aside class="lk-conta">${icone('sino')}<div><b>Quer acompanhar tudo num lugar só?</b><p>Com uma conta você vê todos os conteúdos, o feed, os arquivos e os relatórios, e recebe os avisos no celular.</p></div><a class="btn btn-verde" href="${esc(cadastro)}">Criar minha conta</a></aside>
     </main>
@@ -2056,6 +2084,8 @@ function lkRender(){
 document.addEventListener('click', e => {
   const b = e.target.closest?.('[data-lk]'); if (!b || !TOKEN_APROVAR) return;
   const ni = document.querySelector('#lk-form [name=nome]'); if (ni) lk.nomeTemp = ni.value;
+  if (b.dataset.lk === 'confirmar'){ lk.confirmar = true; lkRender(); return; }
+  if (b.dataset.lk === 'nao-confirma'){ lk.confirmar = false; lkRender(); return; }
   if (b.dataset.lk === 'alterar'){ lk.modo = 'alterar'; lk.erro = ''; lkRender(); document.querySelector('#lk-form textarea')?.focus(); }
   if (b.dataset.lk === 'cancelar'){ lk.modo = null; lk.erro = ''; lkRender(); }
 });
@@ -2068,7 +2098,7 @@ document.addEventListener('submit', async e => {
     lk.enviando = true; lk.erro = ''; lkRender();
     try {
       await lkChamar({ acao:'decidir', decisao:dec, nome, mensagem:f.mensagem?.value || '' });
-      lk.feito = dec; lk.modo = null; lk.enviando = false;
+      lk.feito = dec; lk.modo = null; lk.enviando = false; lk.confirmar = false;
       lk.dados = await lkChamar({ acao:'ver' }).catch(() => lk.dados);
     } catch (err){ lk.erro = err.message; lk.enviando = false; }
     lkRender();
@@ -2218,8 +2248,10 @@ function pkRender(){
     let acoes;
     if (k.status === 'aprovado' || k.status === 'publicado') acoes = `<div class="lk-estado ok">${icone('check')}<div><b>Aprovado</b></div></div>`;
     else if (k.status === 'alteracao_solicitada') acoes = `<div class="lk-estado alt">${icone('editar')}<div><b>Alteração pedida</b>${k.pedido_alteracao ? `<p>“${esc(k.pedido_alteracao)}”</p>` : ''}</div></div>`;
+    else if (emPrevia(pk.dados)) acoes = `<div class="lk-estado espera">${icone('relogio')}<div><b>Esperando o cliente</b></div></div>`;
+    else if (pk.confirmar === k.id) acoes = `<div class="lk-confirma"><b>Confirmar a aprovação deste conteúdo?</b><div class="lk-botoes"><button type="button" class="btn btn-claro" data-pk="nao-confirma" data-id="${esc(k.id)}">Cancelar</button><button class="btn btn-verde" data-pk="aprovar" data-id="${esc(k.id)}" ${pk.enviando === k.id ? 'disabled' : ''}>${icone('check')}Sim, aprovar</button></div></div>`;
     else if (pk.alterar[k.id]) acoes = `<form class="pk-alt" data-pk-alt="${esc(k.id)}"><textarea name="mensagem" rows="3" required placeholder="O que você quer mudar neste conteúdo?"></textarea><div class="lk-botoes"><button type="button" class="btn btn-claro" data-pk="voltar" data-id="${esc(k.id)}">Voltar</button><button class="btn btn-alterar" type="submit" ${pk.enviando === k.id ? 'disabled' : ''}>${icone('editar')}Enviar pedido</button></div></form>`;
-    else acoes = `<div class="lk-botoes"><button class="btn btn-verde" data-pk="aprovar" data-id="${esc(k.id)}" ${pk.enviando === k.id ? 'disabled' : ''}>${icone('check')}Aprovar</button><button class="btn btn-alterar" data-pk="alterar" data-id="${esc(k.id)}">${icone('editar')}Pedir alteração</button></div>`;
+    else acoes = `<div class="lk-botoes"><button class="btn btn-verde" data-pk="confirmar" data-id="${esc(k.id)}">${icone('check')}Aprovar</button><button class="btn btn-alterar" data-pk="alterar" data-id="${esc(k.id)}">${icone('editar')}Pedir alteração</button></div>`;
     const conv = k.conversa || [];
     return `<article class="pk-item entra" style="--i:${i}" id="pk-${esc(k.id)}">
       <header class="pk-cab"><span class="pk-num">${i + 1}</span><div><b>${esc(k.titulo)}</b><small>${esc(k.formato || 'Conteúdo')}${quando(k.data_publicacao) ? ' · ' + esc(quando(k.data_publicacao)) : ''}</small></div></header>
@@ -2230,7 +2262,7 @@ function pkRender(){
       ${acoes}
       <details class="pk-conv" ${pk.abertos[k.id] ? 'open' : ''} data-id="${esc(k.id)}"><summary>${icone('mensagens')}Comentários${conv.length ? ` (${conv.length})` : ''}</summary>
         <div class="lk-conversa">${conv.map(balao).join('') || '<p class="lk-vazio">Nenhum comentário ainda.</p>'}</div>
-        <form class="lk-coment" data-pk-coment="${esc(k.id)}"><textarea name="texto" rows="2" required placeholder="Comentário sobre este conteúdo"></textarea><button class="btn btn-claro" type="submit">Enviar</button></form>
+        <form class="lk-coment" data-pk-coment="${esc(k.id)}" ${emPrevia(pk.dados) ? 'hidden' : ''}><textarea name="texto" rows="2" required placeholder="Comentário sobre este conteúdo"></textarea><button class="btn btn-claro" type="submit">Enviar</button></form>
       </details>
     </article>`;
   };
@@ -2241,7 +2273,10 @@ function pkRender(){
       <h1>${esc(titulo || (ks.length === 1 ? '1 conteúdo para aprovar' : `${ks.length} conteúdos para aprovar`))}</h1>
       <div class="pk-prog"><span><i style="width:${ks.length ? resp / ks.length * 100 : 0}%"></i></span><small>${resp} de ${ks.length} respondidos</small></div>
 
-      ${pend.length > 1 ? `<button class="btn btn-verde pk-todos" data-pk="todos" ${pk.enviando === 'todos' ? 'disabled' : ''}>${icone('check')}Aprovar todos os ${pend.length} que faltam</button>` : ''}
+      ${avisoPrevia(pk.dados)}
+      ${pend.length > 1 && !emPrevia(pk.dados) ? (pk.confirmar === 'todos'
+        ? `<div class="lk-confirma"><b>Aprovar os ${pend.length} conteúdos de uma vez?</b><p>Depois de aprovados, a agência segue para publicar.</p><div class="lk-botoes"><button type="button" class="btn btn-claro" data-pk="nao-confirma">Cancelar</button><button class="btn btn-verde" data-pk="todos" ${pk.enviando === 'todos' ? 'disabled' : ''}>${icone('check')}Sim, aprovar todos</button></div></div>`
+        : `<button class="btn btn-verde pk-todos" data-pk="confirmar-todos">${icone('check')}Aprovar todos os ${pend.length} que faltam</button>`) : ''}
       ${pk.erroTopo ? `<p class="lk-erro">${esc(pk.erroTopo)}</p>` : ''}
       <div class="pk-lista">${ks.map(item).join('')}</div>
       <aside class="lk-conta">${icone('sino')}<div><b>Quer acompanhar tudo num lugar só?</b><p>Com uma conta você vê todos os conteúdos, o feed, os arquivos e os relatórios, e recebe os avisos no celular.</p></div><a class="btn btn-verde" href="${esc(cadastro)}">Criar minha conta</a></aside>
@@ -2259,6 +2294,9 @@ document.addEventListener('click', async e => {
   const b = e.target.closest?.('[data-pk]'); if (!b) return;
   pk.nomeTemp = pkNomeAtual();
   const id = b.dataset.id, ac = b.dataset.pk;
+  if (ac === 'confirmar'){ pk.confirmar = id; pkRender(); return; }
+  if (ac === 'confirmar-todos'){ pk.confirmar = 'todos'; pkRender(); return; }
+  if (ac === 'nao-confirma'){ pk.confirmar = null; pkRender(); return; }
   if (ac === 'alterar'){ pk.alterar[id] = true; pkRender(); document.querySelector(`[data-pk-alt="${CSS.escape(id)}"] textarea`)?.focus(); return; }
   if (ac === 'voltar'){ pk.alterar[id] = false; pkRender(); return; }
   const nome = pkPrecisaNome(); if (!nome) return;
@@ -2268,7 +2306,7 @@ document.addEventListener('click', async e => {
     else await pkChamar({ acao:'decidir', conteudo_id:id, decisao:'aprovado', nome });
     await pkRecarregar();
   } catch (err){ if (ac === 'todos') pk.erroTopo = err.message; else pk.msgErro[id] = err.message; }
-  pk.enviando = null; pkRender();
+  pk.enviando = null; pk.confirmar = null; pkRender();
 });
 document.addEventListener('submit', async e => {
   if (!TOKEN_PACOTE) return;
