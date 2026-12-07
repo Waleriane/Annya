@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<script>/* link bonito (/aprovar/cliente/codigo) → endereço normal do portal */(function(){var m=location.pathname.match(/\/(aprovar|conteudos)\/[^\/]+\/([A-Za-z0-9_-]{22})\/?$/);if(!m)return;try{var s=atob(m[2].replace(/-/g,'+').replace(/_/g,'/')+'=='),h='';for(var i=0;i<s.length;i++)h+=('0'+s.charCodeAt(i).toString(16)).slice(-2);var id=h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);var q=new URLSearchParams(location.search);q.set(m[1]==='aprovar'?'aprovar':'pacote',id);history.replaceState(null,'','/anya-portal.html?'+q.toString()+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="app-portal.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="portal-192.png">
