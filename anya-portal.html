@@ -697,6 +697,9 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ct-entrar.mini{padding:8px 10px}
 .ct-entrar.mini .ct-av{width:34px;height:34px;font-size:.85rem}
 .ct-ou{font-size:.78rem;color:#8A8F8C;text-align:center;margin-top:6px}
+.ap-legenda{margin-top:16px;background:var(--branco);border-radius:18px;padding:14px 16px;box-shadow:var(--sombra);text-align:left}
+.ap-legenda b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
+.ap-legenda p{white-space:pre-line;line-height:1.6;font-size:.92rem;margin:0}
 </style>
 </head>
 <body>
@@ -1202,13 +1205,12 @@ function telaAprovar(id){
       : `<div class="estado ok">${icone('check')}<span>${k.status === 'publicado' ? 'Publicado.' : 'Aprovado. Obrigada!'}</span></div>`;
   return `<a class="voltar" href="#/aprovacoes">${icone('voltar')}Aprovações</a>
     <div class="ap">
-      <div class="ap-midia entra">${arteHTML(k, true)}</div>
+      <div class="ap-midia entra">${arteHTML(k, true)}${(v?.legenda ?? k.legenda) ? `<div class="ap-legenda"><b>Legenda</b><p>${esc(v?.legenda ?? k.legenda)}</p></div>` : ''}</div>
       <div class="entra" style="--i:1">
         ${v ? `<span class="ap-versao">Versão ${v.numero}</span>` : ''}
         <h1>${esc(k.titulo)}</h1>
         <p class="ap-meta">${esc(k.formato || '')}${k.data_publicacao ? `, publicação prevista para ${rotuloDia(k.data_publicacao).toLowerCase()}, ${dataCurta(k.data_publicacao)}` : ''}</p>
         ${obs ? `<div class="caixa obs"><b>Observação da agência</b><p>${esc(obs)}</p></div>` : ''}
-        ${k.legenda ? `<div class="caixa"><b>Legenda</b><p>${esc(k.legenda)}</p></div>` : ''}
         ${acoes}
         ${vs.length > 1 ? `<div class="historico">${vs.map(x => `<span>V${x.numero}: ${{ aguardando:'aguardando', alteracao_solicitada:'alteração pedida', reprovada:'substituída', aprovada:'aprovada' }[x.status] || x.status}</span>`).join('')}</div>` : ''}
         <h2 style="margin-top:30px">Comentários</h2>

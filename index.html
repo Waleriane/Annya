@@ -2005,6 +2005,13 @@ details.mais .campos{margin-top:16px}
 .ct-entrar.mini{padding:8px 10px}
 .ct-entrar.mini .ct-av{width:34px;height:34px;font-size:.85rem}
 .ct-ou{font-size:.78rem;color:#8A8F8C;text-align:center;margin-top:6px}
+/* ===== Legenda embaixo do post ===== */
+.gav-legenda{width:100%;max-width:420px;margin:18px auto 0;display:flex;flex-direction:column;gap:6px;text-align:left}
+.gav-legenda label{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:var(--texto)}
+.gav-legenda label .i{width:16px;height:16px;color:var(--verde)}
+.gav-legenda textarea{width:100%;font:inherit;font-size:.9rem;line-height:1.55;border:1px solid #DADBD5;border-radius:16px;padding:12px 14px;background:#fff;resize:vertical;min-height:120px;color:var(--texto)}
+.gav-legenda textarea:focus{outline:0;border-color:var(--verde);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.gav-legenda-cont{align-self:flex-end;font-size:.72rem;color:var(--cinza)}
 </style>
 </head>
 <body>
@@ -3706,6 +3713,11 @@ function abrirGaveta(k, novo = false){
               <button type="button" class="btn btn-fantasma" data-acao="midia-remover" id="btn-remover-midia" ${urlMidia(k) ? '' : 'hidden'}>Remover</button>
             </div>
             <p class="midia-dica">Ou arraste o arquivo para cá. Sem arte, a ANYA mostra uma prévia com o título.</p>
+            <div class="gav-legenda">
+              <label for="g-legenda">${icone('mensagens')}Legenda</label>
+              <textarea id="g-legenda" name="legenda" rows="6" maxlength="2200" placeholder="Escreva aqui a legenda que vai junto com o post…">${esc(k.legenda || '')}</textarea>
+              <small class="gav-legenda-cont" id="g-legenda-cont">${(k.legenda || '').length} / 2.200</small>
+            </div>
           </div>
           <div class="gav-campos">
             <div class="campos">
@@ -3717,13 +3729,12 @@ function abrirGaveta(k, novo = false){
               <div class="campo"><label for="g-prazo">Pronto até</label><input id="g-prazo" name="prazo" type="date" value="${esc(k.prazo || '')}"></div>
             </div>
             <details class="mais" ${temExtras ? 'open' : ''}>
-              <summary>Mais detalhes <small>objetivo, gancho, roteiro, legenda</small></summary>
+              <summary>Mais detalhes <small>objetivo, gancho, roteiro, CTA</small></summary>
               <div class="campos">
                 ${campo('objetivo', 'Objetivo', 'text', 'O que esse conteúdo precisa gerar?')}
                 ${campo('gancho', 'Gancho', 'text', 'A primeira frase que prende a atenção')}
                 ${campo('texto', 'Roteiro ou texto da arte', 'area')}
                 ${campo('cta', 'Chamada para ação (CTA)', 'text', 'Ex.: Agende sua avaliação')}
-                ${campo('legenda', 'Legenda', 'area')}
                 ${campo('observacao_agencia', 'Observação para o cliente', 'area', 'Aparece para o cliente na aprovação (Fase 3)')}
               </div>
             </details>
@@ -9529,6 +9540,7 @@ renderAuth = function(){
   try { const em = sessionStorage.getItem('anya-email-login'); const inp = document.querySelector('#app input[type=email]'); if (em && inp && !inp.value) inp.value = em; } catch {}
 };
 
+document.addEventListener('input', e => { if (e.target.id === 'g-legenda'){ const c = document.getElementById('g-legenda-cont'); if (c) c.textContent = `${e.target.value.length.toLocaleString('pt-BR')} / 2.200`; } });
 iniciar();
 </script>
 
