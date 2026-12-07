@@ -1953,6 +1953,58 @@ details.mais .campos{margin-top:16px}
 .lkag-desf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding-top:12px;border-top:1px dashed #D7E3E0;font-size:.8rem;color:var(--texto-2)}
 .lkag-desf span{flex:1;min-width:180px}
 .lkag-desf .btn{height:34px;font-size:.82rem}
+/* ===== Agenda pela IA ===== */
+.agp{margin-top:14px;border:1px solid #E1ECE9;background:#F7FBFA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.agp-cab{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
+.agp-cab>.i{grid-row:span 2;width:20px;height:20px;color:var(--verde)}
+.agp-cab b{font-size:.92rem}.agp-cab small{color:var(--texto-2);font-size:.78rem}
+.agp-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 0 rgba(0,0,0,.03),0 0 0 1px #EEF0EB}
+.agp-ic{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;color:#fff;background:#0F766E}
+.agp-ic.t-tarefa{background:#B45309}.agp-ic.t-conteudo{background:#6D28D9}
+.agp-ic .i{width:16px;height:16px}
+.agp-campos{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.agp-tit{font:inherit;font-weight:600;font-size:.92rem;border:1px solid transparent;border-radius:8px;padding:4px 6px;margin:-4px -6px 0;background:transparent;color:var(--texto);min-width:0}
+.agp-tit:hover,.agp-tit:focus{border-color:#D9DAD4;background:#fff;outline:0}
+.agp-linha{display:flex;flex-wrap:wrap;gap:6px}
+.agp-linha select,.agp-linha input{font:inherit;font-size:.8rem;border:1px solid #D9DAD4;border-radius:9px;padding:6px 8px;background:#fff;color:var(--texto);min-width:0}
+.agp-linha select[data-f=cliente_id]{max-width:190px}
+.agp-linha .falta{border-color:#E7A23B;background:#FFF8EC}
+.agp-linha [hidden]{display:none}
+.agp-aviso{color:#9A5B06;font-size:.76rem}.agp-obs{color:var(--texto-2);font-size:.76rem}
+.agp-item .btn-icone{width:30px;height:30px;flex:none}
+.agp-bts{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.agp.feito{flex-direction:row;align-items:center;gap:12px;background:#E7F4EF;border-color:#CDE8DE;color:#0B5A4F}
+.agp.feito>.i{width:22px;height:22px;flex:none}
+.agp.feito div{flex:1}.agp.feito small{display:block;font-size:.8rem;opacity:.85}
+/* ===== Várias contas ===== */
+#contas-painel{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+.ct-fundo{position:absolute;inset:0;background:rgba(15,17,16,.4);backdrop-filter:blur(3px)}
+.ct-caixa{position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:24px;padding:18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5);animation:ct-entra .25s ease}
+@keyframes ct-entra{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.ct-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ct-cab b{font-size:1.05rem}
+.ct-msg{font-size:.86rem;background:#F3F4F0;border-radius:12px;padding:10px 12px;margin:0 0 10px;color:#3C413F}
+.ct-lista{display:flex;flex-direction:column;gap:6px}
+.ct-conta{display:flex;align-items:center;gap:6px}
+.ct-entrar{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;border:1px solid #ECEDE8;background:#fff;font:inherit;text-align:left;cursor:pointer;color:inherit;transition:background .15s,border-color .15s}
+.ct-entrar:hover:not([disabled]){background:#F5F8F7;border-color:#D7E3E0}
+.ct-entrar[disabled]{cursor:default;background:#F2FAF8;border-color:#CDE8DE}
+.ct-av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--cor,#0F766E)}
+.ct-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ct-txt b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-txt small{font-size:.76rem;color:#6B7370;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-tag{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;color:#0B5A4F;background:#E1F3EC;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.ct-tag .i{width:12px;height:12px}
+.ct-tag.alerta{color:#8A3A0B;background:#FFF1E8}
+.ct-add{width:100%;margin-top:10px;display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1.5px dashed #CFD3CF;background:none;font:inherit;font-weight:600;color:#0F766E;cursor:pointer}
+.ct-add:hover{background:#F5F8F7}
+.ct-add .i{width:18px;height:18px}
+.ct-nota{font-size:.74rem;color:#8A8F8C;margin:10px 2px 0}
+.ct-login{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.ct-login>b{font-size:.86rem;color:#5C615E;font-weight:600}
+.ct-entrar.mini{padding:8px 10px}
+.ct-entrar.mini .ct-av{width:34px;height:34px;font-size:.85rem}
+.ct-ou{font-size:.78rem;color:#8A8F8C;text-align:center;margin-top:6px}
 </style>
 </head>
 <body>
@@ -9223,6 +9275,258 @@ modalLinkPacote = async function(c, ids, op){
   const m = document.querySelector('.pk-modal'); const inp = m?.querySelector('.pk-link input'); if (!inp) return;
   inp.closest('.linha-copiar').insertAdjacentHTML('beforeend', `<button class="btn btn-claro" data-pk-previa="${esc(inp.value)}" title="Abre como o cliente vê, sem os botões">${icone('olho')}Prévia</button>`);
   m.querySelector('.pk-link small').textContent = 'O cliente vê tudo em sequência e aprova sem criar conta. Para conferir, use “Prévia”: se alguém da equipe abrir o link de verdade e clicar, conta como resposta do cliente.';
+};
+
+
+/* =====================================================================
+   ANYA AGENDA POR TEXTO: "agenda gravação sexta 9h, reunião terça 14h..."
+   A IA monta um cartão; a pessoa confere e confirma.
+   ===================================================================== */
+const TIPOS_AG = [['compromisso', 'Compromisso'], ['tarefa', 'Tarefa / prazo'], ['conteudo', 'Post no calendário']];
+function proximoDiaSemana(n){ const d = new Date(); const dif = (n - d.getDay() + 7) % 7 || 7; d.setDate(d.getDate() + dif); return d.toLocaleDateString('en-CA'); }
+const _perguntarIAAg = perguntarIA;
+// o resultado da IA pode trazer "proposta": guardamos junto da mensagem
+const _iaPerguntarSb = apiSupabase.iaPerguntar;
+apiSupabase.iaPerguntar = async corpo => { const r = await _iaPerguntarSb(corpo); window.__ultimaProposta = r.proposta || null; return r; };
+const _iaPerguntarDemo = apiDemo.iaPerguntar;
+apiDemo.iaPerguntar = async corpo => {
+  const r = await _iaPerguntarDemo(corpo);
+  const q = corpo.mensagens.at(-1).conteudo.toLowerCase();
+  window.__ultimaProposta = null;
+  if (/agend|marc|reuni|grava|entreg|lembr/.test(q)){
+    const cl = nome => (state.base?.clientes || []).find(c => c.nome.toLowerCase().includes(nome));
+    const g = cl('graziela'), l = cl('l&l');
+    window.__ultimaProposta = [
+      { tipo:'compromisso', titulo:'Gravação de Reels', data:proximoDiaSemana(5), hora:'09:00', duracao_min:120, cliente_id:l?.id || null, cliente_nome:l?.nome || null },
+      { tipo:'compromisso', titulo:'Reunião com a Dra. Graziela', data:proximoDiaSemana(2), hora:'14:00', duracao_min:60, cliente_id:g?.id || null, cliente_nome:g?.nome || null },
+      { tipo:'tarefa', titulo:'Entregar carrossel', data:proximoDiaSemana(4), hora:'', cliente_id:g?.id || null, cliente_nome:g?.nome || null }
+    ];
+    r.texto = 'Preparei **3 itens** para a agenda. Confira no cartão abaixo e toque em **Agendar**.\n\nConsiderei a próxima sexta, terça e quinta.\n\n> Modo demonstração: no sistema de verdade a ANYA entende qualquer frase.';
+  }
+  return r;
+};
+perguntarIA = async function(texto, extra = {}){
+  const antes = iaP.msgs.length;
+  window.__ultimaProposta = null;
+  await _perguntarIAAg(texto, extra);
+  const m = iaP.msgs.at(-1);
+  if (iaP.msgs.length > antes && m?.papel === 'assistente' && !m.erro && Array.isArray(window.__ultimaProposta) && window.__ultimaProposta.length){
+    m.proposta = window.__ultimaProposta.map(x => ({ ...x }));
+    window.__ultimaProposta = null;
+    renderIA();
+  }
+};
+function cartaoProposta(m, i){
+  if (!m.proposta) return '';
+  if (m.agendado) return `<div class="agp feito">${icone('check')}<div><b>${m.agendado} ${m.agendado === 1 ? 'item agendado' : 'itens agendados'}</b><small>Já estão na Agenda${m.agendadoConteudo ? ' e no calendário de posts' : ''}.</small></div><a class="btn btn-claro" href="#/agenda">${icone('agenda')}Ver agenda</a></div>`;
+  const clientes = state.base?.clientes || [];
+  const ic = { compromisso:'agenda', tarefa:'check', conteudo:'conteudos' };
+  return `<div class="agp" data-agp="${i}">
+    <div class="agp-cab">${icone('agenda')}<b>Conferir antes de agendar</b><small>Pode mudar qualquer coisa. Nada é salvo até você confirmar.</small></div>
+    ${m.proposta.map((x, j) => `<div class="agp-item" data-j="${j}">
+      <span class="agp-ic t-${esc(x.tipo)}">${icone(ic[x.tipo] || 'agenda')}</span>
+      <div class="agp-campos">
+        <input class="agp-tit" data-f="titulo" value="${esc(x.titulo || '')}" aria-label="Título">
+        <div class="agp-linha">
+          <select data-f="tipo" aria-label="Tipo">${TIPOS_AG.map(([v, t]) => `<option value="${v}" ${x.tipo === v ? 'selected' : ''}>${t}</option>`).join('')}</select>
+          <input type="date" data-f="data" value="${esc(x.data || '')}" aria-label="Data" class="${x.data ? '' : 'falta'}">
+          <input type="time" data-f="hora" value="${esc(x.hora || '')}" aria-label="Hora" ${x.tipo === 'compromisso' ? '' : 'hidden'} class="${x.tipo === 'compromisso' && !x.hora ? 'falta' : ''}">
+          <select data-f="cliente_id" aria-label="Cliente"><option value="">Sem cliente</option>${clientes.map(c => `<option value="${esc(c.id)}" ${x.cliente_id === c.id ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select>
+        </div>
+        ${x.cliente_pedido && !x.cliente_id ? `<small class="agp-aviso">Não achei o cliente “${esc(x.cliente_pedido)}”. Escolha na lista.</small>` : ''}
+        ${x.observacao ? `<small class="agp-obs">${esc(x.observacao)}</small>` : ''}
+      </div>
+      <button type="button" class="btn-icone" data-agp-tirar="${j}" aria-label="Tirar este item">${icone('x')}</button>
+    </div>`).join('')}
+    <div class="agp-bts"><button type="button" class="btn btn-fantasma" data-agp-descartar>Descartar</button><button type="button" class="btn btn-verde" data-agp-ok>${icone('check')}Agendar ${m.proposta.length === 1 ? 'o item' : `os ${m.proposta.length}`}</button></div>
+  </div>`;
+}
+const _msgHTMLAg = msgHTML;
+msgHTML = function(m, i){
+  let h = _msgHTMLAg(m, i);
+  if (m.proposta && m.papel !== 'usuario') h = h.replace(/<div class="ia-acoes">/, cartaoProposta(m, i) + '<div class="ia-acoes">');
+  return h;
+};
+function lerProposta(box){
+  const m = iaP.msgs[+box.dataset.agp]; if (!m) return null;
+  box.querySelectorAll('.agp-item').forEach(el => {
+    const x = m.proposta[+el.dataset.j]; if (!x) return;
+    el.querySelectorAll('[data-f]').forEach(f => { x[f.dataset.f] = f.value; });
+    x.cliente_id = x.cliente_id || null;
+  });
+  return m;
+}
+document.addEventListener('change', e => {
+  const f = e.target.closest?.('.agp [data-f]'); if (!f) return;
+  const box = f.closest('.agp'); lerProposta(box);
+  if (f.dataset.f === 'tipo'){ const h = f.closest('.agp-item').querySelector('[data-f=hora]'); h.hidden = f.value !== 'compromisso'; }
+  if (f.dataset.f === 'data' || f.dataset.f === 'hora') f.classList.toggle('falta', !f.value);
+});
+document.addEventListener('click', async e => {
+  const t = e.target.closest?.('[data-agp-tirar]');
+  if (t){ const box = t.closest('.agp'); const m = lerProposta(box); m.proposta.splice(+t.dataset.agpTirar, 1); if (!m.proposta.length) delete m.proposta; renderIA(); return; }
+  const d = e.target.closest?.('[data-agp-descartar]');
+  if (d){ const m = iaP.msgs[+d.closest('.agp').dataset.agp]; delete m.proposta; renderIA(); avisar('Nada foi agendado.'); return; }
+  const ok = e.target.closest?.('[data-agp-ok]'); if (!ok) return;
+  const box = ok.closest('.agp'); const m = lerProposta(box); if (!m) return;
+  const falta = m.proposta.find(x => !x.data || (x.tipo === 'compromisso' && !x.hora));
+  if (falta){ avisar(`Falta ${!falta.data ? 'a data' : 'a hora'} de “${falta.titulo}”.`); box.querySelector('.falta')?.focus(); return; }
+  ok.disabled = true; ok.textContent = 'Agendando…';
+  let feitos = 0, conteudo = 0;
+  try {
+    for (const x of m.proposta){
+      const titulo = (x.titulo || '').trim() || 'Sem título';
+      if (x.tipo === 'compromisso'){
+        const ini = new Date(`${x.data}T${x.hora}`);
+        await api.insert('eventos', { titulo, cliente_id:x.cliente_id, inicio:ini.toISOString(), fim:new Date(ini.getTime() + (Number(x.duracao_min) || 60) * 60000).toISOString(), lembrete_min:60, visivel_cliente:false });
+      } else if (x.tipo === 'tarefa'){
+        await api.insert('tarefas', { titulo, cliente_id:x.cliente_id, prazo:x.data, responsavel_id:state.user?.id || null, origem:'manual' });
+      } else {
+        if (!x.cliente_id) throw new Error(`Escolha o cliente do post “${titulo}”.`);
+        await api.insert('conteudos', { titulo, cliente_id:x.cliente_id, formato:x.formato || 'Post', status:'ideia', data_publicacao:x.data });
+        conteudo++;
+      }
+      feitos++;
+    }
+    m.agendado = feitos; m.agendadoConteudo = conteudo > 0;
+    renderIA(); atualizarBase(); window.RECARREGAR?.[state.rota.pagina]?.();
+    avisar(`${feitos} ${feitos === 1 ? 'item agendado' : 'itens agendados'}.`);
+  } catch (err){
+    m.proposta = m.proposta.slice(feitos);
+    if (feitos){ m.agendadoParcial = feitos; }
+    avisar((feitos ? `${feitos} agendado(s). ` : '') + msgErro(err));
+    renderIA();
+  }
+});
+
+
+/* =====================================================================
+   VÁRIAS CONTAS NO MESMO APARELHO (igual ao Google): trocar com 1 toque
+   ===================================================================== */
+Object.assign(ICONES, { contas:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.4.7 2.3 2.4 2.5 4.6"/>' });
+const CONTAS_CHAVE = 'anya-contas';
+const lerContas = () => { try { return JSON.parse(localStorage.getItem(CONTAS_CHAVE) || '[]').filter(c => c && c.id && c.refresh_token); } catch { return []; } };
+const gravarContas = l => { try { localStorage.setItem(CONTAS_CHAVE, JSON.stringify(l.slice(0, 8))); } catch {} };
+function urlAgencia(){ try { return new URL('./', location.href).href; } catch { return '/'; } }
+function urlDoPortal(){ try { return typeof CONFIG !== 'undefined' && CONFIG.PORTAL_URL ? new URL(CONFIG.PORTAL_URL, location.href).href : new URL('anya-portal.html', location.href).href; } catch { return 'anya-portal.html'; } }
+function infoContaAtual(){
+  if (APP_TIPO === 'portal'){
+    const c = state.d?.cliente; if (!state.user || !c) return null;
+    return { tipo:'cliente', nome:state.user.user_metadata?.nome || c.nome, onde:c.nome, cor:c.cor || '#0F766E' };
+  }
+  if (!state.user || !state.membro) return null;
+  return { tipo:'agencia', nome:state.membro.nome || state.user.email, onde:state.org?.nome || 'Agência', cor:'#0F766E' };
+}
+function guardarConta(sess, info){
+  if (!sess?.user || MODO_DEMO) return;
+  const l = lerContas(); const i = l.findIndex(c => c.id === sess.user.id);
+  const base = i >= 0 ? l[i] : { id:sess.user.id };
+  const nova = { ...base, ...(info || {}), email:sess.user.email, access_token:sess.access_token, refresh_token:sess.refresh_token, usado_em:Date.now() };
+  if (!nova.tipo) return;                         // só guarda quando já sabemos se é agência ou cliente
+  if (i >= 0) l[i] = nova; else l.unshift(nova);
+  gravarContas(l);
+}
+if (!MODO_DEMO && typeof sb !== 'undefined' && sb){
+  sb.auth.onAuthStateChange((ev, sess) => {
+    if (!sess) return;
+    const l = lerContas(); const c = l.find(x => x.id === sess.user.id);
+    if (c){ c.access_token = sess.access_token; c.refresh_token = sess.refresh_token; gravarContas(l); }
+  });
+  // quando o app sabe quem é a pessoa (agência ou cliente), registra a conta
+  (function registrar(){
+    const info = infoContaAtual();
+    if (info) sb.auth.getSession().then(({ data }) => guardarConta(data.session, info));
+    setTimeout(registrar, info ? 60000 : 2500);
+  })();
+}
+async function trocarParaConta(id){
+  const alvo = lerContas().find(c => c.id === id); if (!alvo) return;
+  const { data } = await sb.auth.getSession();
+  if (data.session?.user?.id === id){ fecharContas(); return; }
+  if (data.session) guardarConta(data.session, infoContaAtual());
+  mostrarContas('Entrando como ' + (alvo.nome || alvo.email) + '…');
+  const { data:nova, error } = await sb.auth.setSession({ access_token:alvo.access_token, refresh_token:alvo.refresh_token });
+  if (error || !nova?.session){
+    const l = lerContas(); const c = l.find(x => x.id === id); if (c) c.expirou = true; gravarContas(l);
+    try { sessionStorage.setItem('anya-email-login', alvo.email || ''); } catch {}
+    if (data.session) await sb.auth.setSession({ access_token:data.session.access_token, refresh_token:data.session.refresh_token }).catch(() => {});
+    mostrarContas(`O acesso de ${alvo.email} expirou. Toque em “Adicionar outra conta” e entre com a senha dessa conta.`);
+    return;
+  }
+  guardarConta(nova.session, { tipo:alvo.tipo, nome:alvo.nome, onde:alvo.onde, cor:alvo.cor, expirou:false });
+  location.replace(alvo.tipo === 'cliente' ? urlDoPortal() : urlAgencia());
+}
+async function adicionarConta(){
+  const { data } = await sb.auth.getSession();
+  if (data.session) guardarConta(data.session, infoContaAtual());
+  await sb.auth.signOut({ scope:'local' });   // só sai deste aparelho: a conta continua salva para voltar depois
+  location.replace(location.href.split('#')[0].split('?')[0]);
+}
+async function esquecerConta(id){
+  gravarContas(lerContas().filter(c => c.id !== id));
+  mostrarContas();
+}
+function fecharContas(){ document.getElementById('contas-painel')?.remove(); }
+async function mostrarContas(msg){
+  if (MODO_DEMO){ (typeof avisar === 'function' ? avisar : alert)('Trocar de conta funciona no site publicado, não no modo demonstração.'); return; }
+  const { data } = await sb.auth.getSession();
+  const atual = data.session?.user?.id;
+  if (data.session) guardarConta(data.session, infoContaAtual());
+  const l = lerContas();
+  let el = document.getElementById('contas-painel');
+  if (!el){ el = document.createElement('div'); el.id = 'contas-painel'; document.body.appendChild(el); }
+  const ini = s => String(s || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+  el.innerHTML = `<div class="ct-fundo" data-ct="fechar"></div>
+    <div class="ct-caixa" role="dialog" aria-modal="true" aria-label="Contas">
+      <div class="ct-cab"><b>Suas contas</b><button class="btn-icone" data-ct="fechar" aria-label="Fechar">${icone('x')}</button></div>
+      ${msg ? `<p class="ct-msg">${esc(msg)}</p>` : ''}
+      <div class="ct-lista">${l.map(c => `<div class="ct-conta ${c.id === atual ? 'atual' : ''}">
+        <button class="ct-entrar" data-ct="entrar" data-id="${esc(c.id)}" ${c.id === atual ? 'disabled' : ''}>
+          <span class="ct-av" style="--cor:${esc(c.cor || '#0F766E')}">${esc(ini(c.nome || c.email))}</span>
+          <span class="ct-txt"><b>${esc(c.nome || c.email)}</b><small>${esc(c.onde || '')} · ${c.tipo === 'cliente' ? 'portal do cliente' : 'agência'}</small><small>${esc(c.email || '')}</small></span>
+          ${c.id === atual ? `<span class="ct-tag">${icone('check')}Nesta conta</span>` : c.expirou ? '<span class="ct-tag alerta">Entrar de novo</span>' : ''}
+        </button>
+        ${c.id === atual ? '' : `<button class="btn-icone" data-ct="esquecer" data-id="${esc(c.id)}" title="Tirar desta lista" aria-label="Tirar desta lista">${icone('x')}</button>`}
+      </div>`).join('') || '<p class="ct-msg">Nenhuma conta salva ainda.</p>'}</div>
+      <button class="ct-add" data-ct="add">${icone('mais')}Adicionar outra conta</button>
+      <p class="ct-nota">As contas ficam salvas só neste aparelho. Para tirar uma, use o ✕ ao lado dela.</p>
+    </div>`;
+}
+document.addEventListener('click', e => {
+  const abrir = e.target.closest?.('[data-acao="contas"]');
+  if (abrir){ e.preventDefault(); e.stopPropagation(); if (typeof fecharModal === 'function') try { fecharModal(); } catch {} mostrarContas(); return; }
+  const b = e.target.closest?.('[data-ct]'); if (!b) return;
+  const ac = b.dataset.ct;
+  if (ac === 'fechar') fecharContas();
+  else if (ac === 'entrar') trocarParaConta(b.dataset.id);
+  else if (ac === 'add') adicionarConta();
+  else if (ac === 'esquecer'){ if (confirm('Tirar esta conta da lista deste aparelho?')) esquecerConta(b.dataset.id); }
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharContas(); });
+// "Sair" de verdade: tira a conta da lista
+const _sairContas = sair;
+sair = async function(){
+  try { const { data } = await sb.auth.getSession(); if (data.session) gravarContas(lerContas().filter(c => c.id !== data.session.user.id)); } catch {}
+  await _sairContas();
+};
+// na tela de entrar: atalhos para as contas salvas
+function caixaContasSalvas(){
+  if (MODO_DEMO) return '';
+  const l = lerContas(); if (!l.length) return '';
+  return `<div class="ct-login"><b>Entrar com uma conta salva</b>${l.map(c => `<button type="button" class="ct-entrar mini" data-ct="entrar" data-id="${esc(c.id)}"><span class="ct-av" style="--cor:${esc(c.cor || '#0F766E')}">${esc(String(c.nome || c.email || '?').trim().slice(0, 1).toUpperCase())}</span><span class="ct-txt"><b>${esc(c.nome || c.email)}</b><small>${esc(c.onde || '')} · ${c.tipo === 'cliente' ? 'portal' : 'agência'}</small></span></button>`).join('')}<span class="ct-ou">ou entre com e-mail e senha</span></div>`;
+}
+
+const _cartaoContas = cartaoUsuarioHTML;
+cartaoUsuarioHTML = function(){
+  return _cartaoContas().replace('<button class="btn-icone eu-sair"', `<button class="btn-icone eu-contas" data-acao="contas" title="Trocar de conta" aria-label="Trocar de conta">${icone('contas')}</button><button class="btn-icone eu-sair"`);
+};
+window.cartaoUsuarioHTML = cartaoUsuarioHTML;
+const _renderAuthContas = renderAuth;
+renderAuth = function(){
+  _renderAuthContas();
+  const box = caixaContasSalvas(); if (!box) return;
+  const f = document.querySelector('#app form'); if (f && !document.querySelector('.ct-login')) f.insertAdjacentHTML('beforebegin', box);
+  try { const em = sessionStorage.getItem('anya-email-login'); const inp = document.querySelector('#app input[type=email]'); if (em && inp && !inp.value) inp.value = em; } catch {}
 };
 
 iniciar();

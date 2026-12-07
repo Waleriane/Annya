@@ -668,6 +668,35 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lk-estado.espera{background:#F3F4F0;color:#5C615E}
 .lk-confirma{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:18px;background:#E7F4EF;color:#0B5A4F;margin-bottom:6px}
 .lk-confirma p{margin:0 0 6px;font-size:.88rem}
+/* ===== Várias contas ===== */
+#contas-painel{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+.ct-fundo{position:absolute;inset:0;background:rgba(15,17,16,.4);backdrop-filter:blur(3px)}
+.ct-caixa{position:relative;width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:24px;padding:18px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5);animation:ct-entra .25s ease}
+@keyframes ct-entra{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.ct-cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ct-cab b{font-size:1.05rem}
+.ct-msg{font-size:.86rem;background:#F3F4F0;border-radius:12px;padding:10px 12px;margin:0 0 10px;color:#3C413F}
+.ct-lista{display:flex;flex-direction:column;gap:6px}
+.ct-conta{display:flex;align-items:center;gap:6px}
+.ct-entrar{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;border:1px solid #ECEDE8;background:#fff;font:inherit;text-align:left;cursor:pointer;color:inherit;transition:background .15s,border-color .15s}
+.ct-entrar:hover:not([disabled]){background:#F5F8F7;border-color:#D7E3E0}
+.ct-entrar[disabled]{cursor:default;background:#F2FAF8;border-color:#CDE8DE}
+.ct-av{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;background:var(--cor,#0F766E)}
+.ct-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.ct-txt b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-txt small{font-size:.76rem;color:#6B7370;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-tag{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;color:#0B5A4F;background:#E1F3EC;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.ct-tag .i{width:12px;height:12px}
+.ct-tag.alerta{color:#8A3A0B;background:#FFF1E8}
+.ct-add{width:100%;margin-top:10px;display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:1.5px dashed #CFD3CF;background:none;font:inherit;font-weight:600;color:#0F766E;cursor:pointer}
+.ct-add:hover{background:#F5F8F7}
+.ct-add .i{width:18px;height:18px}
+.ct-nota{font-size:.74rem;color:#8A8F8C;margin:10px 2px 0}
+.ct-login{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
+.ct-login>b{font-size:.86rem;color:#5C615E;font-weight:600}
+.ct-entrar.mini{padding:8px 10px}
+.ct-entrar.mini .ct-av{width:34px;height:34px;font-size:.85rem}
+.ct-ou{font-size:.78rem;color:#8A8F8C;text-align:center;margin-top:6px}
 </style>
 </head>
 <body>
@@ -1028,7 +1057,7 @@ function render(){
       ${state.d.org?.whatsapp ? `<a class="btn btn-claro wpp-lateral" href="https://wa.me/55${soNum(state.d.org.whatsapp)}" target="_blank" rel="noopener">${icone('mensagens')}Falar no WhatsApp</a>` : ''}
       <nav class="menu" aria-label="Menu">${MENU.map(([k, l, ic]) => `<a href="#/${k}" class="${pagina === k ? 'ativo' : ''}" ${pagina === k ? 'aria-current="page"' : ''}>${icone(ic)}${l}${k === 'aprovacoes' && n ? `<span class="qtd">${n}</span>` : ''}</a>`).join('')}</nav>
       <div class="lateral-app"><button class="btn-app" data-app-instalar data-acao="instalar-app" hidden>${icone('baixar')}Instalar app</button><button class="btn-app" data-app-notif data-acao="ativar-notificacoes" hidden>${icone('sino')}Ativar notificações</button></div>
-      <button class="btn btn-fantasma sair" data-acao="sair">${icone('sair')}Sair</button>
+      <button class="btn btn-fantasma sair" data-acao="contas">${icone('contas')}Trocar de conta</button><button class="btn btn-fantasma sair" data-acao="sair">${icone('sair')}Sair</button>
     </aside>
     <div class="principal">
       <header class="topo">
@@ -1365,6 +1394,7 @@ document.addEventListener('click', async e => {
         ${[['conteudos','Conteúdos','conteudos'],['arquivos','Arquivos','arquivos'],['resultados','Resultados','grafico'],['insights','Insights','insights'],['agenda','Agenda','agenda'],['financeiro','Financeiro','financeiro']].map(([k, l, ic]) => `<a href="#/${k}" data-acao="fechar-modal">${icone(ic)}${l}</a>`).join('')}
         <button data-acao="instalar-app" data-app-instalar hidden>${icone('baixar')}Instalar app</button>
         <button data-acao="ativar-notificacoes" data-app-notif hidden>${icone('sino')}Ativar notificações</button>
+        <button data-acao="contas">${icone('contas')}Trocar de conta</button>
         <button data-acao="sair">${icone('sair')}Sair</button>
       </div>`);
       atualizarBotoesApp();
@@ -2328,6 +2358,131 @@ const _iniciarPacote = iniciar;
 iniciar = async function(){
   if (TOKEN_PACOTE){ pkRender(); pkCarregar(); return; }
   return _iniciarPacote();
+};
+
+
+/* =====================================================================
+   VÁRIAS CONTAS NO MESMO APARELHO (igual ao Google): trocar com 1 toque
+   ===================================================================== */
+Object.assign(ICONES, { contas:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.4.7 2.3 2.4 2.5 4.6"/>' });
+const CONTAS_CHAVE = 'anya-contas';
+const lerContas = () => { try { return JSON.parse(localStorage.getItem(CONTAS_CHAVE) || '[]').filter(c => c && c.id && c.refresh_token); } catch { return []; } };
+const gravarContas = l => { try { localStorage.setItem(CONTAS_CHAVE, JSON.stringify(l.slice(0, 8))); } catch {} };
+function urlAgencia(){ try { return new URL('./', location.href).href; } catch { return '/'; } }
+function urlDoPortal(){ try { return typeof CONFIG !== 'undefined' && CONFIG.PORTAL_URL ? new URL(CONFIG.PORTAL_URL, location.href).href : new URL('anya-portal.html', location.href).href; } catch { return 'anya-portal.html'; } }
+function infoContaAtual(){
+  if (APP_TIPO === 'portal'){
+    const c = state.d?.cliente; if (!state.user || !c) return null;
+    return { tipo:'cliente', nome:state.user.user_metadata?.nome || c.nome, onde:c.nome, cor:c.cor || '#0F766E' };
+  }
+  if (!state.user || !state.membro) return null;
+  return { tipo:'agencia', nome:state.membro.nome || state.user.email, onde:state.org?.nome || 'Agência', cor:'#0F766E' };
+}
+function guardarConta(sess, info){
+  if (!sess?.user || MODO_DEMO) return;
+  const l = lerContas(); const i = l.findIndex(c => c.id === sess.user.id);
+  const base = i >= 0 ? l[i] : { id:sess.user.id };
+  const nova = { ...base, ...(info || {}), email:sess.user.email, access_token:sess.access_token, refresh_token:sess.refresh_token, usado_em:Date.now() };
+  if (!nova.tipo) return;                         // só guarda quando já sabemos se é agência ou cliente
+  if (i >= 0) l[i] = nova; else l.unshift(nova);
+  gravarContas(l);
+}
+if (!MODO_DEMO && typeof sb !== 'undefined' && sb){
+  sb.auth.onAuthStateChange((ev, sess) => {
+    if (!sess) return;
+    const l = lerContas(); const c = l.find(x => x.id === sess.user.id);
+    if (c){ c.access_token = sess.access_token; c.refresh_token = sess.refresh_token; gravarContas(l); }
+  });
+  // quando o app sabe quem é a pessoa (agência ou cliente), registra a conta
+  (function registrar(){
+    const info = infoContaAtual();
+    if (info) sb.auth.getSession().then(({ data }) => guardarConta(data.session, info));
+    setTimeout(registrar, info ? 60000 : 2500);
+  })();
+}
+async function trocarParaConta(id){
+  const alvo = lerContas().find(c => c.id === id); if (!alvo) return;
+  const { data } = await sb.auth.getSession();
+  if (data.session?.user?.id === id){ fecharContas(); return; }
+  if (data.session) guardarConta(data.session, infoContaAtual());
+  mostrarContas('Entrando como ' + (alvo.nome || alvo.email) + '…');
+  const { data:nova, error } = await sb.auth.setSession({ access_token:alvo.access_token, refresh_token:alvo.refresh_token });
+  if (error || !nova?.session){
+    const l = lerContas(); const c = l.find(x => x.id === id); if (c) c.expirou = true; gravarContas(l);
+    try { sessionStorage.setItem('anya-email-login', alvo.email || ''); } catch {}
+    if (data.session) await sb.auth.setSession({ access_token:data.session.access_token, refresh_token:data.session.refresh_token }).catch(() => {});
+    mostrarContas(`O acesso de ${alvo.email} expirou. Toque em “Adicionar outra conta” e entre com a senha dessa conta.`);
+    return;
+  }
+  guardarConta(nova.session, { tipo:alvo.tipo, nome:alvo.nome, onde:alvo.onde, cor:alvo.cor, expirou:false });
+  location.replace(alvo.tipo === 'cliente' ? urlDoPortal() : urlAgencia());
+}
+async function adicionarConta(){
+  const { data } = await sb.auth.getSession();
+  if (data.session) guardarConta(data.session, infoContaAtual());
+  await sb.auth.signOut({ scope:'local' });   // só sai deste aparelho: a conta continua salva para voltar depois
+  location.replace(location.href.split('#')[0].split('?')[0]);
+}
+async function esquecerConta(id){
+  gravarContas(lerContas().filter(c => c.id !== id));
+  mostrarContas();
+}
+function fecharContas(){ document.getElementById('contas-painel')?.remove(); }
+async function mostrarContas(msg){
+  if (MODO_DEMO){ (typeof avisar === 'function' ? avisar : alert)('Trocar de conta funciona no site publicado, não no modo demonstração.'); return; }
+  const { data } = await sb.auth.getSession();
+  const atual = data.session?.user?.id;
+  if (data.session) guardarConta(data.session, infoContaAtual());
+  const l = lerContas();
+  let el = document.getElementById('contas-painel');
+  if (!el){ el = document.createElement('div'); el.id = 'contas-painel'; document.body.appendChild(el); }
+  const ini = s => String(s || '?').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
+  el.innerHTML = `<div class="ct-fundo" data-ct="fechar"></div>
+    <div class="ct-caixa" role="dialog" aria-modal="true" aria-label="Contas">
+      <div class="ct-cab"><b>Suas contas</b><button class="btn-icone" data-ct="fechar" aria-label="Fechar">${icone('x')}</button></div>
+      ${msg ? `<p class="ct-msg">${esc(msg)}</p>` : ''}
+      <div class="ct-lista">${l.map(c => `<div class="ct-conta ${c.id === atual ? 'atual' : ''}">
+        <button class="ct-entrar" data-ct="entrar" data-id="${esc(c.id)}" ${c.id === atual ? 'disabled' : ''}>
+          <span class="ct-av" style="--cor:${esc(c.cor || '#0F766E')}">${esc(ini(c.nome || c.email))}</span>
+          <span class="ct-txt"><b>${esc(c.nome || c.email)}</b><small>${esc(c.onde || '')} · ${c.tipo === 'cliente' ? 'portal do cliente' : 'agência'}</small><small>${esc(c.email || '')}</small></span>
+          ${c.id === atual ? `<span class="ct-tag">${icone('check')}Nesta conta</span>` : c.expirou ? '<span class="ct-tag alerta">Entrar de novo</span>' : ''}
+        </button>
+        ${c.id === atual ? '' : `<button class="btn-icone" data-ct="esquecer" data-id="${esc(c.id)}" title="Tirar desta lista" aria-label="Tirar desta lista">${icone('x')}</button>`}
+      </div>`).join('') || '<p class="ct-msg">Nenhuma conta salva ainda.</p>'}</div>
+      <button class="ct-add" data-ct="add">${icone('mais')}Adicionar outra conta</button>
+      <p class="ct-nota">As contas ficam salvas só neste aparelho. Para tirar uma, use o ✕ ao lado dela.</p>
+    </div>`;
+}
+document.addEventListener('click', e => {
+  const abrir = e.target.closest?.('[data-acao="contas"]');
+  if (abrir){ e.preventDefault(); e.stopPropagation(); if (typeof fecharModal === 'function') try { fecharModal(); } catch {} mostrarContas(); return; }
+  const b = e.target.closest?.('[data-ct]'); if (!b) return;
+  const ac = b.dataset.ct;
+  if (ac === 'fechar') fecharContas();
+  else if (ac === 'entrar') trocarParaConta(b.dataset.id);
+  else if (ac === 'add') adicionarConta();
+  else if (ac === 'esquecer'){ if (confirm('Tirar esta conta da lista deste aparelho?')) esquecerConta(b.dataset.id); }
+}, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharContas(); });
+// "Sair" de verdade: tira a conta da lista
+const _sairContas = sair;
+sair = async function(){
+  try { const { data } = await sb.auth.getSession(); if (data.session) gravarContas(lerContas().filter(c => c.id !== data.session.user.id)); } catch {}
+  await _sairContas();
+};
+// na tela de entrar: atalhos para as contas salvas
+function caixaContasSalvas(){
+  if (MODO_DEMO) return '';
+  const l = lerContas(); if (!l.length) return '';
+  return `<div class="ct-login"><b>Entrar com uma conta salva</b>${l.map(c => `<button type="button" class="ct-entrar mini" data-ct="entrar" data-id="${esc(c.id)}"><span class="ct-av" style="--cor:${esc(c.cor || '#0F766E')}">${esc(String(c.nome || c.email || '?').trim().slice(0, 1).toUpperCase())}</span><span class="ct-txt"><b>${esc(c.nome || c.email)}</b><small>${esc(c.onde || '')} · ${c.tipo === 'cliente' ? 'portal' : 'agência'}</small></span></button>`).join('')}<span class="ct-ou">ou entre com e-mail e senha</span></div>`;
+}
+
+const _telaLoginContas = telaLogin;
+telaLogin = function(){
+  const h = _telaLoginContas();
+  if (state.modoLogin === 'recuperar') return h;
+  const box = caixaContasSalvas();
+  return box ? h.replace('<div class="login-caixa entra">', '<div class="login-caixa entra">' + box) : h;
 };
 
 iniciar();
