@@ -10088,7 +10088,7 @@ async function carregarDatas(){
   const hoje = isoDia(new Date());
   try { datasCli.regras = await api.list('datas_cliente', { limit:2000 }); datasCli.semTabela = false; }
   catch (e){ datasCli.regras = []; datasCli.semTabela = true; }
-  try { datasCli.perto = await api.list('conteudos', { gte:{ data_publicacao:somarDias(hoje, -40) }, lte:{ data_publicacao:somarDias(hoje, 400) }, limit:1000 }); } catch { datasCli.perto = []; }
+  try { datasCli.perto = await api.list('conteudos', { select:'id,numero,titulo,cliente_id,data_publicacao,observacao_agencia,status', gte:{ data_publicacao:somarDias(hoje, -40) }, lte:{ data_publicacao:somarDias(hoje, 400) }, limit:1000 }); } catch { datasCli.perto = []; }
   datasCli.carregado = true;
   redesenharDatas();
 }
@@ -10097,7 +10097,8 @@ function redesenharDatas(){
   const rs = document.getElementById('datas-resumo'); if (rs && typeof htmlDatasResumo === 'function') rs.outerHTML = htmlDatasResumo();
   const md = document.getElementById('datas-modal'); if (md){ const f = md.dataset.f; md.outerHTML = htmlDatasInicio(f).replace('id="datas-inicio"', `id="datas-modal" data-f="${esc(f)}"`); }
   const ab = document.getElementById('datas-aba'); if (ab) ab.outerHTML = abaDatas();
-  if (state.rota?.pagina === 'conteudos' && typeof renderConteudos === 'function') try { renderConteudos(); } catch {}
+  // Conteúdos: só coloca as etiquetas das datas, sem redesenhar a tela (redesenhar fazia os vídeos carregarem de novo)
+  if (state.rota?.pagina === 'conteudos') try { etiquetasNaTela(); } catch {}
 }
 const rotuloQuando = d => {
   const n = diffDias(d.dia);
@@ -10210,6 +10211,19 @@ visaoMes = function(){
   return h;
 };
 
+function etiquetasNaTela(){
+  const dias = [...document.querySelectorAll('.sem-lista[data-soltar-dia], .mes-dia[data-dia]')].map(el => el.dataset.soltarDia || el.dataset.dia).filter(Boolean).sort();
+  if (!dias.length) return;
+  const lista = datasNoPeriodo(dias[0], dias[dias.length - 1]);
+  document.querySelectorAll('.sem-lista[data-soltar-dia]').forEach(el => {
+    if (el.previousElementSibling?.classList.contains('dt-tag')) return;
+    const t = etiquetasDia(lista, el.dataset.soltarDia); if (t) el.insertAdjacentHTML('beforebegin', t);
+  });
+  document.querySelectorAll('.mes-dia[data-dia]').forEach(el => {
+    if (el.querySelector('.dt-tag')) return;
+    const t = etiquetasDia(lista, el.dataset.dia); const n = el.querySelector('.mes-n'); if (t && n) n.insertAdjacentHTML('afterend', t);
+  });
+}
 // ações
 async function regraDatas(obj){
   if (datasCli.semTabela && !MODO_DEMO){ avisar('Falta rodar o arquivo anya-datas.sql no Supabase para guardar essa escolha.'); return null; }
@@ -10476,7 +10490,16 @@ document.addEventListener('click', async e => {
 
 window.PAGINAS_EXTRA = Object.assign(window.PAGINAS_EXTRA || {}, { avulsos:() => { setTimeout(() => location.replace('#/clientes/avulsos'), 0); return ''; } });
 const _acharConteudoAv = acharConteudo;
-acharConteudo = id => _acharConteudoAv(id) || av.conts.find(k => k.id === id) || (typeof datasCli !== 'undefined' ? datasCli.perto.find(k => k.id === id) : null) || null;
+acharConteudo = id => _acharConteudoAv(id) || av.conts.find(k => k.id === id) || null;
+// botão "Post #…" das datas: busca o conteúdo completo antes de abrir
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.dt-ok[data-conteudo]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const ja = acharConteudo(b.dataset.conteudo);
+  if (ja){ if (document.querySelector('.dt-modal')) fecharModal(); abrirGaveta(ja); return; }
+  try { const [k] = await api.list('conteudos', { eq:{ id:b.dataset.conteudo } }); if (!k) return; if (window.resolverMidias) await resolverMidias([k]).catch(() => {}); if (document.querySelector('.dt-modal')) fecharModal(); abrirGaveta(k); }
+  catch (err){ avisar(msgErro(err)); }
+}, true);
 
 // clientes fixos sem os avulsos
 const _soFixos = fn => function(...a){ const b = state.base; if (!b?.clientes) return fn.apply(this, a); const todos = b.clientes; b.clientes = todos.filter(c => !c.avulso); try { return fn.apply(this, a); } finally { b.clientes = todos; } };
