@@ -2028,6 +2028,65 @@ details.mais .campos{margin-top:16px}
 .apf-baixar .bx-botao{width:100%}
 
 .ct-msg-login{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF6E5;color:#7A4B00;font-size:13.5px;line-height:1.45}
+
+/* datas comemorativas */
+.dt-inicio:empty{display:none}
+.dt-inicio{margin:0 0 22px}
+.dt-inicio .bloco-tit{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dt-inicio .bloco-tit h2{display:flex;align-items:center;gap:8px}
+.dt-inicio .bloco-tit h2 .i{width:20px;height:20px;color:var(--verde,#0F766E)}
+.dt-sub{font-size:13px;color:var(--texto-2,#6b7673)}
+.dt-lista{padding:4px 0}
+.dt-item{display:flex;gap:14px;padding:14px 18px;border-bottom:1px solid var(--linha,#e4e9e7)}
+.dt-item:last-child{border-bottom:0}
+.dt-item.urgente .dt-quando small{color:#B42318;font-weight:600}
+.dt-quando{flex:none;width:78px;display:flex;flex-direction:column;gap:2px}
+.dt-quando b{font-size:15px}
+.dt-quando small{font-size:12px;color:var(--texto-2,#6b7673)}
+.dt-corpo{flex:1;min-width:0}
+.dt-nome{margin:0;font-weight:600;font-size:15px}
+.dt-dica{margin:2px 0 8px;font-size:13px;color:var(--texto-2,#6b7673);line-height:1.4}
+.dt-clis{display:flex;flex-direction:column;gap:6px}
+.dt-cli{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dt-cli .avatar.p{width:26px;height:26px;border-radius:8px;font-size:.7rem}
+.dt-cli-nome{font-size:13.5px;font-weight:500;margin-right:auto}
+.btn-p{padding:6px 12px;font-size:13px;min-height:32px;display:inline-flex;align-items:center;gap:6px}
+.btn-p .i{width:15px;height:15px}
+.dt-menos{background:none;border:0;font:inherit;font-size:12.5px;color:var(--texto-2,#6b7673);cursor:pointer;padding:6px 6px;text-decoration:underline;text-underline-offset:2px}
+.dt-menos:hover{color:var(--texto,#1d2321)}
+.dt-ok{display:inline-flex;align-items:center;gap:5px;background:#ECF7F3;color:#0F5F57;border:0;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;font-weight:500;cursor:pointer}
+.dt-ok .i{width:14px;height:14px}
+.dt-tag{display:flex;align-items:center;gap:4px;margin:0 0 6px;padding:3px 8px;border-radius:8px;background:#FFF4E5;color:#8A4B00;font-size:11.5px;font-weight:500;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;box-sizing:border-box}
+.dt-tag .i{width:13px;height:13px;flex:none}
+.mes-dia .dt-tag{margin:2px 0 3px;padding:2px 6px;font-size:10.5px}
+.dt-aba{display:flex;flex-direction:column;gap:14px}
+.dt-aba .card{padding:16px 18px}
+.dt-aba h3{margin:0 0 4px;font-size:15px}
+.dt-aba .card>p{margin:0 0 10px;font-size:13px;color:var(--texto-2,#6b7673)}
+.dt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dt-chips .chip.ativo{background:var(--verde,#0F766E);color:#fff;border-color:var(--verde,#0F766E)}
+.dt-extra-campos{display:flex;gap:8px;flex-wrap:wrap}
+.dt-extra-campos input{flex:1;min-width:150px;padding:9px 11px;border:1px solid var(--linha,#d8dedc);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+.dt-extra-campos input[type=date]{flex:0 0 160px}
+.dt-linha{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--linha,#e4e9e7)}
+.dt-ano h3+.dt-linha{border-top:0}
+.dt-linha.oculta{opacity:.6}
+.dt-data{flex:none;width:64px;font-weight:600;font-size:14px;display:flex;flex-direction:column}
+.dt-data small{font-weight:400;font-size:11.5px;color:var(--texto-2,#6b7673);text-transform:none}
+.dt-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dt-txt b{font-size:14px;font-weight:600}
+.dt-txt small{font-size:12.5px;color:var(--texto-2,#6b7673);line-height:1.4}
+.dt-acoes{flex:none;display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dt-escondidas summary{cursor:pointer;font-weight:600;font-size:14px}
+.dt-vazio{color:var(--texto-2,#6b7673);font-size:13.5px}
+@media (max-width:640px){
+  .dt-item{padding:12px 14px;gap:4px;flex-direction:column}
+  .dt-quando{width:auto;flex-direction:row;align-items:baseline;gap:8px}
+  .dt-cli{padding:4px 0}
+  .dt-cli-nome{flex:1 1 calc(100% - 40px)}
+  .dt-linha{flex-wrap:wrap}
+  .dt-acoes{width:100%;justify-content:flex-start;padding-left:76px}
+}
 </style>
 </head>
 <body>
@@ -9727,6 +9786,346 @@ window.registrarAprovadoFora = async (salvo, info) => {
   const [atual] = await api.list('conteudos', { eq:{ id:salvo.id } });
   return { ...(atual || salvo), _versao:numero };
 };
+
+/* =====================================================================
+   DATAS COMEMORATIVAS POR CLIENTE (só as que combinam com o negócio)
+   ===================================================================== */
+Object.assign(ICONES, { festa:'<path d="M4 20l4.5-12L16 15.5z"/><path d="M13 4.5c.6 1.2.4 2.4-.6 3.4M17.5 7.5c1.3-.3 2.5.1 3.3 1.2M15 3.5v.01M20 4v.01M19.5 12v.01"/>' });
+const DT = {};
+DT.pascoa = a => { const b = a % 19, c = Math.floor(a / 100), d = a % 100, e = Math.floor(c / 4), f = c % 4, g = Math.floor((c + 8) / 25), h = Math.floor((c - g + 1) / 3), i = (19 * b + c - e - h + 15) % 30, k = Math.floor(d / 4), l = d % 4, m = (32 + 2 * f + 2 * k - i - l) % 7, n = Math.floor((b + 11 * i + 22 * m) / 451), mes = Math.floor((i + m - 7 * n + 114) / 31), dia = ((i + m - 7 * n + 114) % 31) + 1; return new Date(a, mes - 1, dia); };
+DT.mais = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+DT.nesimo = (a, mes, semana, n) => { const d = new Date(a, mes - 1, 1); while (d.getDay() !== semana) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + 7 * (n - 1)); return d; };   // n-ésimo dia da semana do mês
+DT.ultimo = (a, mes, semana) => { const d = new Date(a, mes, 0); while (d.getDay() !== semana) d.setDate(d.getDate() - 1); return d; };
+DT.f = s => a => new Date(a, Number(s.slice(0, 2)) - 1, Number(s.slice(3, 5)));
+
+// Tipos de negócio: palavras que aparecem no nome, empresa, segmento ou serviço do cliente
+const NICHOS = {
+  saude_mulher:{ nome:'Saúde da mulher', kw:['pelvic','ginec','obstet','gestant','gravid','saude da mulher','saude feminina','materno','maternidade','parto','doula','mastolog','uroginec','assoalho'] },
+  saude:{ nome:'Saúde', kw:['fisio','clinica','medic','saude','odonto','dentist','psicolog','nutri','terapia','hospital','farmac','enferm','fono','laborat','consultorio','dr.','dra.'] },
+  fisio:{ nome:'Fisioterapia', kw:['fisio'] },
+  psico:{ nome:'Psicologia', kw:['psicolog','psicoterap','saude mental','terapeuta'] },
+  lazer:{ nome:'Lazer e turismo', kw:['parque','aquatic','resort','hotel','pousada','turismo','lazer','clube','viagem','balneario','camping','agencia de viagem','acqua','aqua'] },
+  comercio:{ nome:'Loja e comércio', kw:['loja','moda','shop','varejo','boutique','calcad','acessori','presente','perfum','otica','store','comercio','supermerc','mercado','roupa','joia','semijoia','papelaria','personal shopper'] },
+  internet:{ nome:'Internet e tecnologia', kw:['internet','provedor','telecom','fibra','tecnolog','informatica','software','celular','net '] },
+  beleza:{ nome:'Beleza e estética', kw:['beleza','estetica','salao','cabel','barbear','barbearia','unha','manicure','maqui','spa','sobrancelha','cosmet','depila','lash'] },
+  comida:{ nome:'Comida e bebida', kw:['restaurante','lanchon','pizz','hamburg','burger','cafe','padaria','doce','confeit','bolo','acai','sorvet','churrasc','delivery','gastronom','food','marmit','bar e','cervej'] },
+  contabil:{ nome:'Contabilidade e negócios', kw:['contab','contador','fiscal','financ','consultoria','advoc','juridic','empresarial','bpo'] },
+  educacao:{ nome:'Educação', kw:['escola','educa','curso','ensino','colegio','faculdade','idioma','ingles','creche','professor','aula','reforco'] },
+  pet:{ nome:'Pet', kw:['pet','veterin','animal','banho e tosa','agropet'] },
+  fitness:{ nome:'Academia e esporte', kw:['academia','fitness','pilates','crossfit','personal trainer','treino','esporte','yoga','danca','funcional','natacao'] },
+  imoveis:{ nome:'Imóveis e construção', kw:['imobili','imove','corretor','constru','engenh','arquitet','decora','moveis','planejad','marmor','vidra','material de constru','reforma'] },
+  agro:{ nome:'Agro', kw:['agro','fazenda','rural','pecuar','agricol','cooperat','sementes','cacau','cafeicult'] },
+  limpeza:{ nome:'Limpeza', kw:['limpeza','cleaning','faxina','housekeep','lavanderia','handyman'] }
+};
+
+// Datas do Brasil. nichos:['todos'] = combina com qualquer cliente. mes:true = campanha do mês inteiro.
+const DATAS_BR = [
+  { k:'ano_novo', nome:'Ano Novo', quando:DT.f('01-01'), nichos:['todos'], antes:21, dica:'Mensagem de fim de ano e boas-vindas ao ano novo; agradeça os clientes.' },
+  { k:'ro_aniv', nome:'Aniversário de Rondônia (feriado em RO)', quando:DT.f('01-04'), nichos:['lazer'], so_ro:true, antes:14, dica:'Feriado estadual: avise o horário e convide para aproveitar.' },
+  { k:'jan_branco', nome:'Janeiro Branco (saúde mental)', quando:DT.f('01-01'), mes:true, nichos:['psico'], antes:21, dica:'Série sobre cuidar da mente: sinais de alerta e quando procurar ajuda.' },
+  { k:'volta_aulas', nome:'Volta às aulas', quando:DT.f('02-01'), nichos:['educacao'], antes:21, dica:'Matrículas abertas, material, rotina e boas-vindas aos alunos.' },
+  { k:'carnaval', nome:'Carnaval', quando:a => DT.mais(DT.pascoa(a), -47), nichos:['lazer','comida'], antes:30, dica:'Programação do feriadão, horários e convite para curtir.' },
+  { k:'mulher', nome:'Dia Internacional da Mulher', quando:DT.f('03-08'), nichos:['todos'], antes:21, dica:'Homenagem real (sem só flores): histórias de mulheres, cuidado, conquistas.' },
+  { k:'marco_lilas', nome:'Março Lilás (prevenção do câncer de colo do útero)', quando:DT.f('03-01'), mes:true, nichos:['saude_mulher'], antes:21, dica:'Importância do preventivo, sinais de alerta, quando fazer exames.' },
+  { k:'consumidor', nome:'Dia do Consumidor', quando:DT.f('03-15'), nichos:['comercio','internet'], antes:21, dica:'Promoção relâmpago ou condição especial só nesse dia.' },
+  { k:'sexta_santa', nome:'Sexta-feira Santa (feriado)', quando:a => DT.mais(DT.pascoa(a), -2), nichos:['lazer'], antes:21, dica:'Feriadão: horários e convite para o fim de semana.' },
+  { k:'pascoa', nome:'Páscoa', quando:DT.pascoa, nichos:['todos'], antes:21, dica:'Mensagem de Páscoa; para loja e comida, produtos e encomendas.' },
+  { k:'saude_mundial', nome:'Dia Mundial da Saúde', quando:DT.f('04-07'), nichos:['saude','fitness'], antes:14, dica:'Dicas práticas de saúde ligadas ao seu serviço.' },
+  { k:'tiradentes', nome:'Tiradentes (feriado)', quando:DT.f('04-21'), nichos:['lazer'], antes:14, dica:'Feriado: horários e convite para aproveitar.' },
+  { k:'contador', nome:'Dia do Contador', quando:DT.f('04-25'), nichos:['contabil'], antes:14, dica:'Valorize a profissão e mostre os bastidores do escritório.' },
+  { k:'trabalhador', nome:'Dia do Trabalhador', quando:DT.f('05-01'), nichos:['lazer','comercio','comida'], antes:14, dica:'Homenagem à equipe e a quem trabalha; avise se fecha no feriado.' },
+  { k:'maes', nome:'Dia das Mães', quando:a => DT.nesimo(a, 5, 0, 2), nichos:['todos'], antes:35, dica:'Campanha forte: homenagem, sorteio ou condição especial para mães.' },
+  { k:'internet', nome:'Dia da Internet', quando:DT.f('05-17'), nichos:['internet'], antes:14, dica:'Curiosidades, dicas de Wi-Fi e como a internet mudou o dia a dia.' },
+  { k:'hamburguer', nome:'Dia do Hambúrguer', quando:DT.f('05-28'), kw:['hamburg','burger','lanch'], antes:14, dica:'Promoção do dia ou combo especial.' },
+  { k:'luta_saude_mulher', nome:'Dia Internacional de Luta pela Saúde da Mulher', quando:DT.f('05-28'), nichos:['saude_mulher'], antes:14, dica:'Conteúdo educativo sobre cuidados que a mulher costuma deixar de lado.' },
+  { k:'corpus', nome:'Corpus Christi (feriado)', quando:a => DT.mais(DT.pascoa(a), 60), nichos:['lazer'], antes:14, dica:'Feriadão: horários e convite.' },
+  { k:'namorados', nome:'Dia dos Namorados', quando:DT.f('06-12'), nichos:['comercio','beleza','comida','lazer'], antes:30, dica:'Presentes, combos para casal, sorteio ou experiência a dois.' },
+  { k:'ferias_julho', nome:'Férias de julho', quando:DT.f('07-01'), mes:true, nichos:['lazer','educacao'], antes:30, dica:'Programação de férias para a família e as crianças.' },
+  { k:'pizza', nome:'Dia da Pizza', quando:DT.f('07-10'), kw:['pizz'], antes:14, dica:'Promoção do dia.' },
+  { k:'amigo', nome:'Dia do Amigo', quando:DT.f('07-20'), nichos:['lazer','comida'], antes:14, dica:'"Marque um amigo" ou promoção para ir em turma.' },
+  { k:'agricultor', nome:'Dia do Agricultor', quando:DT.f('07-28'), nichos:['agro'], antes:14, dica:'Homenagem a quem produz; histórias do campo.' },
+  { k:'agosto_dourado', nome:'Agosto Dourado (amamentação)', quando:DT.f('08-01'), mes:true, nichos:['saude_mulher'], antes:21, dica:'Série sobre amamentação: dúvidas comuns e apoio à mãe.' },
+  { k:'pais', nome:'Dia dos Pais', quando:a => DT.nesimo(a, 8, 0, 2), nichos:['todos'], antes:30, dica:'Homenagem aos pais; para loja, sugestões de presente.' },
+  { k:'gato', nome:'Dia Internacional do Gato', quando:DT.f('08-08'), nichos:['pet'], antes:14, dica:'Fotos de clientes felinos e curiosidades.' },
+  { k:'advogado', nome:'Dia do Advogado', quando:DT.f('08-11'), kw:['advoc','juridic'], antes:14, dica:'Homenagem e bastidores.' },
+  { k:'estudante', nome:'Dia do Estudante', quando:DT.f('08-11'), nichos:['educacao'], antes:14, dica:'Homenagem aos alunos ou condição especial.' },
+  { k:'gestante', nome:'Dia da Gestante', quando:DT.f('08-15'), nichos:['saude_mulher'], antes:14, dica:'Cuidados na gestação e como o seu serviço ajuda.' },
+  { k:'informatica', nome:'Dia da Informática', quando:DT.f('08-15'), nichos:['internet'], antes:14, dica:'Curiosidades e dicas de tecnologia.' },
+  { k:'cachorro', nome:'Dia do Cachorro', quando:DT.f('08-26'), nichos:['pet'], antes:14, dica:'Fotos dos pets dos clientes.' },
+  { k:'psicologo', nome:'Dia do Psicólogo', quando:DT.f('08-27'), nichos:['psico'], antes:14, dica:'Mitos e verdades sobre terapia.' },
+  { k:'corretor', nome:'Dia do Corretor de Imóveis', quando:DT.f('08-27'), kw:['imobili','corretor'], antes:14, dica:'Homenagem e bastidores.' },
+  { k:'nutricionista', nome:'Dia do Nutricionista', quando:DT.f('08-31'), kw:['nutri'], antes:14, dica:'Mitos e verdades da alimentação.' },
+  { k:'ed_fisica', nome:'Dia do Profissional de Educação Física', quando:DT.f('09-01'), nichos:['fitness'], antes:14, dica:'Homenagem aos professores e bastidores dos treinos.' },
+  { k:'setembro_amarelo', nome:'Setembro Amarelo (valorização da vida)', quando:DT.f('09-01'), mes:true, nichos:['psico','saude'], antes:21, dica:'Falar de saúde mental com cuidado e indicar o CVV (188).' },
+  { k:'independencia', nome:'Independência do Brasil (feriado)', quando:DT.f('09-07'), nichos:['lazer'], antes:14, dica:'Feriado: horários e convite.' },
+  { k:'fisio_mundial', nome:'Dia Mundial da Fisioterapia', quando:DT.f('09-08'), nichos:['fisio'], antes:14, dica:'Mostre o que a fisioterapia resolve e desfaça mitos.' },
+  { k:'beleza', nome:'Dia da Beleza', quando:DT.f('09-09'), nichos:['beleza'], antes:14, dica:'Antes e depois, promoção ou sorteio.' },
+  { k:'veterinario', nome:'Dia do Veterinário', quando:DT.f('09-09'), nichos:['pet'], antes:14, dica:'Homenagem e cuidados com o pet.' },
+  { k:'cliente', nome:'Dia do Cliente', quando:DT.f('09-15'), nichos:['todos'], antes:21, dica:'Agradeça os clientes: mimo, cupom ou depoimentos.' },
+  { k:'sorvete', nome:'Dia do Sorvete', quando:DT.f('09-23'), kw:['sorvet','acai','gelato'], antes:14, dica:'Promoção do dia.' },
+  { k:'turismo', nome:'Dia Mundial do Turismo', quando:DT.f('09-27'), nichos:['lazer'], antes:14, dica:'Mostre os cantos mais bonitos e convide para visitar.' },
+  { k:'outubro_rosa', nome:'Outubro Rosa (prevenção do câncer de mama)', quando:DT.f('10-01'), mes:true, nichos:['saude_mulher','saude','beleza','fitness'], antes:30, dica:'Autoexame, mamografia e cuidado com a mulher; dá para fazer uma série no mês todo.' },
+  { k:'cafe', nome:'Dia Internacional do Café', quando:DT.f('10-01'), kw:['cafe'], antes:14, dica:'Promoção ou curiosidades do café.' },
+  { k:'animais', nome:'Dia dos Animais', quando:DT.f('10-04'), nichos:['pet'], antes:14, dica:'Fotos dos pets e mensagem de cuidado.' },
+  { k:'empreendedor', nome:'Dia do Empreendedor', quando:DT.f('10-05'), nichos:['contabil'], antes:14, dica:'Dicas para quem tem empresa e histórias de clientes.' },
+  { k:'criancas', nome:'Dia das Crianças', quando:DT.f('10-12'), nichos:['todos'], antes:30, dica:'Para lazer e loja é campanha forte; para os outros, uma homenagem leve.' },
+  { k:'fisioterapeuta', nome:'Dia do Fisioterapeuta', quando:DT.f('10-13'), nichos:['fisio'], antes:14, dica:'Homenagem à profissão e bastidores dos atendimentos.' },
+  { k:'professor', nome:'Dia do Professor', quando:DT.f('10-15'), nichos:['educacao'], antes:14, dica:'Homenagem aos professores da equipe.' },
+  { k:'medico', nome:'Dia do Médico', quando:DT.f('10-18'), kw:['medic','hospital'], antes:14, dica:'Homenagem à equipe médica.' },
+  { k:'dentista', nome:'Dia do Dentista', quando:DT.f('10-25'), kw:['odonto','dentist'], antes:14, dica:'Homenagem e dicas de saúde bucal.' },
+  { k:'novembro_azul', nome:'Novembro Azul (saúde do homem)', quando:DT.f('11-01'), mes:true, nichos:['saude','fitness'], antes:30, dica:'Prevenção do câncer de próstata e cuidado com a saúde do homem.' },
+  { k:'proclamacao', nome:'Proclamação da República (feriado)', quando:DT.f('11-15'), nichos:['lazer'], antes:14, dica:'Feriado: horários e convite.' },
+  { k:'mulher_empreendedora', nome:'Dia da Mulher Empreendedora', quando:DT.f('11-19'), nichos:['contabil'], antes:14, dica:'Histórias de clientes empreendedoras.' },
+  { k:'consciencia_negra', nome:'Dia da Consciência Negra (feriado)', quando:DT.f('11-20'), nichos:['lazer'], antes:14, dica:'Feriado: horários e convite.' },
+  { k:'black_friday', nome:'Black Friday', quando:a => DT.mais(DT.nesimo(a, 11, 4, 4), 1), nichos:['comercio','internet','beleza'], antes:35, dica:'Aquecimento na semana antes, ofertas e contagem regressiva.' },
+  { k:'engenheiro', nome:'Dia do Engenheiro', quando:DT.f('12-11'), kw:['engenh','constru'], antes:14, dica:'Homenagem e bastidores das obras.' },
+  { k:'arquiteto', nome:'Dia do Arquiteto', quando:DT.f('12-15'), kw:['arquitet','decora','planejad'], antes:14, dica:'Projetos antes e depois.' },
+  { k:'ferias_fim', nome:'Férias de fim de ano', quando:DT.f('12-15'), nichos:['lazer'], antes:30, dica:'Programação de férias e horários especiais de fim de ano.' },
+  { k:'natal', nome:'Natal', quando:DT.f('12-25'), nichos:['todos'], antes:35, dica:'Mensagem de Natal, horários de fim de ano e, para loja, presentes.' }
+];
+// Clientes nos Estados Unidos: datas de lá
+const DATAS_US = [
+  { k:'us_ano_novo', nome:"Ano Novo (New Year's Day)", quando:DT.f('01-01'), nichos:['todos'], antes:21, dica:'Mensagem de ano novo e agradecimento.' },
+  { k:'us_valentine', nome:"Dia dos Namorados (Valentine's Day)", quando:DT.f('02-14'), nichos:['todos'], antes:21, dica:'Nos EUA é muito forte: mimo, oferta ou mensagem de carinho.' },
+  { k:'us_spring', nome:'Spring Cleaning (início da primavera)', quando:DT.f('03-20'), nichos:['limpeza'], antes:21, dica:'Época forte de faxina pesada: pacote de primavera.' },
+  { k:'us_pascoa', nome:'Páscoa (Easter)', quando:DT.pascoa, nichos:['todos'], antes:21, dica:'Mensagem de Páscoa.' },
+  { k:'us_maes', nome:"Dia das Mães (Mother's Day)", quando:a => DT.nesimo(a, 5, 0, 2), nichos:['todos'], antes:30, dica:'Vale-presente ou homenagem às mães.' },
+  { k:'us_memorial', nome:'Memorial Day (feriado)', quando:a => DT.ultimo(a, 5, 1), nichos:['todos'], antes:14, dica:'Feriado: horários e mensagem respeitosa.' },
+  { k:'us_pais', nome:"Dia dos Pais (Father's Day)", quando:a => DT.nesimo(a, 6, 0, 3), nichos:['todos'], antes:30, dica:'Nos EUA é no 3º domingo de junho.' },
+  { k:'us_july4', nome:'Independence Day (4th of July)', quando:DT.f('07-04'), nichos:['todos'], antes:21, dica:'Feriado mais forte do verão: mensagem e horários.' },
+  { k:'us_labor', nome:'Labor Day (feriado)', quando:a => DT.nesimo(a, 9, 1, 1), nichos:['todos'], antes:14, dica:'Homenagem a quem trabalha; horários.' },
+  { k:'us_halloween', nome:'Halloween', quando:DT.f('10-31'), nichos:['todos'], antes:21, dica:'Post divertido ou oferta temática.' },
+  { k:'us_thanks', nome:'Thanksgiving (Ação de Graças)', quando:a => DT.nesimo(a, 11, 4, 4), nichos:['todos'], antes:30, dica:'Agradeça os clientes; antes do feriado, faxina pré-visitas.' },
+  { k:'us_black_friday', nome:'Black Friday', quando:a => DT.mais(DT.nesimo(a, 11, 4, 4), 1), nichos:['comercio','limpeza'], antes:30, dica:'Oferta da semana ou pacote com desconto.' },
+  { k:'us_natal', nome:'Natal (Christmas)', quando:DT.f('12-25'), nichos:['todos'], antes:35, dica:'Mensagem de fim de ano e horários.' }
+];
+
+const datasCli = { regras:[], perto:[], carregado:false, semTabela:false };
+const clienteEUA = c => /\b(FL|USA|EUA|TX|NY|NJ|MA|GA|CA|NC|SC|Florida|Orlando|Miami|Tampa|Boston|Estados Unidos)\b/i.test(`${c.cidade || ''}`);
+const clienteRO = c => /\bRO\b|Rond[oô]nia|Ji-Paran|Jaru|Porto Velho|Ariquemes|Cacoal|Vilhena|Ouro Preto|Cujubim|Rio Crespo|Taril|Mirante da Serra/i.test(c.cidade || '');
+function nichosDetectados(c){
+  const txt = ' ' + normalizar([c.nome, c.empresa, c.segmento, c.servico].join(' ')) + ' ';
+  return Object.keys(NICHOS).filter(n => NICHOS[n].kw.some(k => txt.includes(k)));
+}
+function nichosDoCliente(c){
+  const r = datasCli.regras.filter(x => x.cliente_id === c.id);
+  const add = r.filter(x => x.acao === 'nicho_add').map(x => x.chave), del = r.filter(x => x.acao === 'nicho_del').map(x => x.chave);
+  return [...new Set([...nichosDetectados(c).filter(n => !del.includes(n)), ...add])];
+}
+function combina(d, c, nichos){
+  if (d.so_ro && !clienteRO(c)) return false;
+  if ((d.nichos || []).includes('todos')) return true;
+  if ((d.nichos || []).some(n => nichos.includes(n))) return true;
+  if (d.kw){ const txt = normalizar([c.nome, c.empresa, c.segmento, c.servico].join(' ')); if (d.kw.some(k => txt.includes(k))) return true; }
+  return false;
+}
+// todas as datas de um cliente entre duas datas (inclui as escondidas, marcadas)
+function datasDoCliente(c, de, ate){
+  const nichos = nichosDoCliente(c);
+  const r = datasCli.regras.filter(x => x.cliente_id === c.id);
+  const ocultas = new Set(r.filter(x => x.acao === 'ocultar').map(x => x.chave));
+  const lista = clienteEUA(c) ? DATAS_US : DATAS_BR;
+  const out = [];
+  for (let a = paraData(de).getFullYear(); a <= paraData(ate).getFullYear(); a++){
+    lista.forEach(d => {
+      if (!combina(d, c, nichos)) return;
+      const dia = isoDia(d.quando(a)); if (dia < de && !(d.mes && dia.slice(0, 7) === de.slice(0, 7))) return; if (dia > ate) return;
+      out.push({ ...d, dia, ano:a, cliente:c, oculta:ocultas.has(d.k), feito:r.some(x => x.acao === 'feito' && x.chave === d.k && x.ano === a) });
+    });
+    r.filter(x => x.acao === 'extra' && /^\d\d-\d\d$/.test(x.dia || '')).forEach(x => {
+      const dia = `${a}-${x.dia}`; if (dia < de || dia > ate) return;
+      out.push({ k:'extra_' + x.id, idExtra:x.id, nome:x.titulo, dia, ano:a, cliente:c, antes:21, extra:true, dica:'Data especial deste cliente.', oculta:false, feito:r.some(y => y.acao === 'feito' && y.chave === 'extra_' + x.id && y.ano === a) });
+    });
+  }
+  return out.sort((x, y) => x.dia.localeCompare(y.dia));
+}
+// já existe post desse cliente para essa data?
+function postDaData(d){
+  const nome = normalizar(d.nome.split(' (')[0]);
+  const ini = d.mes ? d.dia : somarDias(d.dia, -10), fim = d.mes ? isoDia(new Date(paraData(d.dia).getFullYear(), paraData(d.dia).getMonth() + 1, 0)) : somarDias(d.dia, 1);
+  const todos = [...datasCli.perto, ...(state.base?.conteudos || [])];
+  return todos.find(k => k.cliente_id === d.cliente.id && k.data_publicacao && k.data_publicacao >= ini && k.data_publicacao <= fim
+    && (normalizar(`${k.titulo} ${k.observacao_agencia || ''}`).includes(nome) || (k.observacao_agencia || '').includes(`[data:${d.k}]`)));
+}
+// o que aparece no Início: datas que já entraram no prazo de preparo
+function datasChegando(){
+  const hoje = isoDia(new Date()), ate = somarDias(hoje, 45);
+  const ativos = (state.base?.clientes || []).filter(c => c.status !== 'finalizado');
+  return ativos.flatMap(c => datasDoCliente(c, hoje, ate))
+    .filter(d => !d.oculta && !d.feito && (diffDias(d.dia) <= (d.antes || 21) || d.mes))
+    .filter(d => !d.mes || diffDias(d.dia) <= (d.antes || 21) || paraData(d.dia).getMonth() === new Date().getMonth())
+    .map(d => ({ ...d, post:postDaData(d) }));
+}
+async function carregarDatas(){
+  if (MODO_DEMO && typeof demo !== 'undefined' && demo && !demo.datas_cliente) demo.datas_cliente = [];
+  const hoje = isoDia(new Date());
+  try { datasCli.regras = await api.list('datas_cliente', { limit:2000 }); datasCli.semTabela = false; }
+  catch (e){ datasCli.regras = []; datasCli.semTabela = true; }
+  try { datasCli.perto = await api.list('conteudos', { gte:{ data_publicacao:somarDias(hoje, -40) }, lte:{ data_publicacao:somarDias(hoje, 400) }, limit:1000 }); } catch { datasCli.perto = []; }
+  datasCli.carregado = true;
+  redesenharDatas();
+}
+function redesenharDatas(){
+  const el = document.getElementById('datas-inicio'); if (el) el.outerHTML = htmlDatasInicio();
+  const ab = document.getElementById('datas-aba'); if (ab) ab.outerHTML = abaDatas();
+  if (state.rota?.pagina === 'conteudos' && typeof renderConteudos === 'function') try { renderConteudos(); } catch {}
+}
+const rotuloQuando = d => {
+  const n = diffDias(d.dia);
+  if (d.mes && n <= 0) return 'Este mês';
+  return n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : `Faltam ${n} dias`;
+};
+const MESES_DT = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const dataCurtaDt = iso => { const d = paraData(iso); return `${d.getDate()} ${MESES_DT[d.getMonth()]}`; };
+
+function htmlDatasInicio(){
+  if (!datasCli.carregado) return `<section id="datas-inicio" class="dt-inicio"></section>`;
+  const l = datasChegando();
+  if (!l.length) return `<section id="datas-inicio" class="dt-inicio"></section>`;
+  // agrupa por data
+  const grupos = new Map(); l.forEach(d => { const g = `${d.k}|${d.dia}`; if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(d); });
+  const itens = [...grupos.values()].slice(0, 8).map(g => {
+    const d = g[0], n = diffDias(d.dia), falta = g.some(x => !x.post);
+    const urg = falta && !d.mes && n <= 7;
+    return `<div class="dt-item ${urg ? 'urgente' : ''}">
+      <div class="dt-quando"><b>${dataCurtaDt(d.dia)}</b><small>${rotuloQuando(d)}</small></div>
+      <div class="dt-corpo">
+        <p class="dt-nome">${esc(d.nome)}</p>
+        <p class="dt-dica">${esc(d.dica || '')}</p>
+        <div class="dt-clis">${g.map(x => `<div class="dt-cli">
+          <span class="avatar p" style="--cor:${esc(x.cliente.cor || '#0F766E')}">${avCli(x.cliente)}</span><span class="dt-cli-nome">${esc(x.cliente.nome)}</span>
+          ${x.post ? `<button class="dt-ok" data-conteudo="${esc(x.post.id)}">${icone('check')}Post #${esc(x.post.numero)}</button>`
+            : `<button class="btn btn-verde btn-p" data-dt="criar" data-k="${esc(x.k)}" data-dia="${x.dia}" data-cli="${esc(x.cliente.id)}">${icone('mais')}Criar post</button>
+               <button class="dt-menos" data-dt="feito" data-k="${esc(x.k)}" data-ano="${x.ano}" data-cli="${esc(x.cliente.id)}" title="Já tenho post (fora da ANYA ou com outro nome)">Já tenho</button>
+               <button class="dt-menos" data-dt="ocultar" data-k="${esc(x.k)}" data-cli="${esc(x.cliente.id)}" title="Esta data não combina com este cliente">Não combina</button>`}
+        </div>`).join('')}</div>
+      </div>
+    </div>`;
+  }).join('');
+  return `<section id="datas-inicio" class="dt-inicio entra" style="--i:4" aria-labelledby="t-datas">
+    <div class="bloco-tit"><h2 id="t-datas">${icone('festa')}Datas que vêm aí</h2><span class="dt-sub">Só as que combinam com cada cliente</span></div>
+    <div class="card dt-lista">${itens}</div>
+  </section>`;
+}
+
+// aba "Datas" no cliente
+function abaDatas(){
+  const c = state.cli?.cliente; if (!c) return '';
+  if (!datasCli.carregado){ carregarDatas(); return `<div id="datas-aba"><p class="dt-vazio">Carregando datas…</p></div>`; }
+  const hoje = isoDia(new Date());
+  const todas = datasDoCliente(c, hoje, somarDias(hoje, 365)).map(d => ({ ...d, post:postDaData(d) }));
+  const vis = todas.filter(d => !d.oculta), esc_ = todas.filter(d => d.oculta);
+  const nichos = nichosDoCliente(c), detect = nichosDetectados(c);
+  const linha = d => `<div class="dt-linha ${d.oculta ? 'oculta' : ''}">
+      <span class="dt-data">${dataCurtaDt(d.dia)}${d.mes ? '<small>mês todo</small>' : ''}</span>
+      <span class="dt-txt"><b>${esc(d.nome)}</b><small>${esc(d.dica || '')}</small></span>
+      <span class="dt-acoes">${d.oculta ? `<button class="dt-menos" data-dt="mostrar" data-k="${esc(d.k)}" data-cli="${esc(c.id)}">Voltar a mostrar</button>`
+        : d.post ? `<button class="dt-ok" data-conteudo="${esc(d.post.id)}">${icone('check')}Post #${esc(d.post.numero)}</button>`
+        : d.feito ? `<span class="dt-ok">${icone('check')}Já tem post</span>`
+        : `<button class="btn btn-claro btn-p" data-dt="criar" data-k="${esc(d.k)}" data-dia="${d.dia}" data-cli="${esc(c.id)}">${icone('mais')}Criar post</button>
+           ${d.extra ? `<button class="dt-menos" data-dt="apagar-extra" data-id="${esc(d.idExtra)}">Apagar</button>` : `<button class="dt-menos" data-dt="ocultar" data-k="${esc(d.k)}" data-cli="${esc(c.id)}">Não combina</button>`}`}</span>
+    </div>`;
+  return `<div id="datas-aba" class="dt-aba entra">
+    ${datasCli.semTabela && !MODO_DEMO ? `<div class="aviso">As datas já aparecem, mas para guardar escolhas ("não combina", datas especiais) falta rodar o arquivo <b>anya-datas.sql</b> no Supabase.</div>` : ''}
+    <div class="card dt-tipos">
+      <h3>Tipo de negócio</h3>
+      <p>A ANYA escolhe as datas por aqui. ${clienteEUA(c) ? 'Cliente nos EUA: usando as datas de lá.' : ''} Toque para ligar ou desligar.</p>
+      <div class="dt-chips">${Object.entries(NICHOS).map(([k, n]) => `<button class="chip ${nichos.includes(k) ? 'ativo' : ''}" data-dt="nicho" data-n="${k}" data-cli="${esc(c.id)}" data-on="${nichos.includes(k) ? 1 : 0}" data-auto="${detect.includes(k) ? 1 : 0}">${esc(n.nome)}</button>`).join('')}</div>
+    </div>
+    <div class="card dt-extra">
+      <h3>Data especial deste cliente</h3>
+      <p>Aniversário da empresa, da cidade, inauguração… Repete todo ano.</p>
+      <div class="dt-extra-campos"><input id="dt-ex-nome" maxlength="80" placeholder="Ex.: Aniversário do Acqua Park"><input id="dt-ex-dia" type="date"><button class="btn btn-verde" data-dt="add-extra" data-cli="${esc(c.id)}">${icone('mais')}Adicionar</button></div>
+    </div>
+    <div class="card dt-ano"><h3>Próximos 12 meses</h3>${vis.map(linha).join('') || '<p class="dt-vazio">Nenhuma data para este tipo de negócio. Ligue um tipo acima.</p>'}</div>
+    ${esc_.length ? `<details class="card dt-escondidas"><summary>Escondidas (${esc_.length})</summary>${esc_.map(linha).join('')}</details>` : ''}
+  </div>`;
+}
+window.ABAS_EXTRA = Object.assign(window.ABAS_EXTRA || {}, { datas:abaDatas });
+if (!ABAS.some(a => a[0] === 'datas')) ABAS.splice(ABAS.findIndex(a => a[0] === 'conteudos') + 1, 0, ['datas', 'Datas']);
+
+// Início
+const _paginaInicioDatas = paginaInicio;
+paginaInicio = function(){
+  const h = _paginaInicioDatas();
+  if (!datasCli.carregado) setTimeout(carregarDatas, 0);
+  return h.replace('<div class="grade-inicio">', htmlDatasInicio() + '<div class="grade-inicio">');
+};
+// Conteúdos (semana e mês): etiqueta da data no dia
+function datasNoPeriodo(de, ate){
+  if (!datasCli.carregado){ setTimeout(carregarDatas, 0); return []; }
+  const f = typeof cont !== 'undefined' ? cont.cliente : 'todos';
+  const cls = (state.base?.clientes || []).filter(c => c.status !== 'finalizado' && (f === 'todos' || !f || c.id === f));
+  return cls.flatMap(c => datasDoCliente(c, de, ate)).filter(d => !d.oculta && !d.mes);
+}
+function etiquetasDia(lista, d){
+  const ds = lista.filter(x => x.dia === d); if (!ds.length) return '';
+  const nomes = [...new Set(ds.map(x => x.nome.split(' (')[0]))];
+  return `<span class="dt-tag" title="${esc(ds.map(x => `${x.nome}: ${x.cliente.nome}`).join('\n'))}">${icone('festa')}${esc(nomes[0])}${nomes.length > 1 ? ` +${nomes.length - 1}` : ''}</span>`;
+}
+const _visaoSemanaDatas = visaoSemana;
+visaoSemana = function(){
+  let h = _visaoSemanaDatas();
+  const ini = inicioSemana(cont.ref), lista = datasNoPeriodo(ini, somarDias(ini, 6));
+  for (let i = 0; i < 7; i++){ const d = somarDias(ini, i), t = etiquetasDia(lista, d); if (t) h = h.replace(`<div class="sem-lista" data-soltar-dia="${d}">`, t + `<div class="sem-lista" data-soltar-dia="${d}">`); }
+  return h;
+};
+const _visaoMesDatas = visaoMes;
+visaoMes = function(){
+  let h = _visaoMesDatas();
+  const ini = inicioSemana(inicioMes(cont.ref)), lista = datasNoPeriodo(ini, somarDias(ini, 41));
+  for (let i = 0; i < 42; i++){
+    const d = somarDias(ini, i), t = etiquetasDia(lista, d); if (!t) continue;
+    h = h.replace(new RegExp(`(data-dia="${d}"[^>]*>\\s*<span class="mes-n">\\d+</span>)`), `$1${t}`);
+  }
+  return h;
+};
+
+// ações
+async function regraDatas(obj){
+  if (datasCli.semTabela && !MODO_DEMO){ avisar('Falta rodar o arquivo anya-datas.sql no Supabase para guardar essa escolha.'); return null; }
+  const novo = await api.insert('datas_cliente', obj);
+  datasCli.regras.push(novo); return novo;
+}
+async function tirarRegras(filtro){
+  const alvo = datasCli.regras.filter(filtro);
+  for (const r of alvo){ await api.remove('datas_cliente', r.id).catch(() => {}); }
+  datasCli.regras = datasCli.regras.filter(r => !alvo.includes(r));
+}
+function criarPostDaData(k, dia, cliId){
+  const c = clientePorId(cliId); if (!c) return;
+  const d = datasDoCliente(c, somarDias(dia, -1), somarDias(dia, 1)).find(x => x.k === k) || { k, nome:'Data comemorativa', dica:'' };
+  const pub = d.mes ? (diffDias(dia) < 0 ? isoDia(new Date()) : dia) : dia;
+  abrirGaveta({ titulo:d.nome.split(' (')[0], cliente_id:cliId, formato:'Post', status:'ideia', data_publicacao:pub, prazo:somarDias(pub, -3) < isoDia(new Date()) ? isoDia(new Date()) : somarDias(pub, -3),
+    observacao_agencia:`${d.dica || ''} [data:${k}]`.trim() }, true);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-dt]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const ac = b.dataset.dt, cli = b.dataset.cli;
+  try {
+    if (ac === 'criar'){ criarPostDaData(b.dataset.k, b.dataset.dia, cli); return; }
+    b.disabled = true;
+    if (ac === 'feito'){ if (await regraDatas({ cliente_id:cli, acao:'feito', chave:b.dataset.k, ano:Number(b.dataset.ano) })) avisar('Marcado. Essa data sai da lista deste ano.'); }
+    else if (ac === 'ocultar'){ if (await regraDatas({ cliente_id:cli, acao:'ocultar', chave:b.dataset.k })) avisar('Pronto. Essa data não aparece mais para este cliente.'); }
+    else if (ac === 'mostrar'){ await tirarRegras(r => r.cliente_id === cli && r.acao === 'ocultar' && r.chave === b.dataset.k); avisar('A data voltou para a lista.'); }
+    else if (ac === 'nicho'){
+      const n = b.dataset.n, on = b.dataset.on === '1', auto = b.dataset.auto === '1';
+      await tirarRegras(r => r.cliente_id === cli && (r.acao === 'nicho_add' || r.acao === 'nicho_del') && r.chave === n);
+      if (on && auto) await regraDatas({ cliente_id:cli, acao:'nicho_del', chave:n });
+      if (!on && !auto) await regraDatas({ cliente_id:cli, acao:'nicho_add', chave:n });
+    }
+    else if (ac === 'add-extra'){
+      const nome = document.getElementById('dt-ex-nome')?.value.trim(), dia = document.getElementById('dt-ex-dia')?.value;
+      if (!nome || !dia){ avisar('Escreva o nome e escolha a data.'); b.disabled = false; return; }
+      if (await regraDatas({ cliente_id:cli, acao:'extra', titulo:nome, dia:dia.slice(5) })) avisar('Data especial adicionada. Ela se repete todo ano.');
+    }
+    else if (ac === 'apagar-extra'){ const id = b.dataset.id; await tirarRegras(r => r.id === id || (r.acao === 'feito' && r.chave === 'extra_' + id)); avisar('Data apagada.'); }
+  } catch (err){ avisar(typeof msgErro === 'function' ? msgErro(err) : 'Não deu certo. Tente de novo.'); }
+  redesenharDatas();
+}, true);
+// depois de salvar um post, atualiza as datas
+document.addEventListener('submit', e => { if (e.target.id === 'form-conteudo') setTimeout(carregarDatas, 2500); });
 
 iniciar();
 </script>
