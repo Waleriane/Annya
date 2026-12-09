@@ -704,6 +704,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .bx-botao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;min-height:48px;font-size:15px}
 .bx-botao .i{width:19px;height:19px}
 .bx-dica{margin:6px 0 0;font-size:12.5px;color:var(--texto-2,#6b7673);text-align:center}
+
+.ct-msg-login{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF6E5;color:#7A4B00;font-size:13.5px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -946,6 +948,7 @@ async function iniciar(){
   if (VEIO_RECUPERAR && session){ state.user = session.user; state.tela = 'nova-senha'; render(); }
   else await aoSessao(session);
   sb.auth.onAuthStateChange((ev, s) => {
+    if (window._trocandoConta) return;
     if (ev === 'PASSWORD_RECOVERY'){ state.user = s?.user || null; state.tela = 'nova-senha'; render(); return; }
     if (state.tela === 'nova-senha') return;
     if ((s?.user?.id || null) !== (state.user?.id || null)) aoSessao(s);
@@ -2388,7 +2391,7 @@ function guardarConta(sess, info){
   if (!sess?.user || MODO_DEMO) return;
   const l = lerContas(); const i = l.findIndex(c => c.id === sess.user.id);
   const base = i >= 0 ? l[i] : { id:sess.user.id };
-  const nova = { ...base, ...(info || {}), email:sess.user.email, access_token:sess.access_token, refresh_token:sess.refresh_token, usado_em:Date.now() };
+  const nova = { ...base, ...(info || {}), expirou:false, email:sess.user.email, access_token:sess.access_token, refresh_token:sess.refresh_token, usado_em:Date.now() };
   if (!nova.tipo) return;                         // só guarda quando já sabemos se é agência ou cliente
   if (i >= 0) l[i] = nova; else l.unshift(nova);
   gravarContas(l);
@@ -2402,7 +2405,7 @@ if (!MODO_DEMO && typeof sb !== 'undefined' && sb){
   // quando o app sabe quem é a pessoa (agência ou cliente), registra a conta
   (function registrar(){
     const info = infoContaAtual();
-    if (info) sb.auth.getSession().then(({ data }) => guardarConta(data.session, info));
+    if (info){ try { sessionStorage.removeItem('anya-conta-msg'); } catch {} sb.auth.getSession().then(({ data }) => guardarConta(data.session, info)); }
     setTimeout(registrar, info ? 60000 : 2500);
   })();
 }
@@ -2410,23 +2413,42 @@ async function trocarParaConta(id){
   const alvo = lerContas().find(c => c.id === id); if (!alvo) return;
   const { data } = await sb.auth.getSession();
   if (data.session?.user?.id === id){ fecharContas(); return; }
+  if (alvo.expirou && !data.session){
+    // na tela de entrar: essa conta precisa da senha uma vez
+    const em = document.querySelector('#app input[type=email]'), se = document.querySelector('#app input[type=password]');
+    if (em){ em.value = alvo.email || ''; (se || em).focus(); return; }
+  }
   if (data.session) guardarConta(data.session, infoContaAtual());
+  window._trocandoConta = true;
   mostrarContas('Entrando como ' + (alvo.nome || alvo.email) + '…');
-  const { data:nova, error } = await sb.auth.setSession({ access_token:alvo.access_token, refresh_token:alvo.refresh_token });
-  if (error || !nova?.session){
+  const destino = alvo.tipo === 'cliente' ? urlDoPortal() : urlAgencia();
+  let nova = null, error = null;
+  try { ({ data:nova, error } = await sb.auth.setSession({ access_token:alvo.access_token, refresh_token:alvo.refresh_token })); }
+  catch (e){ error = e; }
+  if (error || !nova?.session || nova.session.user?.id !== id){
+    // o acesso salvo dessa conta venceu: abre a tela de entrar já com o e-mail dela
+    // (a conta atual continua salva na lista e volta com 1 toque)
     const l = lerContas(); const c = l.find(x => x.id === id); if (c) c.expirou = true; gravarContas(l);
-    try { sessionStorage.setItem('anya-email-login', alvo.email || ''); } catch {}
-    if (data.session) await sb.auth.setSession({ access_token:data.session.access_token, refresh_token:data.session.refresh_token }).catch(() => {});
-    mostrarContas(`O acesso de ${alvo.email} expirou. Toque em “Adicionar outra conta” e entre com a senha dessa conta.`);
+    try {
+      sessionStorage.setItem('anya-email-login', alvo.email || '');
+      sessionStorage.setItem('anya-conta-msg', `Digite a senha de ${alvo.email} só esta vez. Depois a troca volta a ser com 1 toque.`);
+    } catch {}
+    limparSessaoLocal();
+    location.replace(destino);
     return;
   }
   guardarConta(nova.session, { tipo:alvo.tipo, nome:alvo.nome, onde:alvo.onde, cor:alvo.cor, expirou:false });
-  location.replace(alvo.tipo === 'cliente' ? urlDoPortal() : urlAgencia());
+  location.replace(destino);
+}
+function limparSessaoLocal(){
+  try { sb.auth.stopAutoRefresh && sb.auth.stopAutoRefresh(); } catch {}
+  try { Object.keys(localStorage).filter(k => /^sb-.+-auth-token(-code-verifier)?$/.test(k)).forEach(k => localStorage.removeItem(k)); } catch {}
 }
 async function adicionarConta(){
   const { data } = await sb.auth.getSession();
   if (data.session) guardarConta(data.session, infoContaAtual());
-  await sb.auth.signOut({ scope:'local' });   // só sai deste aparelho: a conta continua salva para voltar depois
+  window._trocandoConta = true;
+  limparSessaoLocal();   // só esquece neste aparelho, sem encerrar a sessão: a conta continua salva para voltar depois
   location.replace(location.href.split('#')[0].split('?')[0]);
 }
 async function esquecerConta(id){
@@ -2479,8 +2501,9 @@ sair = async function(){
 // na tela de entrar: atalhos para as contas salvas
 function caixaContasSalvas(){
   if (MODO_DEMO) return '';
-  const l = lerContas(); if (!l.length) return '';
-  return `<div class="ct-login"><b>Entrar com uma conta salva</b>${l.map(c => `<button type="button" class="ct-entrar mini" data-ct="entrar" data-id="${esc(c.id)}"><span class="ct-av" style="--cor:${esc(c.cor || '#0F766E')}">${esc(String(c.nome || c.email || '?').trim().slice(0, 1).toUpperCase())}</span><span class="ct-txt"><b>${esc(c.nome || c.email)}</b><small>${esc(c.onde || '')} · ${c.tipo === 'cliente' ? 'portal' : 'agência'}</small></span></button>`).join('')}<span class="ct-ou">ou entre com e-mail e senha</span></div>`;
+  const l = lerContas(); let msg = ''; try { msg = sessionStorage.getItem('anya-conta-msg') || ''; } catch {}
+  if (!l.length && !msg) return '';
+  return `${msg ? `<p class="ct-msg ct-msg-login">${esc(msg)}</p>` : ''}<div class="ct-login"><b>Entrar com uma conta salva</b>${l.map(c => `<button type="button" class="ct-entrar mini" data-ct="entrar" data-id="${esc(c.id)}"><span class="ct-av" style="--cor:${esc(c.cor || '#0F766E')}">${esc(String(c.nome || c.email || '?').trim().slice(0, 1).toUpperCase())}</span><span class="ct-txt"><b>${esc(c.nome || c.email)}</b><small>${esc(c.onde || '')} · ${c.tipo === 'cliente' ? 'portal' : 'agência'}</small></span></button>`).join('')}<span class="ct-ou">ou entre com e-mail e senha</span></div>`;
 }
 
 const _telaLoginContas = telaLogin;
