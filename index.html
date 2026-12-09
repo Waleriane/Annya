@@ -2123,6 +2123,17 @@ div.av-num{cursor:default}
   .av-acoes{width:100%;justify-content:flex-start;padding-left:68px}
   .av-pes .av-acoes{padding-left:52px}
 }
+
+.cli-tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+.cli-tipos a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;border:1px solid var(--linha,#e4e9e7);background:#fff;color:inherit;text-decoration:none;transition:background .2s,border-color .2s}
+.cli-tipos a .i{width:22px;height:22px;flex:none;color:var(--texto-2,#6b7673)}
+.cli-tipos a span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cli-tipos a b{font-size:15px;font-weight:600}
+.cli-tipos a small{font-size:12.5px;color:var(--texto-2,#6b7673)}
+.cli-tipos a:hover{border-color:#9FCFC7}
+.cli-tipos a.ativo{background:#E6F4F1;border-color:#0F766E}
+.cli-tipos a.ativo .i{color:#0F766E}
+@media (max-width:640px){.cli-tipos a{padding:10px 12px;gap:8px}.cli-tipos a .i{width:18px;height:18px}.cli-tipos a b{font-size:14px}}
 </style>
 </head>
 <body>
@@ -10168,7 +10179,7 @@ document.addEventListener('submit', e => { if (e.target.id === 'form-conteudo') 
    ===================================================================== */
 Object.assign(ICONES, { avulso:'<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M10 12h4"/>' });
 ['Convite','Cartão','Banner'].forEach(f => { if (!FORMATOS.includes(f)) FORMATOS.push(f); });
-if (!MENU.some(m => m[0] === 'avulsos')) MENU.splice(MENU.findIndex(m => m[0] === 'clientes') + 1, 0, ['avulsos', 'Avulsos', 'avulso']);
+const emAvulsos = () => state.rota?.pagina === 'clientes' && state.rota?.id === 'avulsos';
 const av = { aba:'pedidos', filtro:'abertos', conts:[], pags:[], carregado:false, carregando:false, semColuna:false };
 const TIPOS_AV = [['Post','Arte ou post'],['Reels','Vídeo ou reels'],['Convite','Convite'],['Cartão','Cartão'],['Banner','Banner'],['Vídeo','Outro vídeo']];
 const CORES_AV = ['#0F766E','#B45309','#BE185D','#1D4ED8','#7C3AED','#4D7C0F','#C2410C','#0E7490'];
@@ -10198,7 +10209,7 @@ async function carregarAvulsos(){
   av.carregado = true; av.carregando = false;
   redesenharAvulsos();
 }
-function redesenharAvulsos(){ const el = document.getElementById('av-corpo'); if (el) el.innerHTML = corpoAvulsos(); posicionarIndicadores?.(document.querySelector('.pagina')); }
+function redesenharAvulsos(){ const el = document.getElementById('av-corpo'); if (el) el.innerHTML = corpoAvulsos(); const tp = document.querySelector('.cli-tipos'); if (tp && typeof abasTipoCliente === 'function') tp.outerHTML = abasTipoCliente('avulsos'); posicionarIndicadores?.(document.querySelector('.pagina')); }
 
 function paginaAvulsos(){
   setTimeout(carregarAvulsos, 0);
@@ -10308,7 +10319,7 @@ async function pagamentosPedido(k, c, valor, sinal, venc){
   return out;
 }
 document.addEventListener('submit', async e => {
-  if (e.target.id === 'form-conteudo'){ setTimeout(() => { if (state.rota?.pagina === 'avulsos') carregarAvulsos(); }, 2500); return; }
+  if (e.target.id === 'form-conteudo'){ setTimeout(() => { if (emAvulsos()) carregarAvulsos(); }, 2500); return; }
   if (e.target.id !== 'form-avulso' && e.target.id !== 'form-av-valor') return;
   e.preventDefault(); e.stopImmediatePropagation();
   const f = e.target, d = Object.fromEntries(new FormData(f)), b = f.querySelector('[type=submit]');
@@ -10336,7 +10347,7 @@ document.addEventListener('submit', async e => {
     av.conts.unshift(k); av.pags.push(...pags);
     fecharModal(); avisar('Pedido criado. Toque nele para colocar a arte e mandar para aprovar.');
     av.aba = 'pedidos'; av.filtro = 'abertos';
-    if (state.rota?.pagina === 'avulsos') redesenharAvulsos(); else location.hash = '#/avulsos';
+    if (emAvulsos()) redesenharAvulsos(); else location.hash = '#/clientes/avulsos';
     atualizarBase?.();
   } catch (err){ avisar(err?.message && !/fetch|network/i.test(err.message) ? err.message : msgErro(err)); b.disabled = false; b.textContent = rot; }
 }, true);
@@ -10380,14 +10391,31 @@ document.addEventListener('click', async e => {
   }
 }, true);
 
-window.PAGINAS_EXTRA = Object.assign(window.PAGINAS_EXTRA || {}, { avulsos:paginaAvulsos });
+window.PAGINAS_EXTRA = Object.assign(window.PAGINAS_EXTRA || {}, { avulsos:() => { setTimeout(() => location.replace('#/clientes/avulsos'), 0); return ''; } });
 const _acharConteudoAv = acharConteudo;
 acharConteudo = id => _acharConteudoAv(id) || av.conts.find(k => k.id === id) || (typeof datasCli !== 'undefined' ? datasCli.perto.find(k => k.id === id) : null) || null;
 
 // clientes fixos sem os avulsos
 const _soFixos = fn => function(...a){ const b = state.base; if (!b?.clientes) return fn.apply(this, a); const todos = b.clientes; b.clientes = todos.filter(c => !c.avulso); try { return fn.apply(this, a); } finally { b.clientes = todos; } };
 htmlCardsClientes = _soFixos(htmlCardsClientes);
-paginaClientes = _soFixos(paginaClientes);
+const _paginaClientesFixos = _soFixos(paginaClientes);
+function abasTipoCliente(qual){
+  const nf = (state.base?.clientes || []).filter(c => !c.avulso && c.status !== 'finalizado').length, na = clientesAvulsos().length;
+  return `<div class="cli-tipos entra" style="--i:1" role="tablist" aria-label="Tipo de cliente">
+    <a href="#/clientes" class="${qual === 'fixos' ? 'ativo' : ''}" role="tab" aria-selected="${qual === 'fixos'}">${icone('clientes')}<span><b>Clientes fixos</b><small>${nf} com contrato</small></span></a>
+    <a href="#/clientes/avulsos" class="${qual === 'avulsos' ? 'ativo' : ''}" role="tab" aria-selected="${qual === 'avulsos'}">${icone('avulso')}<span><b>Avulsos</b><small>${na} ${na === 1 ? 'pessoa' : 'pessoas'} de vez em quando</small></span></a>
+  </div>`;
+}
+paginaClientes = function(){
+  if (!emAvulsos()) return _paginaClientesFixos().replace('<div class="grade-clientes"', abasTipoCliente('fixos') + '<div class="grade-clientes"');
+  setTimeout(carregarAvulsos, 0);
+  return `<div class="cab-pagina">
+      <div class="entra"><h1>Clientes</h1><p class="sub">Pedidos de quem vem de vez em quando: o que pediu, prazo, aprovação e pagamento.</p></div>
+      <div class="cab-acoes entra" style="--i:1"><button class="btn btn-verde" data-av="novo">${icone('mais')}Novo pedido</button></div>
+    </div>
+    ${abasTipoCliente('avulsos')}
+    <div id="av-corpo">${corpoAvulsos()}</div>`;
+};
 const _inicioAv = paginaInicio;
 paginaInicio = function(){
   const h = _inicioAv(), n = (state.base?.clientes || []).filter(c => c.status === 'ativo' && !c.avulso).length;
