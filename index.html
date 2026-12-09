@@ -2212,6 +2212,8 @@ div.av-num{cursor:default}
   .in-kpi b{font-size:24px}
   .in-card,.in-semana{border-radius:18px;padding:14px}
 }
+
+.lkeq{margin-top:12px}
 </style>
 </head>
 <body>
@@ -10601,6 +10603,65 @@ document.addEventListener('click', e => {
   if (b.dataset.acao === 'in-mais'){ state.inicioTudo = !state.inicioTudo; const m = document.getElementById('main'); if (m && state.rota?.pagina === 'inicio') m.querySelector('.pagina').innerHTML = paginaInicio(); return; }
   if (b.dataset.acao === 'in-foco'){ document.getElementById('atencao')?.scrollIntoView({ behavior:'smooth', block:'start' }); return; }
   if (b.dataset.dtv){ abrirModal(`<div class="modal dt-modal" role="dialog" aria-modal="true"><div class="dt-modal-cab"><button class="btn-icone" data-acao="fechar-modal" aria-label="Fechar">${icone('x')}</button></div>${htmlDatasInicio(b.dataset.dtv).replace('id="datas-inicio"', `id="datas-modal" data-f="${esc(b.dataset.dtv)}"`)}</div>`); }
+}, true);
+
+/* =====================================================================
+   LINK PARA A EQUIPE / COLABORADORES (ver, baixar, comentar, aprovar)
+   ===================================================================== */
+function urlLinkEquipe(k){
+  if (!k.link_equipe) return '';
+  const bonito = linkBonito('equipe', k.link_equipe, clientePorId(k.cliente_id)?.nome);
+  if (bonito) return bonito;
+  let u; try { u = new URL(CONFIG.PORTAL_URL, location.href); } catch { return ''; }
+  u.search = ''; u.hash = ''; u.searchParams.set('equipe', k.link_equipe);
+  return u.href;
+}
+const temMidiaEq = k => !!(k.midia_path || k.midia_url || slidesDe(k).length);
+function linkEquipeHTML(k){
+  if (!k?.id) return '';
+  if (!temMidiaEq(k)) return `<p class="lkag-dica">Depois de colocar a arte ou o vídeo e salvar, aparece aqui um link para mandar aos colaboradores.</p>`;
+  return `<div class="lkag lkeq" id="lkeq-${esc(k.id)}">
+    <div class="lkag-cab">${icone('link')}<div><b>Link para os colaboradores</b><small>Quem tem conta ou não: vê, baixa, comenta e aprova pela equipe.</small></div></div>
+    <div class="lkag-botoes">
+      <button type="button" class="btn btn-claro" data-lkeq="copiar" data-id="${esc(k.id)}">${icone('copiar')}Copiar link</button>
+      <button type="button" class="btn btn-claro lkag-zap" data-lkeq="whatsapp" data-id="${esc(k.id)}">${icone('whatsapp')}WhatsApp</button>
+      ${k.link_equipe ? `<button type="button" class="link lkag-novo" data-lkeq="novo" data-id="${esc(k.id)}" title="O link antigo para de funcionar">Gerar outro link</button>` : ''}
+    </div>
+    <p class="lkag-dica">O link mostra o que está salvo. Trocou o arquivo? Salve antes de mandar.</p>
+  </div>`;
+}
+const _caixaEquipeLk = window.caixaEquipe;
+if (_caixaEquipeLk) window.caixaEquipe = k => _caixaEquipeLk(k).replace(/<\/section>$/, linkEquipeHTML(k) + '</section>');
+async function garantirLinkEquipe(k, novo){
+  if (k.link_equipe && !novo) return k.link_equipe;
+  const token = crypto.randomUUID();
+  const r = await api.update('conteudos', k.id, { link_equipe:token });
+  k.link_equipe = (r && r.link_equipe) || token;
+  [state.edit?.k, ...(state.cli?.conteudos || []), ...(state.base?.conteudos || [])].forEach(x => { if (x && x.id === k.id) x.link_equipe = k.link_equipe; });
+  const box = document.getElementById('lkeq-' + k.id); if (box) box.outerHTML = linkEquipeHTML(k);
+  return k.link_equipe;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-lkeq]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const k = conteudoParaLink(b.dataset.id) || acharConteudo(b.dataset.id); if (!k) return;
+  try {
+    if (b.dataset.lkeq === 'novo'){
+      if (!confirm('Gerar um link novo? Quem tiver o link antigo não consegue mais abrir.')) return;
+      await garantirLinkEquipe(k, true); avisar('Link novo gerado. Copie e mande de novo.'); return;
+    }
+    b.disabled = true;
+    await garantirLinkEquipe(k);
+    const url = urlLinkEquipe(k);
+    if (b.dataset.lkeq === 'copiar') avisar(await copiarTexto(url) ? 'Link copiado. É só colar na conversa com o colaborador.' : url);
+    if (b.dataset.lkeq === 'whatsapp'){
+      const c = clientePorId(k.cliente_id);
+      const txt = `Oi! Dá uma olhada no conteúdo "${k.titulo}"${c ? ` (${c.nome})` : ''}. Pelo link você vê, baixa, comenta e aprova:\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+    }
+  } catch (err){
+    avisar(/link_equipe/.test(err?.message || '') ? 'Falta rodar o arquivo anya-link-equipe.sql no Supabase.' : msgErro(err));
+  } finally { b.disabled = false; }
 }, true);
 
 iniciar();

@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/aprovar/:cliente/:codigo", "destination": "/anya-portal.html" },
-    { "source": "/conteudos/:cliente/:codigo", "destination": "/anya-portal.html" }
+    { "source": "/conteudos/:cliente/:codigo", "destination": "/anya-portal.html" },
+    { "source": "/equipe/:cliente/:codigo", "destination": "/anya-portal.html" }
   ]
 }

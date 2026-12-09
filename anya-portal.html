@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<script>/* link bonito (/aprovar/cliente/codigo) → endereço normal do portal */(function(){var m=location.pathname.match(/\/(aprovar|conteudos)\/[^\/]+\/([A-Za-z0-9_-]{22})\/?$/);if(!m)return;try{var s=atob(m[2].replace(/-/g,'+').replace(/_/g,'/')+'=='),h='';for(var i=0;i<s.length;i++)h+=('0'+s.charCodeAt(i).toString(16)).slice(-2);var id=h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);var q=new URLSearchParams(location.search);q.set(m[1]==='aprovar'?'aprovar':'pacote',id);history.replaceState(null,'','/anya-portal.html?'+q.toString()+location.hash)}catch(e){}})();</script>
+<script>/* link bonito (/aprovar/cliente/codigo) → endereço normal do portal */(function(){var m=location.pathname.match(/\/(aprovar|conteudos|equipe)\/[^\/]+\/([A-Za-z0-9_-]{22})\/?$/);if(!m)return;try{var s=atob(m[2].replace(/-/g,'+').replace(/_/g,'/')+'=='),h='';for(var i=0;i<s.length;i++)h+=('0'+s.charCodeAt(i).toString(16)).slice(-2);var id=h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);var q=new URLSearchParams(location.search);q.set(m[1]==='aprovar'?'aprovar':m[1]==='equipe'?'equipe':'pacote',id);history.replaceState(null,'','/anya-portal.html?'+q.toString()+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="app-portal.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="portal-192.png">
@@ -706,6 +706,15 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .bx-dica{margin:6px 0 0;font-size:12.5px;color:var(--texto-2,#6b7673);text-align:center}
 
 .ct-msg-login{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FFF6E5;color:#7A4B00;font-size:13.5px;line-height:1.45}
+
+/* link da equipe */
+.eqp-quem{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:14px;color:#0F5F57}
+.eqp-quem .i{width:16px;height:16px}
+.eqp-st{color:#0F766E;font-weight:600}
+.eqp-baixar{margin:4px 0 8px}
+.eqp-link{margin-top:10px;background:none;border:0;color:#0F766E;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0}
+#eq-coment input{width:100%;box-sizing:border-box;margin-bottom:8px;padding:10px 12px;border:1px solid var(--linha,#d8dedc);border-radius:12px;font:inherit;font-size:15px}
+#eq-form .lk-campo input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--linha,#d8dedc);border-radius:12px;font:inherit;font-size:15px;background:#fff}
 </style>
 </head>
 <body>
@@ -2600,6 +2609,133 @@ window.baixarLinkHTML = c => {
   if (lista.length < 2){ const u = c.midia || lista[0]?.url; lista = u ? [{ url:u, tipo:c.midia ? c.midia_tipo : (lista[0]?.tipo || 'imagem') }] : []; }
   const b = botaoBaixarHTML(lista, c.titulo);
   return b ? b + _bxDica : '';
+};
+
+/* =====================================================================
+   PÁGINA DO LINK DA EQUIPE (colaboradores: ver, baixar, comentar, aprovar)
+   ===================================================================== */
+const TOKEN_EQUIPE = new URLSearchParams(location.search).get('equipe');
+const eq = { dados:null, erro:'', modo:null, enviando:false, msgErro:'' };
+const eqNome = () => { try { return localStorage.getItem('anya-nome-equipe') || ''; } catch { return ''; } };
+async function eqChamar(corpo){
+  if (MODO_DEMO){
+    await new Promise(r => setTimeout(r, 300));
+    const k = demo.conteudos.find(x => x.id === 'k2') || demo.conteudos[0];
+    eq.demoConv = eq.demoConv || [{ texto:'Enviou para a equipe aprovar.', autor:'Waleriane', quando:new Date(Date.now() - 36e5).toISOString() }];
+    eq.demoSt = eq.demoSt || { status:'revisao_interna', aprovado:null, ajuste:null };
+    if (corpo.acao === 'comentar'){ const m = { texto:corpo.texto, autor_nome:(corpo.nome || 'Você') + ' (pelo link)', criado_em:new Date().toISOString() }; return { ok:true, comentario:m }; }
+    if (corpo.acao === 'decidir'){
+      if (corpo.aprovar) eq.demoSt = { status:'revisao_interna', aprovado:(corpo.nome || 'Você') + ' (pelo link)', ajuste:null };
+      else eq.demoSt = { status:'em_criacao', aprovado:null, ajuste:corpo.mensagem };
+      eq.demoConv.push({ texto:corpo.aprovar ? 'Aprovou pela equipe.' : 'Pediu ajuste: ' + corpo.mensagem, autor:(corpo.nome || 'Você') + ' (pelo link)', quando:new Date().toISOString() });
+      return { ok:true };
+    }
+    const sl = slidesDe(k);
+    return { ok:true, quem:null, agencia:{ nome:demo.org?.nome || 'Agência Demonstração', logo:null }, cliente:{ nome:demo.cliente?.nome || 'Cliente', cor:demo.cliente?.cor || '#0F766E' },
+      conteudo:{ id:k.id, numero:k.numero, titulo:k.titulo, formato:k.formato, status:eq.demoSt.status, legenda:k.legenda, texto:null, data_publicacao:k.data_publicacao, prazo:k.prazo,
+        midia:urlDe(k), midia_tipo:k.midia_tipo, slides:sl.map(s => ({ url:urlSlide(s), tipo:s.tipo || 'imagem' })), pode_decidir:true,
+        enviado_equipe_nome:'Waleriane', aprovado_equipe_nome:eq.demoSt.aprovado, aprovado_equipe_em:eq.demoSt.aprovado ? new Date().toISOString() : null, ajuste_equipe:eq.demoSt.ajuste },
+      conversa:eq.demoConv };
+  }
+  const { data, error } = await sb.functions.invoke('anya-link-equipe', { body:{ token:TOKEN_EQUIPE, ...corpo } });
+  if (error) throw new Error('Não consegui abrir agora. Confira a internet e tente de novo.');
+  if (data?.erro) throw new Error(data.erro);
+  return data;
+}
+async function eqCarregar(){
+  try { eq.dados = await eqChamar({ acao:'ver' }); eq.erro = ''; } catch (e){ eq.erro = e.message; }
+  eqRender();
+}
+const ST_EQ = { ideia:'Ideia', planejado:'Planejado', em_criacao:'Em criação', revisao_interna:'Revisão da equipe', aguardando_cliente:'Com o cliente', alteracao_solicitada:'Cliente pediu alteração', aprovado:'Aprovado pelo cliente', publicado:'Publicado' };
+function eqRender(){
+  const app = document.getElementById('app');
+  document.title = 'Conteúdo para a equipe';
+  if (!eq.dados && !eq.erro){ app.innerHTML = ESQ_LINK; return; }
+  if (eq.erro && !eq.dados){ app.innerHTML = `<div class="lk"><div class="lk-caixa entra"><h1>Não deu para abrir</h1><p class="lk-sub">${esc(eq.erro)}</p></div></div>`; return; }
+  const { agencia:ag, cliente:cli, conteudo:c, conversa, quem } = eq.dados;
+  const nome = eq.nomeTemp ?? eqNome();
+  const campoNome = quem ? `<p class="eqp-quem">${icone('check')}Você está como <b>${esc(quem.nome)}</b></p>`
+    : `<label class="lk-campo"><span>Seu nome</span><input id="eq-nome" maxlength="60" value="${esc(nome)}" placeholder="Ex.: Lucas (editor)" autocomplete="name"></label>`;
+  let decisao;
+  if (!c.pode_decidir){
+    decisao = `<div class="lk-estado espera">${icone('relogio')}<div><b>${esc(ST_EQ[c.status] || 'Já foi para o cliente')}</b><p>Este conteúdo já passou pela equipe. Se notar algo, deixe um comentário.</p></div></div>`;
+  } else if (c.aprovado_equipe_em && !eq.modo){
+    decisao = `<div class="lk-estado ok">${icone('check')}<div><b>Aprovado pela equipe</b><p>${esc(c.aprovado_equipe_nome || 'Equipe')} aprovou. Agora a agência envia para o cliente.</p></div></div>
+      <button type="button" class="link eqp-link" data-eqp="alterar">Viu algo? Pedir ajuste</button>`;
+  } else {
+    decisao = `${c.ajuste_equipe && !eq.modo ? `<div class="lk-estado alt">${icone('editar')}<div><b>Ajuste pedido</b><p>“${esc(c.ajuste_equipe)}”</p></div></div>` : ''}
+      <form class="lk-decidir" id="eq-form">
+        ${campoNome}
+        ${eq.modo === 'alterar' ? `<label class="lk-campo"><span>O que precisa ajustar?</span><textarea name="mensagem" rows="3" placeholder="Ex.: cortar os 2 primeiros segundos, legenda com erro na lâmina 3"></textarea></label>
+          <div class="lk-botoes"><button type="button" class="btn btn-claro" data-eqp="voltar">Voltar</button><button class="btn btn-alterar" type="submit" data-aprovar="0" ${eq.enviando ? 'disabled' : ''}>${icone('editar')}Enviar ajuste</button></div>`
+        : `<div class="lk-botoes"><button class="btn btn-verde" type="submit" data-aprovar="1" ${eq.enviando ? 'disabled' : ''}>${icone('check')}Aprovar</button><button type="button" class="btn btn-alterar" data-eqp="alterar">${icone('editar')}Pedir ajuste</button></div>`}
+        ${eq.msgErro ? `<p class="lk-erro">${esc(eq.msgErro)}</p>` : ''}
+      </form>`;
+  }
+  const lista = (c.slides || []).filter(s => s.url).length > 1 ? c.slides.filter(s => s.url) : (c.midia ? [{ url:c.midia, tipo:c.midia_tipo || 'imagem' }] : []);
+  const baixar = typeof botaoBaixarHTML === 'function' ? botaoBaixarHTML(lista, c.titulo) : '';
+  const quando = c.data_publicacao ? new Date(c.data_publicacao + 'T12:00').toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' }) : null;
+  app.innerHTML = `<div class="lk">
+    <header class="lk-topo">${ag.logo ? `<img class="lk-logo" src="${esc(ag.logo)}" alt="">` : `<span class="lk-logo-txt">${esc(iniciais(ag.nome))}</span>`}<div><b>${esc(ag.nome)}</b><small>Para a equipe</small></div></header>
+    <main class="lk-caixa entra">
+      <p class="lk-pre">${esc(cli.nome)} · #${esc(c.numero)} · <span class="eqp-st">${esc(ST_EQ[c.status] || '')}</span></p>
+      <h1>${esc(c.titulo)}</h1>
+      <p class="lk-sub">${esc(c.formato || 'Conteúdo')}${quando ? ` · publicação ${esc(quando)}` : ''}</p>
+      <div class="lk-midia">${lista.length ? lkMidia(c, cli.cor) : '<p class="lk-vazio">Ainda não tem arquivo neste conteúdo.</p>'}</div>
+      ${baixar ? `<div class="eqp-baixar">${baixar}</div>` : ''}
+      ${c.legenda ? `<section class="lk-bloco"><h2>Legenda</h2><p class="lk-legenda">${esc(c.legenda)}</p></section>` : ''}
+      ${c.texto ? `<section class="lk-bloco nota"><h2>Detalhes</h2><p>${esc(c.texto)}</p></section>` : ''}
+      <section class="lk-bloco"><h2>Aprovação da equipe</h2>${decisao}</section>
+      <section class="lk-bloco"><h2>Conversa da equipe</h2>
+        <div class="lk-conversa">${conversa.length ? conversa.map(m => `<div class="lk-msg ag"><b>${esc(m.autor || 'Equipe')}</b>${m.texto ? `<p>${esc(m.texto)}</p>` : ''}<small>${new Date(m.quando).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })}</small></div>`).join('') : '<p class="lk-vazio">Nenhum comentário ainda.</p>'}</div>
+        <form class="lk-coment" id="eq-coment">${!quem && (!c.pode_decidir || (c.aprovado_equipe_em && !eq.modo)) ? `<input id="eq-nome2" maxlength="60" value="${esc(nome)}" placeholder="Seu nome">` : ''}<textarea name="texto" rows="2" required placeholder="Comentário para a equipe (o cliente não vê)"></textarea><button class="btn btn-claro" type="submit">${icone('mensagens')}Enviar</button></form>
+      </section>
+    </main>
+    <p class="lk-rodape">Página só para a equipe. O cliente não vê os comentários daqui.</p>
+  </div>`;
+  requestAnimationFrame(() => document.querySelectorAll('.car').forEach(x => atualizarCar?.(x)));
+}
+function eqLerNome(){
+  if (eq.dados?.quem) return eq.dados.quem.nome;
+  const v = (document.getElementById('eq-nome')?.value || document.getElementById('eq-nome2')?.value || eq.nomeTemp || eqNome() || '').trim();
+  if (v){ eq.nomeTemp = v; try { localStorage.setItem('anya-nome-equipe', v); } catch {} }
+  return v;
+}
+document.addEventListener('input', e => { if (e.target.id === 'eq-nome' || e.target.id === 'eq-nome2') eq.nomeTemp = e.target.value; });
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-eqp]'); if (!b || !TOKEN_EQUIPE) return;
+  e.preventDefault(); eqLerNome();
+  if (b.dataset.eqp === 'alterar'){ eq.modo = 'alterar'; eq.msgErro = ''; eqRender(); document.querySelector('#eq-form textarea')?.focus(); }
+  if (b.dataset.eqp === 'voltar'){ eq.modo = null; eq.msgErro = ''; eqRender(); }
+});
+document.addEventListener('submit', async e => {
+  if (!TOKEN_EQUIPE) return;
+  if (e.target.id === 'eq-form'){
+    e.preventDefault();
+    const aprovar = (e.submitter?.dataset.aprovar ?? (eq.modo === 'alterar' ? '0' : '1')) === '1';
+    const nome = eqLerNome();
+    if (!eq.dados.quem && nome.length < 2){ eq.msgErro = 'Escreva seu nome antes.'; eqRender(); document.getElementById('eq-nome')?.focus(); return; }
+    const mensagem = e.target.mensagem?.value.trim() || '';
+    if (!aprovar && !mensagem){ eq.msgErro = 'Escreva o que precisa ajustar.'; eqRender(); return; }
+    eq.enviando = true; eq.msgErro = ''; eqRender();
+    try { await eqChamar({ acao:'decidir', aprovar, mensagem, nome }); eq.modo = null; eq.dados = await eqChamar({ acao:'ver' }).catch(() => eq.dados); }
+    catch (err){ eq.msgErro = err.message; }
+    eq.enviando = false; eqRender();
+  }
+  if (e.target.id === 'eq-coment'){
+    e.preventDefault();
+    const texto = e.target.texto.value.trim(); if (!texto) return;
+    const nome = eqLerNome();
+    if (!eq.dados.quem && nome.length < 2){ alert('Escreva seu nome antes de comentar.'); (document.getElementById('eq-nome') || document.getElementById('eq-nome2'))?.focus(); return; }
+    const bt = e.target.querySelector('button'); bt.disabled = true;
+    try { const r = await eqChamar({ acao:'comentar', nome, texto }); eq.dados.conversa.push({ texto, autor:r.comentario?.autor_nome || nome, quando:r.comentario?.criado_em || new Date().toISOString() }); eqRender(); }
+    catch (err){ alert(err.message); bt.disabled = false; }
+  }
+});
+const _iniciarEquipe = iniciar;
+iniciar = async function(){
+  if (TOKEN_EQUIPE){ eqRender(); eqCarregar(); return; }
+  return _iniciarEquipe();
 };
 
 iniciar();
