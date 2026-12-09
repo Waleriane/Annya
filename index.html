@@ -2087,6 +2087,42 @@ details.mais .campos{margin-top:16px}
   .dt-linha{flex-wrap:wrap}
   .dt-acoes{width:100%;justify-content:flex-start;padding-left:76px}
 }
+
+/* avulsos */
+.av-ind{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.av-num{display:flex;flex-direction:column;gap:4px;padding:14px 16px;text-align:left;font:inherit;border:1px solid var(--linha,#e4e9e7);cursor:pointer}
+div.av-num{cursor:default}
+.av-num span{font-size:13px;color:var(--texto-2,#6b7673)}
+.av-num b{font-size:22px;font-weight:600}
+.av-num.ambar b{color:#B45309}
+.av-num.verde b{color:#0F766E}
+.av-filtros{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+.av-filtros .chip span{opacity:.65;margin-left:2px}
+.av-filtros .chip.ativo{background:var(--verde,#0F766E);color:#fff;border-color:var(--verde,#0F766E)}
+.av-lista{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.av-ped,.av-pes{display:flex;align-items:center;gap:14px;padding:12px 14px;cursor:pointer}
+.av-pes{cursor:default}
+.av-th{flex:none;width:54px;height:54px;border-radius:10px;overflow:hidden}
+.av-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.av-info b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av-info small{font-size:13px;color:var(--texto-2,#6b7673)}
+.av-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:5px;font-size:12.5px;color:var(--texto-2,#6b7673)}
+.av-prazo.atrasado{color:#B42318;font-weight:600}
+.av-pg{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.av-pg .i{width:14px;height:14px}
+.av-pg.ambar{color:#B45309}.av-pg.verde{color:#0F766E}.av-pg.cinza{color:var(--texto-2,#6b7673);font-weight:500}
+.av-acoes{flex:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.av-vazio{color:var(--texto-2,#6b7673);font-size:14px}
+.tag-av{display:inline-block;margin:0 6px 0 8px;padding:1px 7px;border-radius:6px;background:#F3E8FF;color:#6B21A8;font-size:11px;font-weight:600;vertical-align:2px}
+.av-modal .formatos{display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:640px){
+  .av-ind{grid-template-columns:1fr 1fr}
+  .av-ind .av-num:last-child{grid-column:1/-1}
+  .av-num b{font-size:19px}
+  .av-ped,.av-pes{flex-wrap:wrap;align-items:flex-start}
+  .av-acoes{width:100%;justify-content:flex-start;padding-left:68px}
+  .av-pes .av-acoes{padding-left:52px}
+}
 </style>
 </head>
 <body>
@@ -9950,7 +9986,7 @@ function postDaData(d){
 // o que aparece no Início: datas que já entraram no prazo de preparo
 function datasChegando(){
   const hoje = isoDia(new Date()), ate = somarDias(hoje, 45);
-  const ativos = (state.base?.clientes || []).filter(c => c.status !== 'finalizado');
+  const ativos = (state.base?.clientes || []).filter(c => c.status !== 'finalizado' && !c.avulso);
   return ativos.flatMap(c => datasDoCliente(c, hoje, ate))
     .filter(d => !d.oculta && !d.feito && (diffDias(d.dia) <= (d.antes || 21) || d.mes))
     .filter(d => !d.mes || diffDias(d.dia) <= (d.antes || 21) || paraData(d.dia).getMonth() === new Date().getMonth())
@@ -10055,7 +10091,7 @@ paginaInicio = function(){
 function datasNoPeriodo(de, ate){
   if (!datasCli.carregado){ setTimeout(carregarDatas, 0); return []; }
   const f = typeof cont !== 'undefined' ? cont.cliente : 'todos';
-  const cls = (state.base?.clientes || []).filter(c => c.status !== 'finalizado' && (f === 'todos' || !f || c.id === f));
+  const cls = (state.base?.clientes || []).filter(c => c.status !== 'finalizado' && !c.avulso && (f === 'todos' || !f || c.id === f));
   return cls.flatMap(c => datasDoCliente(c, de, ate)).filter(d => !d.oculta && !d.mes);
 }
 function etiquetasDia(lista, d){
@@ -10126,6 +10162,243 @@ document.addEventListener('click', async e => {
 }, true);
 // depois de salvar um post, atualiza as datas
 document.addEventListener('submit', e => { if (e.target.id === 'form-conteudo') setTimeout(carregarDatas, 2500); });
+
+/* =====================================================================
+   SERVIÇOS AVULSOS (quem vem de vez em quando)
+   ===================================================================== */
+Object.assign(ICONES, { avulso:'<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/><path d="M10 12h4"/>' });
+['Convite','Cartão','Banner'].forEach(f => { if (!FORMATOS.includes(f)) FORMATOS.push(f); });
+if (!MENU.some(m => m[0] === 'avulsos')) MENU.splice(MENU.findIndex(m => m[0] === 'clientes') + 1, 0, ['avulsos', 'Avulsos', 'avulso']);
+const av = { aba:'pedidos', filtro:'abertos', conts:[], pags:[], carregado:false, carregando:false, semColuna:false };
+const TIPOS_AV = [['Post','Arte ou post'],['Reels','Vídeo ou reels'],['Convite','Convite'],['Cartão','Cartão'],['Banner','Banner'],['Vídeo','Outro vídeo']];
+const CORES_AV = ['#0F766E','#B45309','#BE185D','#1D4ED8','#7C3AED','#4D7C0F','#C2410C','#0E7490'];
+const ehAvulso = c => !!c?.avulso;
+const clientesAvulsos = () => (state.base?.clientes || []).filter(ehAvulso);
+const etapaAv = s => ({ ideia:['Pedido novo','tom-azul'], planejado:['Pedido novo','tom-azul'], em_criacao:['Fazendo',''], revisao_interna:['Fazendo',''], aguardando_cliente:['Esperando aprovação','tom-ambar'], alteracao_solicitada:['Pediu ajuste','tom-vermelho'], aprovado:['Entregue','tom-verde'], publicado:['Entregue','tom-verde'] }[s] || ['Pedido novo','tom-azul']);
+const entregue = k => ['aprovado','publicado'].includes(k.status);
+function contaPedido(k){
+  const ps = av.pags.filter(p => p.conteudo_id === k.id && p.status !== 'cancelado');
+  const total = ps.reduce((s, p) => s + Number(p.valor || 0), 0), pago = ps.filter(p => p.status === 'recebido').reduce((s, p) => s + Number(p.valor || 0), 0);
+  return { ps, total, pago, falta:Math.max(0, total - pago) };
+}
+async function carregarAvulsos(){
+  if (av.carregando) return; av.carregando = true;
+  try {
+    const ids = clientesAvulsos().map(c => c.id);
+    if (!ids.length){ av.conts = []; av.pags = []; }
+    else {
+      [av.conts, av.pags] = await Promise.all([
+        api.list('conteudos', { in:{ cliente_id:ids }, order:'criado_em', desc:true, limit:800 }),
+        api.list('pagamentos', { in:{ cliente_id:ids }, limit:3000 })
+      ]);
+      if (window.resolverMidias) await resolverMidias(av.conts).catch(() => {});
+    }
+    av.semColuna = !MODO_DEMO && !(state.base?.clientes || []).some(c => 'avulso' in c);
+  } catch (e){ avisar(msgErro(e)); }
+  av.carregado = true; av.carregando = false;
+  redesenharAvulsos();
+}
+function redesenharAvulsos(){ const el = document.getElementById('av-corpo'); if (el) el.innerHTML = corpoAvulsos(); posicionarIndicadores?.(document.querySelector('.pagina')); }
+
+function paginaAvulsos(){
+  setTimeout(carregarAvulsos, 0);
+  return `<div class="cab-pagina">
+      <div class="entra"><h1>Avulsos</h1><p class="sub">Pedidos de quem vem de vez em quando: o que pediu, prazo, aprovação e pagamento.</p></div>
+      <div class="cab-acoes entra" style="--i:1"><button class="btn btn-verde" data-av="novo">${icone('mais')}Novo pedido</button></div>
+    </div>
+    <div id="av-corpo">${corpoAvulsos()}</div>`;
+}
+function corpoAvulsos(){
+  if (av.semColuna) return `<div class="aviso">Falta um passo: rode o arquivo <b>anya-avulsos.sql</b> no Supabase (SQL Editor → New query → colar → Run). Depois feche e abra o app.</div>`;
+  if (!av.carregado) return `<p class="av-vazio">Carregando…</p>`;
+  const hojeM = dia(0).slice(0, 7);
+  const abertos = av.conts.filter(k => !entregue(k));
+  const aReceber = av.conts.reduce((s, k) => s + contaPedido(k).falta, 0);
+  const recMes = av.pags.filter(p => p.status === 'recebido' && (p.recebido_em || p.vencimento || '').slice(0, 7) === hojeM).reduce((s, p) => s + Number(p.valor || 0), 0);
+  const ind = `<div class="av-ind">
+    <button class="card av-num" data-av="filtro" data-f="abertos"><span>Em andamento</span><b>${abertos.length}</b></button>
+    <button class="card av-num ${aReceber ? 'ambar' : ''}" data-av="filtro" data-f="receber"><span>A receber</span><b>${moeda(aReceber)}</b></button>
+    <div class="card av-num verde"><span>Recebido este mês</span><b>${moeda(recMes)}</b></div>
+  </div>`;
+  const abas = `<div class="abas" data-indicador role="tablist"><span class="abas-ind"></span>
+    <button class="${av.aba === 'pedidos' ? 'ativo' : ''}" data-av="aba" data-a="pedidos">Pedidos</button>
+    <button class="${av.aba === 'pessoas' ? 'ativo' : ''}" data-av="aba" data-a="pessoas">Pessoas <span class="qtd">${clientesAvulsos().length}</span></button></div>`;
+  return ind + abas + (av.aba === 'pessoas' ? htmlPessoasAv() : htmlPedidosAv());
+}
+function htmlPedidosAv(){
+  const F = { abertos:['Em andamento', k => !entregue(k)], receber:['A receber', k => contaPedido(k).falta > 0], entregues:['Entregues', entregue], todos:['Todos', () => true] };
+  const lista = av.conts.filter(F[av.filtro][1]).sort((a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999'));
+  const chips = `<div class="av-filtros">${Object.entries(F).map(([k, [n, f]]) => `<button class="chip ${av.filtro === k ? 'ativo' : ''}" data-av="filtro" data-f="${k}">${n} <span>${av.conts.filter(f).length}</span></button>`).join('')}</div>`;
+  if (!av.conts.length) return chips + `<div class="vazio entra"><p>Nenhum pedido avulso ainda.<br>Quando alguém pedir uma arte, um vídeo ou um convite, registre aqui.</p><button class="btn btn-verde" data-av="novo">${icone('mais')}Novo pedido</button></div>`;
+  return chips + `<div class="av-lista">${lista.map(k => {
+    const c = clientePorId(k.cliente_id), e = etapaAv(k.status), $ = contaPedido(k), n = k.prazo ? diffDias(k.prazo) : null;
+    const prazo = !k.prazo ? 'Sem prazo' : entregue(k) ? `Prazo ${dataCurtaDt(k.prazo)}` : n < 0 ? `Atrasado ${-n} ${-n === 1 ? 'dia' : 'dias'}` : n === 0 ? 'Entrega hoje' : n === 1 ? 'Entrega amanhã' : `Entrega ${dataCurtaDt(k.prazo)}`;
+    const pagto = !$.ps.length ? `<span class="av-pg cinza">Sem valor</span>` : $.falta ? `<span class="av-pg ambar">Falta ${moeda($.falta, true)}</span>` : `<span class="av-pg verde">${icone('check')}Pago ${moeda($.total, true)}</span>`;
+    return `<div class="card av-ped" data-conteudo="${esc(k.id)}" tabindex="0">
+      <span class="thumb av-th">${arteMini(k)}</span>
+      <div class="av-info"><b>${esc(k.titulo)}</b><small>${esc(c?.nome || '')} · ${esc(k.formato || '')}</small>
+        <div class="av-meta"><span class="pill ${e[1]}">${e[0]}</span><span class="av-prazo ${!entregue(k) && n !== null && n < 0 ? 'atrasado' : ''}">${prazo}</span>${pagto}</div></div>
+      <div class="av-acoes">
+        ${$.falta ? `<button class="btn btn-claro btn-p" data-av="recebi" data-id="${esc(k.id)}">${icone('check')}Recebi</button>${c?.telefone ? `<button class="btn btn-claro btn-p" data-av="cobrar" data-id="${esc(k.id)}">${icone('mensagem')}Cobrar</button>` : ''}` : ''}
+        ${!$.ps.length ? `<button class="btn btn-claro btn-p" data-av="valor" data-id="${esc(k.id)}">${icone('financeiro')}Pôr valor</button>` : ''}
+      </div>
+    </div>`;
+  }).join('') || '<p class="av-vazio">Nada aqui com esse filtro.</p>'}</div>`;
+}
+function htmlPessoasAv(){
+  const ps = clientesAvulsos().map(c => {
+    const ks = av.conts.filter(k => k.cliente_id === c.id);
+    const gasto = av.pags.filter(p => p.cliente_id === c.id && p.status === 'recebido').reduce((s, p) => s + Number(p.valor || 0), 0);
+    const meses = [...new Set(ks.map(k => (k.criado_em || '').slice(0, 7)).filter(Boolean))].sort().reverse().slice(0, 4)
+      .map(m => `${MESES_DT[Number(m.slice(5, 7)) - 1]}/${m.slice(2, 4)}`);
+    return { c, ks, gasto, meses, ult:ks[0]?.criado_em || c.criado_em || '' };
+  }).sort((a, b) => b.ult.localeCompare(a.ult));
+  if (!ps.length) return `<div class="vazio entra"><p>Nenhuma pessoa ainda. Ela aparece aqui no primeiro pedido.</p></div>`;
+  return `<div class="av-lista">${ps.map(({ c, ks, gasto, meses }) => `<div class="card av-pes">
+      <span class="avatar p" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span>
+      <div class="av-info"><b>${esc(c.nome)}</b><small>${esc(c.telefone || 'Sem WhatsApp')}${c.empresa ? ' · ' + esc(c.empresa) : ''}</small>
+        <div class="av-meta"><span>${ks.length} ${ks.length === 1 ? 'pedido' : 'pedidos'}</span><span>Já pagou ${moeda(gasto)}</span>${meses.length ? `<span>Pediu em: ${meses.join(', ')}</span>` : ''}</div></div>
+      <div class="av-acoes">
+        <button class="btn btn-verde btn-p" data-av="novo" data-cli="${esc(c.id)}">${icone('mais')}Novo pedido</button>
+        ${c.telefone ? `<button class="btn btn-claro btn-p" data-av="zap" data-cli="${esc(c.id)}">${icone('mensagem')}WhatsApp</button>` : ''}
+        <button class="dt-menos" data-av="fixo" data-cli="${esc(c.id)}">Virar cliente fixo</button>
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+// novo pedido
+function modalPedidoAv(cliId){
+  const pessoas = clientesAvulsos().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  abrirModal(`<form class="modal av-modal" id="form-avulso" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Novo pedido avulso</h2><p class="sub">Não entra na lista de clientes fixos.</p>
+    <div class="campos">
+      <div class="campo largo"><label for="av-pes">Quem pediu?</label><select id="av-pes" name="pessoa">
+        <option value="nova">+ Pessoa nova</option>${pessoas.map(c => `<option value="${esc(c.id)}" ${c.id === cliId ? 'selected' : ''}>${esc(c.nome)}</option>`).join('')}</select></div>
+      <div class="campo av-nova"><label for="av-nome">Nome</label><input id="av-nome" name="nome" placeholder="Maria Souza"></div>
+      <div class="campo av-nova"><label for="av-tel">WhatsApp</label><input id="av-tel" name="telefone" inputmode="tel" placeholder="(69) 99999-9999"></div>
+      <div class="campo largo"><label for="av-tit">O que ela pediu?</label><input id="av-tit" name="titulo" required maxlength="120" placeholder="Convite de aniversário de 15 anos"></div>
+      <div class="campo largo"><label>Tipo</label><div class="formatos">${TIPOS_AV.map(([v, n], i) => `<label><input type="radio" name="formato" value="${v}" ${i === 0 ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></div>
+      <div class="campo largo"><label for="av-det">Detalhes (texto, cores, tamanho…)</label><textarea id="av-det" name="texto" rows="3" placeholder="Nome: Ana Clara, 15 anos, dia 20/12 às 20h, salão Primavera. Tons de lilás."></textarea></div>
+      <div class="campo"><label for="av-prazo">Prazo de entrega</label><input id="av-prazo" name="prazo" type="date" value="${dia(3)}"></div>
+      <div class="campo"><label for="av-valor">Valor total (R$)</label><input id="av-valor" name="valor" type="number" min="0" step="0.01" inputmode="decimal" placeholder="150"></div>
+      <div class="campo"><label for="av-sinal">Já pagou de sinal (R$)</label><input id="av-sinal" name="sinal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+      <div class="campo"><label for="av-venc">Paga o resto até</label><input id="av-venc" name="vencimento" type="date" value="${dia(3)}"></div>
+    </div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Criar pedido</button></div>
+  </form>`);
+  ajustarModalAv();
+}
+function ajustarModalAv(){
+  const sel = document.getElementById('av-pes'); if (!sel) return;
+  const nova = sel.value === 'nova';
+  document.querySelectorAll('.av-nova').forEach(x => x.hidden = !nova);
+  const nome = document.getElementById('av-nome'); if (nome) nome.required = nova;
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'av-pes') ajustarModalAv();
+  if (e.target.id === 'av-prazo'){ const v = document.getElementById('av-venc'); if (v && !v.dataset.mexeu) v.value = e.target.value; }
+  if (e.target.id === 'av-venc') e.target.dataset.mexeu = '1';
+});
+const numAv = v => { const n = Number(String(v || '').replace(/\./g, '').replace(',', '.')); return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0; };
+async function pagamentosPedido(k, c, valor, sinal, venc){
+  const hoje = dia(0), out = [];
+  if (sinal > 0) out.push(await api.insert('pagamentos', { tipo:'receita', cliente_id:c.id, conteudo_id:k.id, servico:`Sinal: ${k.titulo}`, valor:Math.min(sinal, valor || sinal), vencimento:hoje, status:'recebido', recebido_em:hoje, recorrencia:'unico' }));
+  const resto = Math.round(((valor || 0) - sinal) * 100) / 100;
+  if (resto > 0) out.push(await api.insert('pagamentos', { tipo:'receita', cliente_id:c.id, conteudo_id:k.id, servico:`Avulso: ${k.titulo}`, valor:resto, vencimento:venc || k.prazo || hoje, status:'pendente', recorrencia:'unico' }));
+  return out;
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id === 'form-conteudo'){ setTimeout(() => { if (state.rota?.pagina === 'avulsos') carregarAvulsos(); }, 2500); return; }
+  if (e.target.id !== 'form-avulso' && e.target.id !== 'form-av-valor') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), b = f.querySelector('[type=submit]');
+  b.disabled = true; const rot = b.textContent; b.textContent = 'Salvando…';
+  try {
+    if (f.id === 'form-av-valor'){
+      const k = av.conts.find(x => x.id === f.dataset.id), c = clientePorId(k?.cliente_id); if (!k || !c) throw new Error('Pedido não encontrado.');
+      const valor = numAv(d.valor), sinal = numAv(d.sinal); if (!valor) throw new Error('Escreva o valor.');
+      av.pags.push(...await pagamentosPedido(k, c, valor, sinal, d.vencimento));
+      fecharModal(); avisar('Valor guardado. Já aparece no Financeiro com a etiqueta Avulso.'); redesenharAvulsos(); return;
+    }
+    let c;
+    if (d.pessoa === 'nova'){
+      const nome = (d.nome || '').trim(); if (!nome) throw new Error('Escreva o nome da pessoa.');
+      c = await api.insert('clientes', { nome, telefone:(d.telefone || '').trim() || null, avulso:true, status:'ativo', servico:'Avulso', cor:CORES_AV[Math.floor(Math.random() * CORES_AV.length)], data_inicio:dia(0) });
+      if (MODO_DEMO){ demo.tarefas = demo.tarefas.filter(t => t.cliente_id !== c.id); demo.pastas = demo.pastas.filter(p => p.cliente_id !== c.id); }
+      state.base.clientes.push(c);
+    } else c = clientePorId(d.pessoa);
+    if (!c) throw new Error('Escolha quem pediu.');
+    const prazo = d.prazo || null;
+    const k = await api.insert('conteudos', { cliente_id:c.id, titulo:d.titulo.trim(), formato:d.formato || 'Post', status:'em_criacao', prazo, data_publicacao:prazo, texto:(d.texto || '').trim() || null });
+    let pags = [];
+    try { pags = await pagamentosPedido(k, c, numAv(d.valor), numAv(d.sinal), d.vencimento); }
+    catch (err){ avisar(/conteudo_id/.test(err?.message || '') ? 'Pedido criado, mas o valor não foi guardado: falta rodar o anya-avulsos.sql.' : msgErro(err)); }
+    av.conts.unshift(k); av.pags.push(...pags);
+    fecharModal(); avisar('Pedido criado. Toque nele para colocar a arte e mandar para aprovar.');
+    av.aba = 'pedidos'; av.filtro = 'abertos';
+    if (state.rota?.pagina === 'avulsos') redesenharAvulsos(); else location.hash = '#/avulsos';
+    atualizarBase?.();
+  } catch (err){ avisar(err?.message && !/fetch|network/i.test(err.message) ? err.message : msgErro(err)); b.disabled = false; b.textContent = rot; }
+}, true);
+function modalValorAv(k){
+  abrirModal(`<form class="modal av-modal" id="form-av-valor" data-id="${esc(k.id)}" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Valor do pedido</h2><p class="sub">${esc(k.titulo)}</p>
+    <div class="campos">
+      <div class="campo"><label for="avv-valor">Valor total (R$)</label><input id="avv-valor" name="valor" type="number" min="0" step="0.01" inputmode="decimal" required></div>
+      <div class="campo"><label for="avv-sinal">Já pagou (R$)</label><input id="avv-sinal" name="sinal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></div>
+      <div class="campo"><label for="avv-venc">Paga o resto até</label><input id="avv-venc" name="vencimento" type="date" value="${k.prazo || dia(3)}"></div>
+    </div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Guardar</button></div>
+  </form>`);
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-av]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const ac = b.dataset.av, k = av.conts.find(x => x.id === b.dataset.id), c = clientePorId(b.dataset.cli || k?.cliente_id);
+  if (ac === 'novo'){ if (av.semColuna){ avisar('Antes, rode o arquivo anya-avulsos.sql no Supabase.'); return; } modalPedidoAv(b.dataset.cli); return; }
+  if (ac === 'aba'){ av.aba = b.dataset.a; redesenharAvulsos(); return; }
+  if (ac === 'filtro'){ av.aba = 'pedidos'; av.filtro = b.dataset.f; redesenharAvulsos(); return; }
+  if (ac === 'valor' && k){ modalValorAv(k); return; }
+  if (ac === 'zap' && c){ zapPara(c, `Oi, ${primeiroNome(c.nome)}! Tudo bem?`); return; }
+  if (ac === 'cobrar' && k && c){
+    const $ = contaPedido(k), pix = state.org?.chave_pix;
+    zapPara(c, `Oi, ${primeiroNome(c.nome)}! Tudo bem? Passando para lembrar do pagamento de "${k.titulo}": falta ${moeda($.falta, true)}.${pix ? `\nPIX: ${pix}` : ''}\nObrigada! 😊`); return;
+  }
+  if (ac === 'recebi' && k){
+    b.disabled = true;
+    try {
+      const hoje = dia(0);
+      for (const p of contaPedido(k).ps.filter(p => p.status === 'pendente')){ const n = await api.update('pagamentos', p.id, { status:'recebido', recebido_em:hoje }); Object.assign(p, n || { status:'recebido', recebido_em:hoje }); }
+      avisar('Pagamento marcado como recebido.'); redesenharAvulsos(); atualizarBase?.();
+    } catch (err){ avisar(msgErro(err)); b.disabled = false; }
+    return;
+  }
+  if (ac === 'fixo' && c){
+    if (!confirm(`Passar ${c.nome} para a lista de clientes fixos?`)) return;
+    try { const n = await api.update('clientes', c.id, { avulso:false }); Object.assign(c, n || { avulso:false }); avisar(`${c.nome} agora está em Clientes.`); await carregarAvulsos(); }
+    catch (err){ avisar(msgErro(err)); }
+  }
+}, true);
+
+window.PAGINAS_EXTRA = Object.assign(window.PAGINAS_EXTRA || {}, { avulsos:paginaAvulsos });
+const _acharConteudoAv = acharConteudo;
+acharConteudo = id => _acharConteudoAv(id) || av.conts.find(k => k.id === id) || (typeof datasCli !== 'undefined' ? datasCli.perto.find(k => k.id === id) : null) || null;
+
+// clientes fixos sem os avulsos
+const _soFixos = fn => function(...a){ const b = state.base; if (!b?.clientes) return fn.apply(this, a); const todos = b.clientes; b.clientes = todos.filter(c => !c.avulso); try { return fn.apply(this, a); } finally { b.clientes = todos; } };
+htmlCardsClientes = _soFixos(htmlCardsClientes);
+paginaClientes = _soFixos(paginaClientes);
+const _inicioAv = paginaInicio;
+paginaInicio = function(){
+  const h = _inicioAv(), n = (state.base?.clientes || []).filter(c => c.status === 'ativo' && !c.avulso).length;
+  return h.replace(/(Clientes ativos<\/span>\s*<span class="ind-val" data-contar=")\d+("[^>]*>)\d+/, `$1${n}$2${n}`);
+};
+// Financeiro: etiqueta "Avulso"
+const _linhaLancAv = linhaLanc;
+linhaLanc = function(p, i){
+  const h = _linhaLancAv(p, i);
+  return ehAvulso(clientePorId(p.cliente_id)) ? h.replace('<small>', '<span class="tag-av">Avulso</span><small>') : h;
+};
 
 iniciar();
 </script>
