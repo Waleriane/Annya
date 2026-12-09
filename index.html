@@ -12,8 +12,6 @@
 <meta name="apple-mobile-web-app-title" content="ANYA">
 
 <title>ANYA — Sistema Operacional da Agência</title>
-<link rel="preconnect" href="https://homikgxxwqjgdrtjhhya.supabase.co" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2012,6 +2010,22 @@ details.mais .campos{margin-top:16px}
 .gav-legenda textarea{width:100%;font:inherit;font-size:.9rem;line-height:1.55;border:1px solid #DADBD5;border-radius:16px;padding:12px 14px;background:#fff;resize:vertical;min-height:120px;color:var(--texto)}
 .gav-legenda textarea:focus{outline:0;border-color:var(--verde);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
 .gav-legenda-cont{align-self:flex-end;font-size:.72rem;color:var(--cinza)}
+
+/* aprovado fora da ANYA + baixar */
+.apf{margin:12px 0 4px}
+.apf-abrir{display:flex;align-items:center;gap:8px;width:100%;background:none;border:1px dashed var(--linha,#d8dedc);border-radius:12px;padding:10px 12px;font:inherit;font-size:13.5px;color:var(--texto-2,#5b6663);cursor:pointer;text-align:left}
+.apf-abrir:hover{border-color:var(--verde,#0F766E);color:var(--verde,#0F766E)}
+.apf-abrir .i{width:16px;height:16px;flex:none}
+.apf-caixa{margin-top:8px;padding:12px;border-radius:12px;background:var(--fundo-2,#F2F6F5)}
+.apf-caixa p{margin:0 0 8px;font-size:13px;line-height:1.45}
+.apf-caixa input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--linha,#d8dedc);border-radius:10px;font:inherit;font-size:13.5px;background:#fff}
+.apf-botoes{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.apf-baixar{margin:12px 0 4px;padding:12px;border-radius:12px;background:#ECF7F3;display:flex;flex-direction:column;gap:10px}
+.apf-baixar p{margin:0;display:flex;gap:8px;align-items:center;font-size:13.5px;color:#0F5F57}
+.apf-baixar p .i{width:16px;height:16px;flex:none}
+.bx-botao{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.bx-botao .i{width:18px;height:18px}
+.apf-baixar .bx-botao{width:100%}
 </style>
 </head>
 <body>
@@ -3809,11 +3823,12 @@ async function salvarConteudo(form){
     let salvo = e.novo ? await api.insert('conteudos', obj) : await api.update('conteudos', e.k.id, obj);
     if (e.enviar && window.enviarParaAprovacao){ b.textContent = 'Enviando ao cliente…'; salvo = await window.enviarParaAprovacao(salvo); }
     else if (e.enviarEquipe && window.enviarParaEquipe){ b.textContent = 'Enviando para a equipe…'; salvo = await window.enviarParaEquipe(salvo, e.enviarEquipe); }
+    else if (e.aprovarFora && window.registrarAprovadoFora){ b.textContent = 'Guardando como aprovado…'; salvo = await window.registrarAprovadoFora(salvo, e.aprovarFora); }
     await resolverMidias([salvo]).catch(() => {});
     aplicarConteudoSalvo(salvo);
     fecharGaveta();
-    avisar(e.enviarEquipe && !e.enviar ? 'Enviado para a equipe aprovar. Todo mundo da equipe recebe um aviso.' : e.enviar ? `Versão ${salvo._versao} enviada para ${clientePorId(salvo.cliente_id)?.nome || 'o cliente'} aprovar.` : e.novo ? `Conteúdo #${salvo.numero} criado.` : 'Conteúdo salvo.');
-  } catch (err){ avisar(msgErro(err)); e.enviar = false; e.enviarEquipe = false; b.disabled = false; b.textContent = e.novo ? 'Criar conteúdo' : 'Salvar'; }
+    avisar(e.aprovarFora && !e.enviar ? `Guardado como aprovado (versão ${salvo._versao}). Já dá para baixar.` : e.enviarEquipe && !e.enviar ? 'Enviado para a equipe aprovar. Todo mundo da equipe recebe um aviso.' : e.enviar ? `Versão ${salvo._versao} enviada para ${clientePorId(salvo.cliente_id)?.nome || 'o cliente'} aprovar.` : e.novo ? `Conteúdo #${salvo.numero} criado.` : 'Conteúdo salvo.');
+  } catch (err){ avisar(msgErro(err)); e.enviar = false; e.enviarEquipe = false; e.aprovarFora = null; b.disabled = false; b.textContent = e.novo ? 'Criar conteúdo' : 'Salvar'; }
 }
 function aplicarConteudoSalvo(k, removido = false){
   const aplicar = arr => {
@@ -5166,6 +5181,7 @@ function secaoAprovacao(k, versoes, comentarios, decisoes){
     <button type="button" class="btn btn-verde aprov-enviar" data-acao="enviar-aprovacao">${icone('entregas')}${versoes.length ? `Enviar nova versão (V${prox})` : 'Enviar para o cliente aprovar'}</button>
     <p class="aprov-dica">Salva o que está na tela e envia para o portal${c ? ` de ${esc(c.nome)}` : ''}. O cliente recebe um aviso na hora.</p>
     ${window.botoesLinkAprovacao ? window.botoesLinkAprovacao(k) : ''}
+    ${window.botaoAprovadoFora ? window.botaoAprovadoFora(k) : ''}
     ${versoes.length ? `<div class="versoes">${versoes.map((v, i) => `<button type="button" class="versao ${i === 0 ? 'atual' : ''}" data-acao="ver-versao" data-id="${esc(v.id)}">
       <b>V${esc(v.numero)}</b><span class="pill ${TOM_VERSAO[v.status] || ''}">${ROT_VERSAO[v.status] || v.status}</span><small>${i === 0 ? 'Atual, ' : ''}${tempoRelativo(v.criado_em)}</small></button>`).join('')}</div>` : ''}
     ${k.id ? `<h3 class="aprov-sub">Conversa</h3>
@@ -9556,6 +9572,139 @@ renderAuth = function(){
 };
 
 document.addEventListener('input', e => { if (e.target.id === 'g-legenda'){ const c = document.getElementById('g-legenda-cont'); if (c) c.textContent = `${e.target.value.length.toLocaleString('pt-BR')} / 2.200`; } });
+/* =====================================================================
+   BAIXAR DEPOIS DE APROVADO (equipe e cliente, funciona no celular)
+   ===================================================================== */
+window._baixarListas = window._baixarListas || {};
+const _BX_RE = /drive\.google\.com\/file\/d\/([\w-]{10,})/;
+function _bxNome(base, i, n, tipo){
+  const limpa = String(base || 'conteudo').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 40) || 'conteudo';
+  const ext = /mp4/.test(tipo) ? 'mp4' : /quicktime/.test(tipo) ? 'mov' : /webm/.test(tipo) ? 'webm' : /png/.test(tipo) ? 'png' : /svg/.test(tipo) ? 'svg' : /webp/.test(tipo) ? 'webp' : /gif/.test(tipo) ? 'gif' : /video/.test(tipo) ? 'mp4' : 'jpg';
+  return `${limpa}${n > 1 ? '-' + (i + 1) : ''}.${ext}`;
+}
+function _bxSalvar(blob, nome){
+  const u = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 8000);
+}
+const _bxCelular = () => matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+async function _bxCompartilhar(files){
+  if (!(_bxCelular() && navigator.canShare && navigator.canShare({ files }))) return false;
+  try { await navigator.share({ files }); return true; }
+  catch (e){ if (e && e.name === 'AbortError') return true; throw e; }
+}
+async function baixarMidias(lista, base, botao){
+  lista = (lista || []).filter(x => x && x.url);
+  if (!lista.length){ alert('Não tem arquivo para baixar neste conteúdo.'); return; }
+  const rot = botao ? botao.innerHTML : '';
+  const drive = lista.filter(x => _BX_RE.test(x.url));
+  const normais = lista.filter(x => !_BX_RE.test(x.url));
+  // vídeos do Google Drive: abre o download do próprio Drive
+  drive.forEach(x => window.open(`https://drive.usercontent.google.com/download?id=${x.url.match(_BX_RE)[1]}&export=download`, '_blank'));
+  if (!normais.length) return;
+  // já preparado num toque anterior (o celular pede um segundo toque)
+  if (botao && botao._bxProntos){
+    const fs = botao._bxProntos; botao._bxProntos = null; botao.innerHTML = botao._bxRot || rot;
+    try { if (await _bxCompartilhar(fs)) return; } catch {}
+    fs.forEach(f => _bxSalvar(f, f.name)); return;
+  }
+  if (botao){ botao.disabled = true; botao._bxRot = rot; botao.innerHTML = '<span>Preparando…</span>'; }
+  const files = [];
+  try {
+    for (let i = 0; i < normais.length; i++){
+      const x = normais[i];
+      try {
+        const r = await fetch(x.url); if (!r.ok) throw 0;
+        const b = await r.blob();
+        files.push(new File([b], _bxNome(base, i, normais.length, b.type || (x.tipo === 'video' ? 'video/mp4' : 'image/jpeg')), { type:b.type || (x.tipo === 'video' ? 'video/mp4' : 'image/jpeg') }));
+      } catch { window.open(x.url, '_blank'); }
+    }
+    if (!files.length) return;
+    try { if (await _bxCompartilhar(files)) return; }
+    catch (e){
+      // o celular não deixou abrir direto: mais um toque e pronto
+      if (botao){ botao._bxProntos = files; botao.disabled = false; botao.innerHTML = '<span>Pronto! Toque para salvar</span>'; return; }
+    }
+    files.forEach((f, i) => setTimeout(() => _bxSalvar(f, f.name), i * 400));
+  } finally {
+    if (botao && !botao._bxProntos){ botao.disabled = false; botao.innerHTML = botao._bxRot || rot; }
+  }
+}
+function botaoBaixarHTML(lista, base, rotulo){
+  lista = (lista || []).filter(x => x && x.url);
+  if (!lista.length) return '';
+  const id = 'bx' + Math.random().toString(36).slice(2, 9);
+  window._baixarListas[id] = { lista, base };
+  const n = lista.length, video = lista.every(x => x.tipo === 'video' || _BX_RE.test(x.url));
+  const txt = rotulo || (n > 1 ? `Baixar as ${n} lâminas` : video ? 'Baixar vídeo' : 'Baixar arte');
+  return `<button type="button" class="btn btn-claro bx-botao" data-baixar="${id}">${icone('baixar')}<span>${txt}</span></button>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-baixar]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = window._baixarListas[b.dataset.baixar]; if (d) baixarMidias(d.lista, d.base, b);
+}, true);
+
+/* =====================================================================
+   "O CLIENTE JÁ APROVOU FORA DA ANYA" + BAIXAR NA GAVETA
+   ===================================================================== */
+function midiasDoConteudo(k){
+  const sl = slidesDe(k).map(s => ({ url:s.url || (s.path && midiaCache[s.path]) || null, tipo:s.tipo || 'imagem' })).filter(x => x.url);
+  if (sl.length) return sl;
+  const u = urlMidia(k);
+  return u ? [{ url:u, tipo:k.midia_tipo || 'imagem' }] : [];
+}
+window.botaoAprovadoFora = k => {
+  if (!k) return '';
+  if (k.id && k.status === 'aprovado' || k.status === 'publicado'){
+    const b = botaoBaixarHTML(midiasDoConteudo(k), k.titulo);
+    return b ? `<div class="apf-baixar"><p>${icone('check')}<span>Aprovado. Baixe para postar ou guardar.</span></p>${b}</div>` : '';
+  }
+  return `<div class="apf">
+    <button type="button" class="apf-abrir" data-acao="apf-abrir">${icone('check')}<span>O cliente já aprovou por fora (WhatsApp, pessoalmente…)</span></button>
+    <div class="apf-caixa" hidden>
+      <p>A ANYA guarda o que está na tela como versão <b>aprovada</b>. O cliente não recebe aviso.</p>
+      <input type="text" id="apf-obs" maxlength="200" placeholder="Opcional: como aprovou? Ex.: aprovou pelo WhatsApp ontem">
+      <div class="apf-botoes"><button type="button" class="btn btn-claro" data-acao="apf-fechar">Cancelar</button><button type="button" class="btn btn-verde" data-acao="apf-confirmar">${icone('check')}Marcar como aprovado</button></div>
+    </div>
+  </div>`;
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-acao^="apf-"]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const caixa = b.closest('.apf')?.querySelector('.apf-caixa');
+  if (b.dataset.acao === 'apf-abrir'){ if (caixa){ caixa.hidden = !caixa.hidden; if (!caixa.hidden) caixa.querySelector('input')?.focus(); } return; }
+  if (b.dataset.acao === 'apf-fechar'){ if (caixa) caixa.hidden = true; return; }
+  if (b.dataset.acao === 'apf-confirmar'){
+    const f = document.getElementById('form-conteudo'); if (!f || !f.reportValidity() || !state.edit) return;
+    state.edit.aprovarFora = { obs:(document.getElementById('apf-obs')?.value || '').trim() };
+    f.requestSubmit();
+  }
+}, true);
+apiDemo.registrarAprovacaoExterna = async (k, obs) => {
+  const vs = demo.conteudo_versoes.filter(v => v.conteudo_id === k.id);
+  const numero = Math.max(0, ...vs.map(v => v.numero)) + 1;
+  vs.forEach(v => { if (v.status === 'aguardando') v.status = 'reprovada'; });
+  demo.conteudo_versoes.push({ id:novoId(), conteudo_id:k.id, numero, titulo:k.titulo, legenda:k.legenda, observacao:'Aprovado pelo cliente fora da ANYA', midia_path:k.midia_path, midia_url:k.midia_url, midia_tipo:k.midia_tipo, slides:k.slides || [], status:'aprovada', criado_em:new Date().toISOString() });
+  const d = demo.conteudos.find(x => x.id === k.id);
+  Object.assign(d, { status:'aprovado', pedido_alteracao:null, aprovado_em:new Date().toISOString(), atualizado_em:new Date().toISOString() });
+  (demo.comentarios = demo.comentarios || []).push({ id:novoId(), cliente_id:k.cliente_id, conteudo_id:k.id, autor_nome:'Equipe', texto:`Cliente aprovou fora da ANYA (ex.: WhatsApp). Registrado como versão V${numero}${obs ? '. ' + obs : ''}.`, interno:true, do_cliente:false, criado_em:new Date().toISOString() });
+  return numero;
+};
+apiSupabase.registrarAprovacaoExterna = async (k, obs) => {
+  const { data, error } = await sb.rpc('registrar_aprovacao_externa', { p_conteudo:k.id, p_obs:obs || null });
+  if (error){
+    if (/registrar_aprovacao_externa|function|schema cache/i.test(error.message || '')) throw new Error('Falta rodar o arquivo anya-aprovado-fora.sql no Supabase.');
+    throw error;
+  }
+  return data;
+};
+window.registrarAprovadoFora = async (salvo, info) => {
+  const numero = await api.registrarAprovacaoExterna(salvo, info?.obs);
+  const [atual] = await api.list('conteudos', { eq:{ id:salvo.id } });
+  return { ...(atual || salvo), _versao:numero };
+};
+
 iniciar();
 </script>
 

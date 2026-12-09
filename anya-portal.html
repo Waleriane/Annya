@@ -14,8 +14,6 @@
 
 <meta name="theme-color" content="#F8F8F5">
 <title>Portal do cliente</title>
-<link rel="preconnect" href="https://homikgxxwqjgdrtjhhya.supabase.co" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -701,6 +699,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ap-legenda{margin-top:16px;background:var(--branco);border-radius:18px;padding:14px 16px;box-shadow:var(--sombra);text-align:left}
 .ap-legenda b{display:block;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
 .ap-legenda p{white-space:pre-line;line-height:1.6;font-size:.92rem;margin:0}
+
+/* baixar depois de aprovado */
+.bx-botao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;min-height:48px;font-size:15px}
+.bx-botao .i{width:19px;height:19px}
+.bx-dica{margin:6px 0 0;font-size:12.5px;color:var(--texto-2,#6b7673);text-align:center}
 </style>
 </head>
 <body>
@@ -1203,7 +1206,7 @@ function telaAprovar(id){
       </div>`
     : k.status === 'alteracao_solicitada'
       ? `<div class="estado alt">${icone('editar')}<span>Você pediu uma alteração. A agência vai enviar uma nova versão.</span></div>`
-      : `<div class="estado ok">${icone('check')}<span>${k.status === 'publicado' ? 'Publicado.' : 'Aprovado. Obrigada!'}</span></div>`;
+      : `<div class="estado ok">${icone('check')}<span>${k.status === 'publicado' ? 'Publicado.' : 'Aprovado. Obrigada!'}</span></div>${window.baixarPortalHTML ? window.baixarPortalHTML(k) : ''}`;
   return `<a class="voltar" href="#/aprovacoes">${icone('voltar')}Aprovações</a>
     <div class="ap">
       <div class="ap-midia entra">${arteHTML(k, true)}${(v?.legenda ?? k.legenda) ? `<div class="ap-legenda"><b>Legenda</b><p>${esc(v?.legenda ?? k.legenda)}</p></div>` : ''}</div>
@@ -2078,7 +2081,7 @@ function lkRender(){
   };
   let decisao;
   if (lk.feito === 'aprovado' || (st === 'aprovado' && !lk.feito) || st === 'publicado'){
-    decisao = `<div class="lk-estado ok">${icone('check')}<div><b>${lk.feito ? 'Pronto, aprovado!' : 'Este conteúdo já foi aprovado.'}</b><p>${lk.feito ? 'A agência já recebeu o aviso. Obrigado!' : 'Se quiser mudar algo, deixe um comentário abaixo.'}</p></div></div>`;
+    decisao = `<div class="lk-estado ok">${icone('check')}<div><b>${lk.feito ? 'Pronto, aprovado!' : 'Este conteúdo já foi aprovado.'}</b><p>${lk.feito ? 'A agência já recebeu o aviso. Obrigado!' : 'Se quiser mudar algo, deixe um comentário abaixo.'}</p></div></div>${window.baixarLinkHTML ? window.baixarLinkHTML(c) : ''}`;
   } else if (lk.feito === 'alteracao_solicitada' || st === 'alteracao_solicitada'){
     decisao = `<div class="lk-estado alt">${icone('editar')}<div><b>${lk.feito ? 'Pedido enviado!' : 'Alteração pedida.'}</b><p>A agência vai ajustar e mandar uma nova versão${c.pedido_alteracao && !lk.feito ? `: “${esc(c.pedido_alteracao)}”` : '.'}</p></div></div>`;
   } else if (emPrevia(lk.dados)){
@@ -2279,7 +2282,7 @@ function pkRender(){
   const balao = m => `<div class="lk-msg ${m.do_cliente ? 'cli' : 'ag'}"><b>${esc(m.autor || (m.do_cliente ? cli.nome : ag.nome))}${m.tipo === 'aprovado' ? ' · ✓ Aprovou' : m.tipo === 'alteracao_solicitada' ? ' · Pediu alteração' : ''}</b>${m.texto ? `<p>${esc(m.texto)}</p>` : ''}<small>${new Date(m.quando).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' })}</small></div>`;
   const item = (k, i) => {
     let acoes;
-    if (k.status === 'aprovado' || k.status === 'publicado') acoes = `<div class="lk-estado ok">${icone('check')}<div><b>Aprovado</b></div></div>`;
+    if (k.status === 'aprovado' || k.status === 'publicado') acoes = `<div class="lk-estado ok">${icone('check')}<div><b>Aprovado</b></div></div>${window.baixarLinkHTML ? window.baixarLinkHTML(k) : ''}`;
     else if (k.status === 'alteracao_solicitada') acoes = `<div class="lk-estado alt">${icone('editar')}<div><b>Alteração pedida</b>${k.pedido_alteracao ? `<p>“${esc(k.pedido_alteracao)}”</p>` : ''}</div></div>`;
     else if (emPrevia(pk.dados)) acoes = `<div class="lk-estado espera">${icone('relogio')}<div><b>Esperando o cliente</b></div></div>`;
     else if (pk.confirmar === k.id) acoes = `<div class="lk-confirma"><b>Confirmar a aprovação deste conteúdo?</b><div class="lk-botoes"><button type="button" class="btn btn-claro" data-pk="nao-confirma" data-id="${esc(k.id)}">Cancelar</button><button class="btn btn-verde" data-pk="aprovar" data-id="${esc(k.id)}" ${pk.enviando === k.id ? 'disabled' : ''}>${icone('check')}Sim, aprovar</button></div></div>`;
@@ -2486,6 +2489,94 @@ telaLogin = function(){
   if (state.modoLogin === 'recuperar') return h;
   const box = caixaContasSalvas();
   return box ? h.replace('<div class="login-caixa entra">', '<div class="login-caixa entra">' + box) : h;
+};
+
+/* =====================================================================
+   BAIXAR DEPOIS DE APROVADO (equipe e cliente, funciona no celular)
+   ===================================================================== */
+window._baixarListas = window._baixarListas || {};
+const _BX_RE = /drive\.google\.com\/file\/d\/([\w-]{10,})/;
+function _bxNome(base, i, n, tipo){
+  const limpa = String(base || 'conteudo').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase().slice(0, 40) || 'conteudo';
+  const ext = /mp4/.test(tipo) ? 'mp4' : /quicktime/.test(tipo) ? 'mov' : /webm/.test(tipo) ? 'webm' : /png/.test(tipo) ? 'png' : /svg/.test(tipo) ? 'svg' : /webp/.test(tipo) ? 'webp' : /gif/.test(tipo) ? 'gif' : /video/.test(tipo) ? 'mp4' : 'jpg';
+  return `${limpa}${n > 1 ? '-' + (i + 1) : ''}.${ext}`;
+}
+function _bxSalvar(blob, nome){
+  const u = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 8000);
+}
+const _bxCelular = () => matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+async function _bxCompartilhar(files){
+  if (!(_bxCelular() && navigator.canShare && navigator.canShare({ files }))) return false;
+  try { await navigator.share({ files }); return true; }
+  catch (e){ if (e && e.name === 'AbortError') return true; throw e; }
+}
+async function baixarMidias(lista, base, botao){
+  lista = (lista || []).filter(x => x && x.url);
+  if (!lista.length){ alert('Não tem arquivo para baixar neste conteúdo.'); return; }
+  const rot = botao ? botao.innerHTML : '';
+  const drive = lista.filter(x => _BX_RE.test(x.url));
+  const normais = lista.filter(x => !_BX_RE.test(x.url));
+  // vídeos do Google Drive: abre o download do próprio Drive
+  drive.forEach(x => window.open(`https://drive.usercontent.google.com/download?id=${x.url.match(_BX_RE)[1]}&export=download`, '_blank'));
+  if (!normais.length) return;
+  // já preparado num toque anterior (o celular pede um segundo toque)
+  if (botao && botao._bxProntos){
+    const fs = botao._bxProntos; botao._bxProntos = null; botao.innerHTML = botao._bxRot || rot;
+    try { if (await _bxCompartilhar(fs)) return; } catch {}
+    fs.forEach(f => _bxSalvar(f, f.name)); return;
+  }
+  if (botao){ botao.disabled = true; botao._bxRot = rot; botao.innerHTML = '<span>Preparando…</span>'; }
+  const files = [];
+  try {
+    for (let i = 0; i < normais.length; i++){
+      const x = normais[i];
+      try {
+        const r = await fetch(x.url); if (!r.ok) throw 0;
+        const b = await r.blob();
+        files.push(new File([b], _bxNome(base, i, normais.length, b.type || (x.tipo === 'video' ? 'video/mp4' : 'image/jpeg')), { type:b.type || (x.tipo === 'video' ? 'video/mp4' : 'image/jpeg') }));
+      } catch { window.open(x.url, '_blank'); }
+    }
+    if (!files.length) return;
+    try { if (await _bxCompartilhar(files)) return; }
+    catch (e){
+      // o celular não deixou abrir direto: mais um toque e pronto
+      if (botao){ botao._bxProntos = files; botao.disabled = false; botao.innerHTML = '<span>Pronto! Toque para salvar</span>'; return; }
+    }
+    files.forEach((f, i) => setTimeout(() => _bxSalvar(f, f.name), i * 400));
+  } finally {
+    if (botao && !botao._bxProntos){ botao.disabled = false; botao.innerHTML = botao._bxRot || rot; }
+  }
+}
+function botaoBaixarHTML(lista, base, rotulo){
+  lista = (lista || []).filter(x => x && x.url);
+  if (!lista.length) return '';
+  const id = 'bx' + Math.random().toString(36).slice(2, 9);
+  window._baixarListas[id] = { lista, base };
+  const n = lista.length, video = lista.every(x => x.tipo === 'video' || _BX_RE.test(x.url));
+  const txt = rotulo || (n > 1 ? `Baixar as ${n} lâminas` : video ? 'Baixar vídeo' : 'Baixar arte');
+  return `<button type="button" class="btn btn-claro bx-botao" data-baixar="${id}">${icone('baixar')}<span>${txt}</span></button>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-baixar]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const d = window._baixarListas[b.dataset.baixar]; if (d) baixarMidias(d.lista, d.base, b);
+}, true);
+
+const _bxDica = '<p class="bx-dica">No celular, escolha “Salvar imagem” ou “Salvar vídeo” para guardar na galeria.</p>';
+window.baixarPortalHTML = k => {
+  const v = versaoAtual(k);
+  let lista = slidesAtuais(k).map(s => ({ url:urlSlide(s), tipo:s.tipo || 'imagem' })).filter(x => x.url);
+  if (!lista.length){ const u = urlDe(v) || urlDe(k); if (u) lista = [{ url:u, tipo:(v && v.midia_tipo) || k.midia_tipo || 'imagem' }]; }
+  const b = botaoBaixarHTML(lista, k.titulo);
+  return b ? b + _bxDica : '';
+};
+window.baixarLinkHTML = c => {
+  let lista = (c.slides || []).filter(s => s.url).map(s => ({ url:s.url, tipo:s.tipo || 'imagem' }));
+  if (lista.length < 2){ const u = c.midia || lista[0]?.url; lista = u ? [{ url:u, tipo:c.midia ? c.midia_tipo : (lista[0]?.tipo || 'imagem') }] : []; }
+  const b = botaoBaixarHTML(lista, c.titulo);
+  return b ? b + _bxDica : '';
 };
 
 iniciar();
