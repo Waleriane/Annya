@@ -2339,6 +2339,17 @@ div.av-num{cursor:default}
 .pfi-add{margin:8px 10px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
 .pfi-add .i{width:15px;height:15px}
 @media (max-width:640px){.pf-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pf-topo{gap:10px}}
+
+.pf-foto-mini{width:52px;height:52px;border-radius:16px;overflow:hidden;background:#E3F2EE;display:inline-flex;align-items:center;justify-content:center;color:#0F766E;flex:none}
+.pf-foto-mini img{width:100%;height:100%;object-fit:cover}
+.pf-foto-mini .i{width:24px;height:24px}
+.pf-perfil{max-width:620px}
+.pf-foto-campo{display:flex;align-items:center;gap:16px;margin:4px 0 16px}
+.pf-foto-campo small{display:block;margin-top:6px;font-size:12.5px;color:#6B7673}
+.pf-foto-campo .btn{display:inline-flex;align-items:center;gap:8px}
+.pf-foto-prev{width:86px;height:108px;border-radius:48px 48px 14px 14px;overflow:hidden;background:#E3F2EE;display:inline-flex;align-items:center;justify-content:center;color:#0F766E;flex:none}
+.pf-foto-prev img{width:100%;height:100%;object-fit:cover}
+.pf-foto-prev .i{width:30px;height:30px}
 </style>
 </head>
 <body>
@@ -11355,6 +11366,8 @@ async function carregarPortfolio(){
     try { pf.membros = (await api.list('membros', { order:'nome' })).filter(m => m.papel === 'dono' || m.papel === 'equipe'); } catch { pf.membros = []; }
     pf.semTabela = false;
     if (!pf.atual || !pfAtual()) pf.atual = (await garantirPortfolio(euPf())).id;
+    const comFoto = pf.portfolios.filter(x => x.foto_path && !x._fotoUrl);
+    if (comFoto.length){ try { const m = await api.urlsMidia(comFoto.map(x => x.foto_path)); comFoto.forEach(x => x._fotoUrl = m[x.foto_path]); } catch {} }
     await carregarItensPf();
   } catch (e){ pf.semTabela = true; }
   pf.carregado = true; desenharPortfolio();
@@ -11409,8 +11422,9 @@ function desenharPortfolio(){
   el.innerHTML = `
     <div class="pf-topo card">
       <div class="pf-quem"><label for="pf-dono">Portfólio de</label><select id="pf-dono">${opcoes.map(o => `<option value="${esc(o.id)}" ${o.id === selAtual ? 'selected' : ''}>${esc(o.nome)}${o.id === euPf() ? ' (você)' : ''}</option>`).join('')}</select></div>
-      <div class="pf-nome"><b>${esc(p?.nome || '')}</b><small>${esc(p?.bio || '')}</small></div>
-      <div class="pf-bts"><button class="btn btn-claro btn-p" data-pf="ver">${icone('olho')}Ver como o cliente vê</button><button class="btn btn-claro btn-p" data-pf="perfil">${icone('editar')}Nome e WhatsApp</button></div>
+      <span class="pf-foto-mini">${p?._fotoUrl ? `<img src="${esc(p._fotoUrl)}" alt="">` : icone('clientes')}</span>
+      <div class="pf-nome"><b>${esc(String(p?.nome || '').split(/\s*[·|–]\s*/)[0])}</b><small>${esc(p?.cargo || p?.bio || 'Toque em “Editar perfil” para pôr sua foto e seu texto')}</small></div>
+      <div class="pf-bts"><button class="btn btn-claro btn-p" data-pf="ver">${icone('olho')}Ver como o cliente vê</button><button class="btn btn-verde btn-p" data-pf="perfil">${icone('editar')}Editar perfil e foto</button></div>
     </div>
     ${nichos.length ? `<div class="pf-nichos"><span>Link por nicho:</span>${nichos.map(n => `<button class="chip" data-pf="link-nicho" data-n="${esc(n)}" title="Copiar link só de ${esc(n)}">${icone('link')}${esc(n)}</button>`).join('')}</div>` : ''}
     <div class="abas pf-abas" role="tablist"><button class="${pf.aba === 'portfolio' ? 'ativo' : ''}" data-pf="aba" data-a="portfolio">No portfólio <span class="qtd">${pf.itens.length}</span></button><button class="${pf.aba === 'sugestoes' ? 'ativo' : ''}" data-pf="aba" data-a="sugestoes">Sugestões <span class="qtd">${pf.sugestoes.length}</span></button></div>
@@ -11490,22 +11504,43 @@ document.addEventListener('submit', async e => {
 }, true);
 function modalPerfilPf(){
   const p = pfAtual(); if (!p) return;
-  abrirModal(`<form class="modal" id="form-pf-perfil" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <h2 id="mt">Como aparece no link</h2><p class="sub">Isso fica no topo da página do portfólio.</p>
+  const fotoAtual = p._fotoUrl || '';
+  abrirModal(`<form class="modal pf-perfil" id="form-pf-perfil" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Seu portfólio como um site</h2><p class="sub">É o que aparece no topo e no “Sobre” da página do link.</p>
+    <div class="pf-foto-campo"><span class="pf-foto-prev" id="pp-prev">${fotoAtual ? `<img src="${esc(fotoAtual)}" alt="">` : icone('clientes')}</span>
+      <div><label class="btn btn-claro" tabindex="0">${icone('arquivo')}${fotoAtual ? 'Trocar foto' : 'Enviar sua foto'}<input type="file" id="pp-foto" accept="image/*" hidden></label><small>Foto vertical fica mais bonita. Até 10 MB.</small></div></div>
     <div class="campos">
-      <div class="campo largo"><label for="pp-nome">Nome</label><input id="pp-nome" name="nome" required maxlength="60" value="${esc(p.nome)}"></div>
-      <div class="campo largo"><label for="pp-bio">Frase curta</label><input id="pp-bio" name="bio" maxlength="120" value="${esc(p.bio || '')}" placeholder="Ex.: Reels, artes e identidade para marcas que querem crescer"></div>
-      <div class="campo largo"><label for="pp-zap">WhatsApp (botão “Falar comigo”, opcional)</label><input id="pp-zap" name="whatsapp" inputmode="tel" value="${esc(p.whatsapp || '')}" placeholder="(69) 99999-9999"></div>
+      <div class="campo"><label for="pp-nome">Nome</label><input id="pp-nome" name="nome" required maxlength="60" value="${esc(String(p.nome || '').split(/\s*[·|–]\s*/)[0])}"></div>
+      <div class="campo"><label for="pp-cargo">O que você faz</label><input id="pp-cargo" name="cargo" maxlength="60" value="${esc(p.cargo || '')}" placeholder="Designer e editora de vídeo"></div>
+      <div class="campo largo"><label for="pp-bio">Frase de destaque</label><input id="pp-bio" name="bio" maxlength="140" value="${esc(p.bio || '')}" placeholder="Reels, artes e identidade para marcas que querem crescer"></div>
+      <div class="campo largo"><label for="pp-sobre">Sobre você</label><textarea id="pp-sobre" name="sobre" rows="4" maxlength="900" placeholder="Conte em poucas linhas sua história e como você ajuda as marcas.">${esc(p.sobre || '')}</textarea></div>
+      <div class="campo largo"><label for="pp-serv">Serviços (separe por vírgula)</label><input id="pp-serv" name="servicos" maxlength="300" value="${esc(p.servicos || '')}" placeholder="Reels e edição de vídeo, Carrosséis, Identidade visual, Social media"></div>
+      <div class="campo"><label for="pp-zap">WhatsApp</label><input id="pp-zap" name="whatsapp" inputmode="tel" value="${esc(p.whatsapp || '')}" placeholder="(69) 99999-9999"></div>
+      <div class="campo"><label for="pp-insta">Instagram</label><input id="pp-insta" name="instagram" value="${esc(p.instagram || '')}" placeholder="@seuperfil"></div>
     </div>
     <div class="modal-rodape"><button type="button" class="btn btn-fantasma btn-perigo" data-pf="novo-link" style="margin-right:auto">Gerar link novo</button><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Salvar</button></div>
   </form>`);
 }
+document.addEventListener('change', e => {
+  if (e.target.id !== 'pp-foto') return;
+  const f = e.target.files[0]; if (!f) return;
+  if (!f.type.startsWith('image/')){ avisar('Escolha uma imagem.'); e.target.value = ''; return; }
+  if (f.size > 10 * 1024 * 1024){ avisar('A foto passa de 10 MB.'); e.target.value = ''; return; }
+  document.getElementById('pp-prev').innerHTML = `<img src="${URL.createObjectURL(f)}" alt="">`;
+});
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'form-pf-perfil') return;
   e.preventDefault(); e.stopImmediatePropagation();
-  const d = Object.fromEntries(new FormData(e.target)), p = pfAtual();
-  try { const s = await api.update('portfolios', p.id, { nome:d.nome.trim(), bio:d.bio.trim() || null, whatsapp:d.whatsapp.trim() || null }); Object.assign(p, s || d); fecharModal(); desenharPortfolio(); avisar('Salvo.'); }
-  catch (err){ avisar(msgErro(err)); }
+  const f = e.target, d = Object.fromEntries(new FormData(f)), p = pfAtual(), b = f.querySelector('[type=submit]');
+  b.disabled = true; b.textContent = 'Salvando…';
+  try {
+    const obj = { nome:d.nome.trim(), cargo:d.cargo.trim() || null, bio:d.bio.trim() || null, sobre:d.sobre.trim() || null, servicos:d.servicos.trim() || null, whatsapp:d.whatsapp.trim() || null, instagram:d.instagram.trim().replace(/^@/, '') || null };
+    const arq = f.querySelector('#pp-foto')?.files[0];
+    if (arq){ const up = await subirArquivoPf(arq); if (up.path) obj.foto_path = up.path; p._fotoUrl = up.url || URL.createObjectURL(arq); }
+    const s = await api.update('portfolios', p.id, obj); Object.assign(p, s || obj);
+    if (p.foto_path && !p._fotoUrl){ try { const m = await api.urlsMidia([p.foto_path]); p._fotoUrl = m[p.foto_path]; } catch {} }
+    fecharModal(); desenharPortfolio(); avisar('Salvo. Toque em “Ver como o cliente vê” para conferir.');
+  } catch (err){ avisar(/foto_path|cargo|sobre|servicos|instagram/.test(err?.message || '') ? 'Falta rodar o arquivo anya-portfolio.sql no Supabase.' : msgErro(err)); b.disabled = false; b.textContent = 'Salvar'; }
 }, true);
 document.addEventListener('click', async e => {
   const b = e.target.closest?.('[data-pf]'); if (!b) return;
