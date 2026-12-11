@@ -2274,6 +2274,34 @@ div.av-num{cursor:default}
 
 .in-ag{margin:0 0 18px}
 .in-ag .in-tit h2{font-size:17px}
+
+/* gaveta: aprovado / postado */
+.gaveta.modo-aprovado .gav-campos > .campos,.gaveta.modo-aprovado .gav-campos > details.mais,
+.gaveta.modo-aprovado .midia-acoes,.gaveta.modo-aprovado .midia-dica,.gaveta.modo-aprovado .gav-legenda,
+.gaveta.modo-aprovado .lam-acoes,.gaveta.modo-aprovado .aprov-enviar,.gaveta.modo-aprovado .aprov-enviar + .aprov-dica,.gaveta.modo-aprovado .aprov.eq,.gaveta.modo-aprovado .apf-baixar,.gaveta.modo-aprovado .gav-rodape [type=submit],.gaveta.modo-aprovado .gav-rodape [data-acao=excluir-conteudo]{display:none!important}
+.gap{display:flex;flex-direction:column;gap:14px;margin:0 0 18px}
+.gap-selo{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#E3F2EE;color:#0F5F57}
+.gap-selo.pub{background:#0F766E;color:#fff}
+.gap-selo > .i{width:26px;height:26px;flex:none;padding:5px;border-radius:50%;background:#fff;color:#0F766E;box-sizing:border-box}
+.gap-selo b{display:block;font-size:16px}
+.gap-selo small{font-size:13px;opacity:.85}
+.gap-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.gap-info div{background:#F4F7F6;border-radius:12px;padding:10px 12px}
+.gap-info dt{font-size:12px;color:#6B7673;margin:0 0 2px}
+.gap-info dd{margin:0;font-size:14px;font-weight:600;color:#1D2321}
+.gap-postar{border:1px solid #E2EAE7;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.gap-postar label{font-size:14px;font-weight:600}
+.gap-postar small{font-size:12.5px;color:#6B7673}
+.gap-linha{display:flex;gap:8px;flex-wrap:wrap}
+.gap-linha input{flex:1;min-width:150px;padding:10px 12px;border:1px solid #D8DEDC;border-radius:12px;font:inherit;font-size:14px;background:#fff}
+.gap-leg{border:1px solid #E2EAE7;border-radius:16px;padding:14px 16px}
+.gap-leg b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6B7673;margin-bottom:6px}
+.gap-leg p{margin:0;font-size:14px}
+.gap-baixar .bx-botao{width:100%}
+.gap-editar{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:#0F766E;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:4px 0}
+.gap-editar .i{width:16px;height:16px}
+.g-dica{display:block;margin-top:6px;font-size:12.5px;color:#B45309}
+@media (max-width:640px){.gap-info{grid-template-columns:1fr 1fr}.gap-info div:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -11089,7 +11117,7 @@ agendaSemana = function(){
       <header class="sem-cab"><span class="sem-num">${paraData(d).getDate()}</span><span class="sem-dia">${dd === 0 ? 'Hoje' : DIAS_SEMANA[i]}</span>${n ? `<span class="sem-qtd">${n}</span>` : ''}</header>
       ${fora.length ? `<div class="agm-fora">${fora.map(chipAus).join('')}</div>` : ''}
       ${evs.length || tars.length ? `<div class="agm-lista">${evs.map(miniEvento).join('')}${tars.map(miniTarefa).join('')}</div>` : ''}
-      <div class="sem-lista">${ps.map((k, j) => cardConteudo(k, i + j)).join('')}</div>
+      <div class="sem-lista" data-soltar-dia="${d}">${ps.map((k, j) => cardConteudo(k, i + j)).join('')}</div>
       <button class="sem-add" data-acao="novo-evento" data-dia="${d}">${icone('mais')}Compromisso</button>
     </section>`;
   }).join('');
@@ -11126,6 +11154,136 @@ async function desenharSemanaInicio(){
   ag.ref = ref;
   const sem = alvo.querySelector('.ag-semana'), hoje = sem?.querySelector('.sem-col.hoje');
   if (sem && hoje && sem.scrollWidth > sem.clientWidth + 4) sem.scrollLeft = Math.max(0, hoje.offsetLeft - sem.offsetLeft - 12);
+}
+
+/* =====================================================================
+   CONTEÚDO: FORMULÁRIO SIMPLES + TELA "APROVADO / POSTADO"
+   ===================================================================== */
+Object.assign(ICONES, { postado:'<path d="M4 12.5l5 5L20 6.5"/><path d="M4 6.5h7"/>' });
+const fmtDataBR = iso => { if (!iso) return ''; const d = paraData(String(iso).slice(0, 10)); return d.toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' }); };
+function simplificarForm(){
+  const g = document.querySelector('#gaveta .gav-campos'); if (!g || g.dataset.simples) return; g.dataset.simples = '1';
+  const campos = g.querySelector(':scope > .campos'), det = g.querySelector('details.mais'); if (!campos || !det) return;
+  const caixaMais = det.querySelector('.campos');
+  const fmt = campos.querySelector('.formatos')?.closest('.campo'), prazo = document.getElementById('g-prazo')?.closest('.campo');
+  if (fmt) caixaMais.prepend(fmt);
+  if (prazo) fmt ? fmt.after(prazo) : caixaMais.prepend(prazo);
+  const lb = (id, t) => { const l = document.querySelector(`label[for=${id}]`); if (l) l.textContent = t; };
+  lb('g-status', 'Fase'); lb('g-pub', 'Dia de postar');
+  document.getElementById('g-cliente')?.closest('.campo')?.classList.add('largo');
+  const sm = det.querySelector('summary'); if (sm) sm.innerHTML = `Mais opções <small>formato, prazo, objetivo, gancho, roteiro, CTA, recado</small>`;
+  // formato: se nenhum marcado, fica "Post"
+  if (!det.querySelector('[name=formato]:checked')){ const p = det.querySelector('[name=formato][value="Post"]') || det.querySelector('[name=formato]'); if (p) p.checked = true; }
+  const k = state.edit?.k || {};
+  det.open = ['objetivo','gancho','texto','cta','observacao_agencia'].some(x => k[x]) && !state.edit?.novo ? det.open : false;
+}
+// mudar a fase para "Publicado" pergunta o dia em que foi postado
+document.addEventListener('change', e => {
+  if (e.target.id !== 'g-status') return;
+  const pub = document.getElementById('g-pub'), lbl = document.querySelector('label[for=g-pub]'); if (!pub) return;
+  let dica = document.getElementById('g-pub-dica');
+  if (e.target.value === 'publicado'){
+    if (lbl) lbl.textContent = 'Quando foi postado?';
+    if (!pub.value || pub.value > dia(0)) pub.value = dia(0);
+    if (!dica){ pub.insertAdjacentHTML('afterend', '<small class="g-dica" id="g-pub-dica">Confira o dia em que foi postado. É nesse dia que ele fica no calendário.</small>'); }
+    pub.focus();
+  } else { if (lbl) lbl.textContent = 'Dia de postar'; dica?.remove(); }
+});
+
+function painelAprovado(k){
+  const c = clientePorId(k.cliente_id);
+  const pub = k.status === 'publicado';
+  const apr = k.aprovado_em ? new Date(k.aprovado_em).toLocaleDateString('pt-BR', { day:'numeric', month:'long' }) : null;
+  const baixar = typeof botaoBaixarHTML === 'function' && typeof midiasDoConteudo === 'function' ? botaoBaixarHTML(midiasDoConteudo(k), k.titulo) : '';
+  return `<div class="gap" id="gav-aprovado">
+    <div class="gap-selo ${pub ? 'pub' : ''}">${icone('check')}<div><b>${pub ? 'Conteúdo postado' : 'Aprovado pelo cliente'}</b><small>${apr ? `Aprovado em ${apr}` : 'Aprovado'}${pub && k.data_publicacao ? ` · postado ${fmtDataBR(k.data_publicacao)}` : ''}</small></div></div>
+    <dl class="gap-info">
+      <div><dt>Cliente</dt><dd>${esc(c?.nome || '')}</dd></div>
+      <div><dt>Formato</dt><dd>${esc(k.formato || 'Post')}</dd></div>
+      <div><dt>${pub ? 'Postado em' : 'Dia de postar'}</dt><dd>${k.data_publicacao ? esc(maiuscula(fmtDataBR(k.data_publicacao))) : 'Sem data'}</dd></div>
+    </dl>
+    <div class="gap-postar">
+      <label for="gap-dia">${pub ? 'Mudar o dia em que foi postado' : 'Já postou? Escolha o dia'}</label>
+      <div class="gap-linha"><input type="date" id="gap-dia" value="${esc(pub ? (k.data_publicacao || dia(0)) : (k.data_publicacao && k.data_publicacao <= dia(0) ? k.data_publicacao : dia(0)))}">
+        <button type="button" class="btn btn-verde" data-gap="postar">${icone('check')}${pub ? 'Salvar dia' : 'Marcar como postado'}</button></div>
+      ${pub ? '' : `<small>Ele vai para esse dia no calendário e fica como “Publicado”.</small>`}
+    </div>
+    ${k.legenda ? `<div class="gap-leg"><b>Legenda</b><p class="lk-legenda">${esc(k.legenda)}</p></div>` : ''}
+    ${baixar ? `<div class="gap-baixar">${baixar}</div>` : ''}
+    <button type="button" class="gap-editar" data-gap="editar">${icone('editar')}Editar conteúdo</button>
+  </div>`;
+}
+function modoAprovado(ligar){
+  const gav = document.querySelector('#gaveta .gaveta'); if (!gav || !state.edit) return;
+  gav.classList.toggle('modo-aprovado', ligar);
+  document.getElementById('gav-aprovado')?.remove();
+  if (ligar) document.querySelector('#gaveta .gav-campos')?.insertAdjacentHTML('afterbegin', painelAprovado(state.edit.k));
+}
+const _abrirGavetaSimples = abrirGaveta;
+abrirGaveta = function(k, novo = false){
+  _abrirGavetaSimples(k, novo);
+  if (!state.edit) return;
+  simplificarForm();
+  if (!novo && ['aprovado','publicado'].includes(state.edit.k.status)){
+    modoAprovado(true);
+    setTimeout(() => { if (document.activeElement?.id === 'g-titulo') document.activeElement.blur(); }, 80);
+  }
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-gap]'); if (!b || !state.edit) return;
+  e.preventDefault(); e.stopPropagation();
+  if (b.dataset.gap === 'editar'){ modoAprovado(false); document.getElementById('g-titulo')?.focus(); return; }
+  if (b.dataset.gap === 'postar'){
+    const d = document.getElementById('gap-dia')?.value; if (!d){ avisar('Escolha o dia.'); return; }
+    b.disabled = true;
+    try {
+      const k = state.edit.k;
+      const salvo = await api.update('conteudos', k.id, { status:'publicado', data_publicacao:d });
+      Object.assign(k, salvo || { status:'publicado', data_publicacao:d });
+      [acharConteudo(k.id), ...(cont.itens || []), ...(ag.pubs || [])].forEach(x => { if (x && x.id === k.id) Object.assign(x, { status:k.status, data_publicacao:k.data_publicacao }); });
+      const st = document.getElementById('g-status'); if (st) st.value = 'publicado';
+      const pb = document.getElementById('g-pub'); if (pb) pb.value = d;
+      modoAprovado(true);
+      avisar(`Marcado como postado ${['Hoje','Ontem'].includes(rotuloDia(d)) ? rotuloDia(d).toLowerCase() : 'em ' + dataCurta(d)}.`);
+      atualizarBase(); redesenharTelaAtual();
+    } catch (err){ avisar(msgErro(err)); b.disabled = false; }
+  }
+}, true);
+function redesenharTelaAtual(){
+  const p = state.rota?.pagina;
+  if (p === 'conteudos') renderConteudos();
+  else if (p === 'agenda') renderAgenda();
+  else if (p === 'inicio' && typeof desenharSemanaInicio === 'function') desenharSemanaInicio();
+  else window.RECARREGAR?.[p]?.();
+}
+
+/* ---------- Arrastar entre dias funciona também na Agenda e no Início ---------- */
+const _moverConteudoTodo = moverConteudo;
+moverConteudo = async function(id, patch){
+  // arrastou para "Publicado": pergunta o dia
+  if (patch.status === 'publicado' && !patch.data_publicacao){
+    const d = await perguntarDiaPostado(); if (!d) return;
+    patch = { ...patch, data_publicacao:d };
+  }
+  if (state.rota?.pagina === 'conteudos' && cont.itens.some(x => x.id === id)) return _moverConteudoTodo(id, patch);
+  const k = acharConteudo(id); if (!k) return;
+  const copias = () => [k, ...(cont.itens || []), ...(ag.pubs || []), ...(state.base?.semana || [])].filter(x => x && x.id === id);
+  const antes = { ...k };
+  copias().forEach(x => Object.assign(x, patch)); redesenharTelaAtual();
+  try { const salvo = await api.update('conteudos', id, patch); copias().forEach(x => Object.assign(x, salvo || {})); avisar(patch.data_publicacao ? `#${k.numero} foi para ${dataCurta(patch.data_publicacao)}.` : 'Pronto.'); atualizarBase(); }
+  catch (err){ copias().forEach(x => Object.assign(x, antes)); redesenharTelaAtual(); avisar(msgErro(err)); }
+};
+function perguntarDiaPostado(){
+  return new Promise(res => {
+    abrirModal(`<form class="modal" id="form-dia-postado" role="dialog" aria-modal="true" aria-labelledby="mt" style="max-width:420px">
+      <h2 id="mt">Quando foi postado?</h2><p class="sub">O conteúdo vai para esse dia no calendário.</p>
+      <div class="campos"><div class="campo largo"><label for="dp-dia">Dia</label><input id="dp-dia" type="date" required value="${dia(0)}"></div></div>
+      <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-dp="nao">Cancelar</button><button type="submit" class="btn btn-verde">Confirmar</button></div>
+    </form>`);
+    const f = document.getElementById('form-dia-postado');
+    f.addEventListener('submit', ev => { ev.preventDefault(); const v = document.getElementById('dp-dia').value; fecharModal(); res(v || null); });
+    f.querySelector('[data-dp=nao]').addEventListener('click', () => { fecharModal(); res(null); });
+  });
 }
 
 iniciar();
