@@ -2214,6 +2214,39 @@ div.av-num{cursor:default}
 }
 
 .lkeq{margin-top:12px}
+
+/* férias e folgas */
+.aus-chip{display:block;width:100%;box-sizing:border-box;margin:0 0 3px;padding:3px 7px;border:0;border-radius:8px;font:inherit;font-size:11.5px;font-weight:600;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;background:#EEF1F0;color:#3F4A47}
+.aus-chip.t-ferias{background:#E0F2FE;color:#075985}
+.aus-chip.t-recesso{background:#DCFCE7;color:#166534}
+.aus-chip.t-folga{background:#FEF3C7;color:#92400E}
+.aus-chip.t-viagem{background:#EDE9FE;color:#5B21B6}
+.aus-chip.t-compromisso{background:#FCE7F3;color:#9D174D}
+.tg-fora .tg-pubs-dia{padding:3px}
+.mes-dia .aus-chip{font-size:10.5px;padding:2px 5px;margin:2px 0}
+.aus-modal{max-width:560px}
+.aus-lista{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px;max-height:52vh;overflow:auto}
+.aus-linha{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1px solid var(--linha,#e4e9e7);border-radius:14px;background:#fff;font:inherit;text-align:left;cursor:pointer}
+.aus-emoji{font-size:24px;line-height:1}
+.aus-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.aus-txt b{font-size:14.5px}
+.aus-txt small{font-size:12.5px;color:var(--texto-2,#6b7673)}
+.aus-agora{font-size:12px;font-weight:600;color:#0F766E;background:#E3F2EE;border-radius:999px;padding:3px 9px}
+.aus-quando{font-size:12px;color:var(--texto-2,#6b7673)}
+.aus-vazio{color:var(--texto-2,#6b7673);font-size:14px}
+.aus-tipos{display:flex;flex-wrap:wrap;gap:8px}
+.aus-tipos label{cursor:pointer}
+.aus-tipos input{position:absolute;opacity:0;pointer-events:none}
+.aus-tipos span{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--linha,#d8dedc);border-radius:999px;font-size:13.5px;background:#fff}
+.aus-tipos span i{font-style:normal;font-size:17px}
+.aus-tipos input:checked + span{border-color:#0F766E;background:#E3F2EE;color:#0F5F57;font-weight:600}
+.aus-tipos input:focus-visible + span{outline:2px solid #0F766E;outline-offset:2px}
+.aus-aviso{margin:0;padding:10px 12px;border-radius:12px;background:#FFF6E5;color:#7A4B00;font-size:13.5px;line-height:1.45}
+.ag-proj{background:#0F766E;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.ag-proj .i{width:12px;height:12px}
+.chip-cli.agencia{display:inline-flex;align-items:center;gap:6px}
+.chip-cli.agencia .i{width:15px;height:15px}
+.aba-acoes{display:flex;justify-content:flex-end;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -4249,6 +4282,7 @@ function gradeHoras(dias, hh, modo){
         <span class="tg-dnome">${dd === 0 ? 'Hoje' : DIAS_SEMANA[(paraData(d).getDay() + 6) % 7]}</span><span class="tg-dnum">${paraData(d).getDate()}</span>
         <span class="tg-dqtd">${n ? `${n} ${n === 1 ? 'compromisso' : 'compromissos'}` : 'Livre'}</span></button>`;
     }).join('')}</div>
+    ${typeof linhaFora === 'function' ? linhaFora(dias) : ''}
     ${ag.mostrarPubs ? `<div class="tg-linha tg-pubs"><span class="tg-rot">Posts</span>${dias.map(d => `<div class="tg-pubs-dia">${pubsDoDia(d).map(htmlPub).join('')}</div>`).join('')}</div>` : ''}
   </div>`;
   const cols = dias.map(d => {
@@ -4286,12 +4320,14 @@ function agendaDia(){
       <span><b>${esc(e.titulo)}</b><span class="kc-cli"><span class="avatar mini" style="--cor:${esc(corEvento(e))}">${c ? avCli(c) : 'In'}</span><span>${esc(c?.nome || 'Interno')}</span></span></span>
     </div>`; }).join('') : '<p class="sub">Nenhum compromisso. Clique num horário ao lado para marcar.</p>'}
     ${ps.length ? `<h3 class="rd-sub">Publicações</h3>${ps.map(htmlPub).join('')}` : ''}
+    ${typeof ausenciasDoDia === 'function' && ausenciasDoDia(d).length ? `<h3 class="rd-sub">Fora neste dia</h3>${ausenciasDoDia(d).map(chipAus).join('')}` : ''}
   </aside>`;
   return `<div class="dia-layout"><div>${gradeHoras([d], 64, 'dia')}</div>${resumo}</div>`;
 }
 function agendaMes(){
-  return gradeMes(ag.ref, d => [...eventosDoDia(d).map(e => ({ e })), ...pubsDoDia(d).map(k => ({ k }))],
-    x => x.e
+  if (typeof aus !== 'undefined' && !aus.carregado) setTimeout(carregarAusencias, 0);
+  return gradeMes(ag.ref, d => [...(typeof ausenciasDoDia === 'function' ? ausenciasDoDia(d).map(a => ({ a })) : []), ...eventosDoDia(d).map(e => ({ e })), ...pubsDoDia(d).map(k => ({ k }))],
+    x => x.a ? chipAus(x.a) : x.e
       ? `<button class="mes-ev2" style="--cor:${esc(corEvento(x.e))}" data-evento="${esc(x.e.id)}" title="${esc(faixaHorario(x.e))}: ${esc(x.e.titulo)}"><span class="h">${hora(x.e.inicio)}</span><span class="t">${esc(x.e.titulo)}</span></button>`
       : `<button class="mes-pub" style="--cor:${esc(clientePorId(x.k.cliente_id)?.cor || '#0F766E')}" data-conteudo="${esc(x.k.id)}" title="${esc(x.k.formato || 'Post')}: ${esc(x.k.titulo)}"><i></i><span class="t">${esc(x.k.formato || 'Post')}: ${esc(x.k.titulo)}</span></button>`,
     'ag', false);
@@ -10686,6 +10722,281 @@ document.addEventListener('click', async e => {
     avisar(/link_equipe/.test(err?.message || '') ? 'Falta rodar o arquivo anya-link-equipe.sql no Supabase.' : msgErro(err));
   } finally { b.disabled = false; }
 }, true);
+
+/* =====================================================================
+   FÉRIAS, RECESSO E FOLGAS DA EQUIPE (aparece na Agenda com ícone)
+   ===================================================================== */
+Object.assign(ICONES, { estrela:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>' });
+const TIPOS_AUS = { ferias:['🏖️','Férias'], recesso:['🌴','Recesso da agência'], folga:['☕','Folga'], viagem:['✈️','Viagem'], compromisso:['📌','Compromisso pessoal'] };
+const aus = { itens:[], membros:[], carregado:false, carregando:false, semTabela:false };
+async function carregarAusencias(forcar){
+  if (aus.carregando || (aus.carregado && !forcar)) return; aus.carregando = true;
+  if (MODO_DEMO && typeof demo !== 'undefined' && demo && !demo.ausencias) demo.ausencias = [];
+  try { aus.itens = await api.list('ausencias', { gte:{ fim:somarDias(dia(0), -120) }, order:'inicio', limit:800 }); aus.semTabela = false; }
+  catch { aus.itens = []; aus.semTabela = true; }
+  try { aus.membros = (await api.list('membros', { order:'nome' })).filter(m => m.papel === 'dono' || m.papel === 'equipe'); } catch { aus.membros = []; }
+  if (!aus.membros.length && state.membro) aus.membros = [state.membro];
+  aus.carregado = true; aus.carregando = false;
+  if (state.rota?.pagina === 'agenda') renderAgenda();
+  const av = document.getElementById('ev-aviso-aus'); if (av) avisoAusEvento();
+}
+const ausenciasDoDia = d => aus.itens.filter(a => a.inicio <= d && a.fim >= d).sort((a, b) => (a.tipo === 'recesso' ? -1 : 0) - (b.tipo === 'recesso' ? -1 : 0));
+const nomeAus = a => a.tipo === 'recesso' || !a.user_id && !a.nome ? 'Agência toda' : primeiroNome(a.nome || 'Equipe');
+const textoAus = a => `${TIPOS_AUS[a.tipo]?.[0] || '📌'} ${a.tipo === 'recesso' ? 'Recesso' : nomeAus(a)}`;
+const tituloAus = a => `${TIPOS_AUS[a.tipo]?.[1] || ''}${a.tipo === 'recesso' ? '' : ': ' + (a.nome || '')} · ${dataCurtaDt(a.inicio)}${a.fim !== a.inicio ? ' a ' + dataCurtaDt(a.fim) : ''}${a.hora_ini ? `, ${String(a.hora_ini).slice(0, 5)}–${String(a.hora_fim || '').slice(0, 5)}` : ''}${a.obs ? ' · ' + a.obs : ''}`;
+const chipAus = a => `<button type="button" class="aus-chip t-${esc(a.tipo)}" data-aus="${esc(a.id)}" title="${esc(tituloAus(a))}">${esc(textoAus(a))}</button>`;
+function linhaFora(dias){
+  if (!aus.carregado){ setTimeout(carregarAusencias, 0); return ''; }
+  if (!dias.some(d => ausenciasDoDia(d).length)) return '';
+  return `<div class="tg-linha tg-pubs tg-fora"><span class="tg-rot">Fora</span>${dias.map(d => `<div class="tg-pubs-dia">${ausenciasDoDia(d).map(chipAus).join('')}</div>`).join('')}</div>`;
+}
+function listaAusHTML(){
+  const hoje = dia(0);
+  const prox = aus.itens.filter(a => a.fim >= hoje);
+  if (!prox.length) return `<p class="aus-vazio">Ninguém marcou férias ou folga ainda.</p>`;
+  return prox.map(a => `<button type="button" class="aus-linha" data-aus="${esc(a.id)}">
+    <span class="aus-emoji">${TIPOS_AUS[a.tipo]?.[0] || '📌'}</span>
+    <span class="aus-txt"><b>${esc(a.tipo === 'recesso' ? 'Recesso da agência' : (a.nome || 'Equipe'))}</b><small>${esc(TIPOS_AUS[a.tipo]?.[1] || '')} · ${dataCurtaDt(a.inicio)}${a.fim !== a.inicio ? ' a ' + dataCurtaDt(a.fim) : ''}${a.hora_ini ? `, ${String(a.hora_ini).slice(0, 5)}–${String(a.hora_fim || '').slice(0, 5)}` : ''}</small></span>
+    ${a.inicio <= hoje ? '<span class="aus-agora">Agora</span>' : `<span class="aus-quando">${diffDias(a.inicio) === 1 ? 'Amanhã' : `em ${diffDias(a.inicio)} dias`}</span>`}
+  </button>`).join('');
+}
+function modalListaAus(){
+  abrirModal(`<div class="modal aus-modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Férias e folgas da equipe</h2><p class="sub">Cada um marca quando não pode. Aparece na Agenda com o ícone, e o sistema avisa quem for marcar um evento nesse dia.</p>
+    ${aus.semTabela && !MODO_DEMO ? `<div class="aviso">Falta rodar o arquivo <b>anya-ausencias.sql</b> no Supabase.</div>` : ''}
+    <div class="aus-lista" id="aus-lista">${listaAusHTML()}</div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Fechar</button><button type="button" class="btn btn-verde" data-aus-novo>${icone('mais')}Marcar férias ou folga</button></div>
+  </div>`);
+}
+function modalAusencia(a){
+  const e = a || {};
+  const eu = state.user?.id || state.membro?.user_id || state.membro?.id || '';
+  const quem = e.id ? (e.tipo === 'recesso' ? '__todos' : (e.user_id || '')) : eu;
+  const tipo = e.tipo || 'ferias';
+  abrirModal(`<form class="modal aus-modal" id="form-ausencia" data-id="${esc(e.id || '')}" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">${e.id ? 'Editar' : 'Marcar férias ou folga'}</h2><p class="sub">A equipe vê na Agenda e o sistema avisa quem for marcar algo nesses dias.</p>
+    <div class="campos">
+      <div class="campo largo"><label>O que é?</label><div class="aus-tipos">${Object.entries(TIPOS_AUS).map(([k, [em, n]]) => `<label><input type="radio" name="tipo" value="${k}" ${tipo === k ? 'checked' : ''}><span><i>${em}</i>${n}</span></label>`).join('')}</div></div>
+      <div class="campo largo aus-quem"><label for="au-quem">Quem?</label><select id="au-quem" name="quem">
+        ${aus.membros.map(m => { const id = m.user_id || m.id; return `<option value="${esc(id)}" data-nome="${esc(m.nome || m.email || '')}" ${quem === id ? 'selected' : ''}>${esc(m.nome || m.email)}${id === eu ? ' (você)' : ''}</option>`; }).join('')}
+      </select></div>
+      <div class="campo"><label for="au-ini">De</label><input id="au-ini" name="inicio" type="date" required value="${esc(e.inicio || dia(0))}"></div>
+      <div class="campo"><label for="au-fim">Até</label><input id="au-fim" name="fim" type="date" required value="${esc(e.fim || e.inicio || dia(0))}"></div>
+      <div class="campo aus-horas"><label for="au-hi">Das (opcional)</label><input id="au-hi" name="hora_ini" type="time" value="${esc(String(e.hora_ini || '').slice(0, 5))}"></div>
+      <div class="campo aus-horas"><label for="au-hf">Até as</label><input id="au-hf" name="hora_fim" type="time" value="${esc(String(e.hora_fim || '').slice(0, 5))}"></div>
+      <div class="campo largo"><label for="au-obs">Observação (opcional)</label><input id="au-obs" name="obs" maxlength="140" value="${esc(e.obs || '')}" placeholder="Ex.: viagem para a praia, volta dia 21"></div>
+    </div>
+    <div class="modal-rodape">
+      ${e.id ? `<button type="button" class="btn btn-fantasma btn-perigo" data-aus-excluir="${esc(e.id)}" style="margin-right:auto">${icone('lixo')}Excluir</button>` : ''}
+      <button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button>
+      <button type="submit" class="btn btn-verde">Salvar</button>
+    </div>
+  </form>`);
+  ajustarModalAus();
+}
+function ajustarModalAus(){
+  const f = document.getElementById('form-ausencia'); if (!f) return;
+  const t = f.querySelector('[name=tipo]:checked')?.value;
+  f.querySelector('.aus-quem').hidden = t === 'recesso';
+  f.querySelectorAll('.aus-horas').forEach(x => x.hidden = t !== 'compromisso');
+}
+document.addEventListener('change', e => {
+  if (e.target.closest?.('#form-ausencia')){
+    if (e.target.name === 'tipo') ajustarModalAus();
+    if (e.target.id === 'au-ini'){ const f = document.getElementById('au-fim'); if (f && f.value < e.target.value) f.value = e.target.value; }
+  }
+  if (e.target.id === 'ev-data') avisoAusEvento();
+});
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'form-ausencia') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), b = f.querySelector('[type=submit]');
+  if (d.fim < d.inicio){ avisar('A data final não pode ser antes da inicial.'); return; }
+  const opt = f.querySelector('#au-quem')?.selectedOptions[0];
+  const rec = d.tipo === 'recesso';
+  const obj = { tipo:d.tipo, inicio:d.inicio, fim:d.fim, user_id:rec ? null : (d.quem || null), nome:rec ? 'Agência' : (opt?.dataset.nome || ''),
+    hora_ini:d.tipo === 'compromisso' && d.hora_ini ? d.hora_ini : null, hora_fim:d.tipo === 'compromisso' && d.hora_fim ? d.hora_fim : null, obs:(d.obs || '').trim() || null };
+  if (MODO_DEMO && obj.user_id && !/^[0-9a-f-]{36}$/.test(obj.user_id)) {}
+  b.disabled = true;
+  try {
+    const id = f.dataset.id;
+    const salvo = id ? await api.update('ausencias', id, obj) : await api.insert('ausencias', obj);
+    const i = aus.itens.findIndex(x => x.id === salvo.id); if (i >= 0) aus.itens[i] = salvo; else aus.itens.push(salvo);
+    aus.itens.sort((x, y) => x.inicio.localeCompare(y.inicio));
+    fecharModal(); if (state.rota?.pagina === 'agenda') renderAgenda();
+    avisar(`Salvo: ${TIPOS_AUS[obj.tipo][0]} ${TIPOS_AUS[obj.tipo][1]}, ${dataCurtaDt(obj.inicio)}${obj.fim !== obj.inicio ? ' a ' + dataCurtaDt(obj.fim) : ''}.`);
+  } catch (err){ avisar(/ausencias/.test(err?.message || '') ? 'Falta rodar o arquivo anya-ausencias.sql no Supabase.' : msgErro(err)); b.disabled = false; }
+}, true);
+document.addEventListener('click', async e => {
+  const n = e.target.closest?.('[data-aus-novo]'); if (n){ e.preventDefault(); modalAusencia(null); return; }
+  const x = e.target.closest?.('[data-aus-excluir]');
+  if (x){
+    e.preventDefault(); if (!confirm('Excluir?')) return;
+    try { await api.remove('ausencias', x.dataset.ausExcluir); aus.itens = aus.itens.filter(a => a.id !== x.dataset.ausExcluir); fecharModal(); if (state.rota?.pagina === 'agenda') renderAgenda(); avisar('Excluído.'); }
+    catch (err){ avisar(msgErro(err)); }
+    return;
+  }
+  const c = e.target.closest?.('[data-aus]'); if (!c) return;
+  e.preventDefault(); e.stopPropagation();
+  const a = aus.itens.find(z => z.id === c.dataset.aus); if (a) modalAusencia(a);
+}, true);
+// aviso no "Novo evento"
+function avisoAusEvento(){
+  const el = document.getElementById('ev-aviso-aus'), d = document.getElementById('ev-data')?.value; if (!el) return;
+  const l = d ? ausenciasDoDia(d) : [];
+  el.hidden = !l.length;
+  el.innerHTML = l.length ? `<b>Atenção neste dia:</b> ${l.map(a => esc(a.tipo === 'recesso' ? '🌴 recesso da agência' : `${TIPOS_AUS[a.tipo][0]} ${a.nome || 'alguém'} (${TIPOS_AUS[a.tipo][1].toLowerCase()}${a.hora_ini ? `, ${String(a.hora_ini).slice(0, 5)}–${String(a.hora_fim || '').slice(0, 5)}` : ''})`)).join(', ')}` : '';
+}
+const _modalEventoAus = modalEvento;
+modalEvento = function(ev, preset){
+  _modalEventoAus(ev, preset);
+  const campo = document.getElementById('ev-hora')?.closest('.campo');
+  if (campo) campo.insertAdjacentHTML('afterend', `<p class="campo largo aus-aviso" id="ev-aviso-aus" hidden></p>`);
+  if (!aus.carregado) carregarAusencias(); else avisoAusEvento();
+};
+// botão na Agenda
+const _paginaAgendaAus = paginaAgenda;
+paginaAgenda = function(){
+  setTimeout(() => carregarAusencias(), 0);
+  return _paginaAgendaAus().replace('<button class="btn btn-verde" data-acao="novo-evento">', `<button class="btn btn-claro" data-aus-abrir>🏖️ Férias e folgas</button><button class="btn btn-verde" data-acao="novo-evento">`);
+};
+window.PAGINAS_EXTRA.agenda = paginaAgenda;
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-aus-abrir]'); if (!b) return; e.preventDefault(); if (!aus.carregado) carregarAusencias().then(modalListaAus); else modalListaAus(); }, true);
+
+/* ---------- IA: "férias", "recesso", "folga" viram ausência, não evento ---------- */
+if (!TIPOS_AG.some(t => t[0] === 'ausencia')) TIPOS_AG.push(['ausencia', 'Férias / folga / recesso']);
+const RE_AUS = /\b(f[ée]rias|recesso|folga|day ?off)\b/i;
+const _cartaoPropostaAus = cartaoProposta;
+cartaoProposta = function(m, i){
+  if (m.proposta && !m._ausAjustado){
+    m._ausAjustado = true;
+    m.proposta.forEach(x => {
+      if (x.tipo !== 'ausencia' && RE_AUS.test(x.titulo || '')) x.tipo = 'ausencia';
+      if (x.tipo === 'ausencia'){
+        x.ausencia = x.ausencia || (/recesso/i.test(x.titulo) ? 'recesso' : /folga|day ?off/i.test(x.titulo) ? 'folga' : /viagem/i.test(x.titulo) ? 'viagem' : 'ferias');
+        x.data_fim = x.data_fim || x.data;
+      }
+    });
+    // vários dias de "Recesso" viram um período só
+    const juntos = [];
+    m.proposta.forEach(x => {
+      const igual = x.tipo === 'ausencia' && juntos.find(y => y.tipo === 'ausencia' && y.ausencia === x.ausencia && normalizar(y.titulo || '') === normalizar(x.titulo || ''));
+      if (igual){ if (x.data && x.data < igual.data) igual.data = x.data; const f = x.data_fim || x.data; if (f && f > (igual.data_fim || '')) igual.data_fim = f; }
+      else juntos.push(x);
+    });
+    m.proposta = juntos;
+  }
+  let h = _cartaoPropostaAus(m, i);
+  if (!m.proposta || m.agendado) return h;
+  // para ausência: troca "hora" por "até" e mostra o tipo
+  m.proposta.forEach((x, j) => {
+    if (x.tipo !== 'ausencia') return;
+    const extra = `<input type="date" data-f="data_fim" value="${esc(x.data_fim || x.data || '')}" aria-label="Até"><select data-f="ausencia" aria-label="Tipo de ausência">${Object.entries(TIPOS_AUS).map(([k, [em, n]]) => `<option value="${k}" ${x.ausencia === k ? 'selected' : ''}>${em} ${n}</option>`).join('')}</select>`;
+    h = h.replace(new RegExp(`(<div class="agp-item" data-j="${j}">[\\s\\S]*?<input type="time" data-f="hora"[^>]*>)`), `$1${extra}`);
+  });
+  return h;
+};
+document.addEventListener('click', async e => {
+  const ok = e.target.closest?.('[data-agp-ok]'); if (!ok) return;
+  const box = ok.closest('.agp'); const m = lerProposta(box); if (!m) return;
+  const ausItens = m.proposta.filter(x => x.tipo === 'ausencia'); if (!ausItens.length) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const falta = m.proposta.find(x => !x.data || (x.tipo === 'compromisso' && !x.hora));
+  if (falta){ avisar(`Falta ${!falta.data ? 'a data' : 'a hora'} de “${falta.titulo}”.`); return; }
+  ok.disabled = true; ok.textContent = 'Salvando…';
+  await carregarAusencias();
+  let feitos = 0;
+  try {
+    for (const x of ausItens){
+      const rec = x.ausencia === 'recesso';
+      const eu = aus.membros.find(mm => (mm.user_id || mm.id) === state.user?.id) || state.membro;
+      const salvo = await api.insert('ausencias', { tipo:x.ausencia || 'ferias', inicio:x.data, fim:(x.data_fim && x.data_fim >= x.data) ? x.data_fim : x.data, user_id:rec ? null : (state.user?.id || null), nome:rec ? 'Agência' : (eu?.nome || ''), obs:(x.titulo || '').trim() || null });
+      aus.itens.push(salvo); feitos++;
+    }
+    m.proposta = m.proposta.filter(x => x.tipo !== 'ausencia');
+    if (!m.proposta.length){ delete m.proposta; m.agendado = feitos; }
+    renderIA();
+    avisar(`${feitos} ${feitos === 1 ? 'período salvo' : 'períodos salvos'} em Férias e folgas.${m.proposta?.length ? ' Confira os outros itens e toque em Agendar.' : ''}`);
+  } catch (err){ avisar(/ausencias/.test(err?.message || '') ? 'Falta rodar o arquivo anya-ausencias.sql no Supabase.' : msgErro(err)); ok.disabled = false; }
+}, true);
+
+/* ---------- PROJETOS DA AGÊNCIA (sem cliente) ---------- */
+proj.cliente = 'agencia';
+const ehAgenciaProj = p => !p.cliente_id;
+const _chipsClientesProj = chipsClientes;
+chipsClientes = function(ctx, sel){
+  const h = _chipsClientesProj(ctx, sel);
+  if (ctx !== 'proj') return h;
+  return h.replace('<button class="chip-cli todos', `<button class="chip-cli agencia ${sel === 'agencia' ? 'ativo' : ''}" data-acao="filtro-cli" data-ctx="proj" data-valor="agencia">${icone('estrela')}Da agência</button><button class="chip-cli todos`)
+          .replace('>Todos</button>', '>Todos (com clientes)</button>');
+};
+renderProjetos = function(){
+  const corpo = document.getElementById('proj-corpo'); if (!corpo) return;
+  const f = proj.cliente;
+  const itens = proj.itens.filter(p => f === 'agencia' ? ehAgenciaProj(p) : f === 'todos' ? (ehAgenciaProj(p) || clientePorId(p.cliente_id)) : p.cliente_id === f);
+  const tom = { aprovado:'tom-verde', entregue:'tom-verde', aprovacao_cliente:'tom-ambar', alteracoes:'tom-vermelho', revisao_interna:'tom-azul' };
+  const etapas = f === 'agencia' ? ETAPAS.filter(([k]) => !['aprovacao_cliente','alteracoes'].includes(k)) : ETAPAS;
+  corpo.innerHTML = (f === 'agencia' && !itens.length ? `<div class="vazio entra"><p>Nenhum projeto da agência ainda.<br>Ex.: abrir a sala de curso, site novo da agência, campanha própria.</p><button class="btn btn-verde" data-acao="novo-projeto">${icone('mais')}Novo projeto da agência</button></div>` : '') +
+    `<div class="kanban">${etapas.map(([k, l]) => {
+      const lst = itens.filter(p => p.etapa === k);
+      return `<section class="kb-col" data-soltar-etapa="${k}">
+        <header class="kb-cab"><span class="kb-ponto ${tom[k] || ''}"></span>${l}<span class="kb-qtd">${lst.length}</span></header>
+        <div class="kb-lista">${lst.map(cardProjeto).join('') || '<p class="kb-vazio">Arraste para cá</p>'}</div>
+      </section>`;
+    }).join('')}</div>`;
+  document.getElementById('proj-ferr').innerHTML = chipsClientes('proj', proj.cliente);
+  const n = itens.filter(p => p.etapa !== 'entregue').length;
+  document.getElementById('proj-resumo').textContent = f === 'agencia'
+    ? `${n} ${n === 1 ? 'projeto da agência' : 'projetos da agência'} em andamento. Os projetos de clientes ficam dentro de cada cliente.`
+    : `${n} ${n === 1 ? 'projeto em andamento' : 'projetos em andamento'}. Arraste para mudar a etapa.`;
+};
+const _cardProjetoAg = cardProjeto;
+cardProjeto = function(p, i){
+  const h = _cardProjetoAg(p, i);
+  return ehAgenciaProj(p) ? h.replace(/<span class="kc-cli">[\s\S]*?<\/span><\/span>/, `<span class="kc-cli"><span class="avatar mini ag-proj">${icone('estrela')}</span><span>Da agência</span></span>`) : h;
+};
+const _paginaProjetosAg = paginaProjetos;
+const _modalProjetoAg = modalProjeto;
+modalProjeto = function(p){
+  _modalProjetoAg(p);
+  const sel = document.getElementById('pj-cli'); if (!sel) return;
+  sel.required = false;
+  const daAgencia = p ? !p.cliente_id : (state.rota?.pagina === 'projetos' && proj.cliente === 'agencia') || (state.rota?.pagina !== 'cliente' && !state.cli && proj.cliente === 'agencia');
+  sel.insertAdjacentHTML('afterbegin', `<option value="" ${daAgencia ? 'selected' : ''}>Da agência (sem cliente)</option>`);
+  if (daAgencia) sel.value = '';
+  const lbl = document.querySelector('label[for=pj-cli]'); if (lbl) lbl.textContent = 'De quem é?';
+};
+const _salvarProjetoAg = salvarProjeto;
+salvarProjeto = async function(form){
+  const sel = form.querySelector('#pj-cli');
+  if (sel && !sel.value){
+    // projeto da agência: salva sem cliente
+    const d = Object.fromEntries(new FormData(form));
+    const obj = { nome:d.nome.trim(), cliente_id:null, prazo:d.prazo || null, etapa:d.etapa };
+    const b = form.querySelector('[type=submit]'); b.disabled = true;
+    try {
+      const salvo = state.editProjeto ? await api.update('projetos', state.editProjeto, obj) : await api.insert('projetos', obj);
+      const i = proj.itens.findIndex(x => x.id === salvo.id); if (i >= 0) proj.itens[i] = salvo; else proj.itens.push(salvo);
+      fecharModal(); proj.cliente = 'agencia';
+      if (state.rota.pagina === 'projetos') renderProjetos(); else location.hash = '#/projetos';
+      avisar(state.editProjeto ? 'Projeto salvo.' : 'Projeto da agência criado.'); atualizarBase();
+    } catch (err){ avisar(/cliente_id|null value/.test(err?.message || '') ? 'Falta rodar o arquivo anya-ausencias.sql no Supabase (ele libera projeto sem cliente).' : msgErro(err)); b.disabled = false; }
+    return;
+  }
+  return _salvarProjetoAg(form);
+};
+// aba Projetos do cliente: botão de novo projeto e abrir para editar
+abaProjetos = function(){
+  const { projetos } = state.cli;
+  if (!projetos.length) return vazio('Nenhum projeto ainda para este cliente.', `<button class="btn btn-verde" data-acao="novo-projeto">${icone('mais')}Novo projeto</button>`);
+  return `<div class="aba-acoes"><button class="btn btn-verde" data-acao="novo-projeto">${icone('mais')}Novo projeto</button></div><div class="linhas entra">${projetos.map(p => `<div class="linha interativo" data-projeto="${esc(p.id)}" tabindex="0">
+    <div class="linha-tit">${esc(p.nome)}<small>${rotuloEtapa(p.etapa)}</small></div>
+    <div class="barra" title="${progressoEtapa(p.etapa)}% do fluxo"><span style="width:${progressoEtapa(p.etapa)}%"></span></div>
+    <span class="linha-data">${p.prazo ? rotuloDia(p.prazo) : ''}</span>
+  </div>`).join('')}</div>`;
+};
+
+document.addEventListener('change', e => { const f = e.target.closest?.('.agp [data-f=tipo]'); if (f) setTimeout(() => renderIA(), 0); });
 
 iniciar();
 </script>
