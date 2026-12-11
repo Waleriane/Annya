@@ -2302,6 +2302,43 @@ div.av-num{cursor:default}
 .gap-editar .i{width:16px;height:16px}
 .g-dica{display:block;margin-top:6px;font-size:12.5px;color:#B45309}
 @media (max-width:640px){.gap-info{grid-template-columns:1fr 1fr}.gap-info div:last-child{grid-column:1/-1}}
+
+/* portfólio */
+.cfg-pf h2{display:flex;align-items:center;gap:8px}
+.cfg-pf h2 .i{width:20px;height:20px;color:#0F766E}
+.cfg-pf .btn{display:inline-flex;align-items:center;gap:8px;margin-top:6px}
+.pf-topo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 18px;margin:0 0 12px}
+.pf-quem{display:flex;flex-direction:column;gap:4px}
+.pf-quem label{font-size:12px;color:#6B7673}
+.pf-quem select{padding:8px 10px;border:1px solid #D8DEDC;border-radius:10px;font:inherit;font-size:14px;background:#fff}
+.pf-nome{flex:1;min-width:160px;display:flex;flex-direction:column}
+.pf-nome b{font-size:16px}
+.pf-nome small{font-size:13px;color:#6B7673}
+.pf-bts{display:flex;gap:8px;flex-wrap:wrap}
+.pf-nichos,.pf-filtro{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pf-nichos > span{font-size:13px;color:#6B7673;margin-right:2px}
+.pf-nichos .chip{display:inline-flex;align-items:center;gap:5px}
+.pf-nichos .chip .i{width:14px;height:14px}
+.pf-filtro .chip.ativo{background:#0F766E;color:#fff;border-color:#0F766E}
+.pf-abas{margin:4px 0 8px}
+.pf-dica{font-size:13px;color:#6B7673;margin:0 0 12px}
+.pf-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pfi{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #E2EAE7;display:flex;flex-direction:column;position:relative}
+.pfi.destaque{border:2px solid #0F766E}
+.pfi.arrastando{opacity:.4}
+.pfi[draggable=true]{cursor:grab}
+.pfi-arte .arte{border-radius:0;aspect-ratio:4/5}
+.pfi-info{padding:10px 12px 4px;display:flex;flex-direction:column}
+.pfi-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfi-info small{font-size:12.5px;color:#6B7673;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfi-acoes{display:flex;gap:4px;padding:6px 8px 10px}
+.pfi-bt{width:34px;height:34px;border-radius:10px;border:1px solid #E2EAE7;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#5E6B68}
+.pfi-bt .i{width:16px;height:16px}
+.pfi-bt:hover{border-color:#0F766E;color:#0F766E}
+.pfi-bt.on{background:#0F766E;border-color:#0F766E;color:#fff}
+.pfi-add{margin:8px 10px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.pfi-add .i{width:15px;height:15px}
+@media (max-width:640px){.pf-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pf-topo{gap:10px}}
 </style>
 </head>
 <body>
@@ -11285,6 +11322,243 @@ function perguntarDiaPostado(){
     f.querySelector('[data-dp=nao]').addEventListener('click', () => { fecharModal(); res(null); });
   });
 }
+
+/* =====================================================================
+   PORTFÓLIO (um por pessoa + um da agência) — monta sozinho com o que é aprovado
+   ===================================================================== */
+Object.assign(ICONES, { portfolio:'<rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 15l4.5-4.5 4 4 2.5-2.5 6 6"/><circle cx="15.5" cy="8.5" r="1.6"/>' });
+const pf = { membros:[], portfolios:[], atual:null, itens:[], sugestoes:[], aba:'portfolio', carregado:false, semTabela:false, filtroNicho:'' };
+const FORMATOS_PF = ['Reels','Vídeo','Carrossel','Post','Arte','Identidade visual','Stories','Outro'];
+const euPf = () => state.user?.id || state.membro?.user_id || null;
+const nomeNicho = c => { if (!c) return 'Outros'; const n = typeof nichosDoCliente === 'function' ? nichosDoCliente(c) : []; return n.length ? NICHOS[n[0]].nome : (c.segmento || 'Outros'); };
+const pfAtual = () => pf.portfolios.find(p => p.id === pf.atual) || null;
+const slugNicho = n => slugLink(n || '');
+function urlPortfolio(p, nicho){
+  if (!p?.token) return '';
+  let u = linkBonito('portfolio', p.token, p.nome);
+  if (!u){ try { const x = new URL(CONFIG.PORTAL_URL, location.href); x.search = ''; x.searchParams.set('portfolio', p.token); u = x.href; } catch { return ''; } }
+  if (nicho){ const x = new URL(u); x.searchParams.set('n', slugNicho(nicho)); u = x.href; }
+  return u;
+}
+async function garantirPortfolio(userId){
+  let p = pf.portfolios.find(x => (x.user_id || null) === (userId || null));
+  if (p) return p;
+  const m = userId ? (state.membro?.user_id === userId || euPf() === userId ? state.membro : null) : null;
+  const nome = userId ? `${(m?.nome || 'Meu portfólio').split(' ')[0]} · Design e vídeo` : (state.org?.nome || 'Agência');
+  p = await api.insert('portfolios', { token:crypto.randomUUID(), user_id:userId || null, nome, bio:userId ? 'Social media, vídeos e artes' : 'Trabalhos da agência' });
+  pf.portfolios.push(p); return p;
+}
+async function carregarPortfolio(){
+  if (MODO_DEMO && typeof demo !== 'undefined' && demo){ demo.portfolios = demo.portfolios || []; demo.portfolio_itens = demo.portfolio_itens || []; }
+  try {
+    pf.portfolios = await api.list('portfolios', { order:'criado_em' });
+    try { pf.membros = (await api.list('membros', { order:'nome' })).filter(m => m.papel === 'dono' || m.papel === 'equipe'); } catch { pf.membros = []; }
+    pf.semTabela = false;
+    if (!pf.atual || !pfAtual()) pf.atual = (await garantirPortfolio(euPf())).id;
+    await carregarItensPf();
+  } catch (e){ pf.semTabela = true; }
+  pf.carregado = true; desenharPortfolio();
+}
+async function carregarItensPf(){
+  const [itens, conts] = await Promise.all([
+    api.list('portfolio_itens', { eq:{ portfolio_id:pf.atual }, order:'ordem', limit:500 }),
+    api.list('conteudos', { in:{ status:['aprovado','publicado'] }, order:'criado_em', desc:true, limit:300 })
+  ]);
+  pf.itens = itens.sort((a, b) => (b.destaque - a.destaque) || (a.ordem - b.ordem));
+  const usados = new Set(pf.itens.map(i => i.conteudo_id).filter(Boolean));
+  pf.sugestoes = conts.filter(k => !usados.has(k.id) && (k.midia_path || k.midia_url || slidesDe(k).length));
+  await resolverMidias([...pf.itens, ...pf.sugestoes]).catch(() => {});
+}
+function paginaPortfolio(){
+  setTimeout(() => { if (!pf.carregado) carregarPortfolio(); else desenharPortfolio(); }, 0);
+  return `<div class="cab-pagina">
+      <div class="entra"><h1>Portfólio</h1><p class="sub">Monta sozinho com o que o cliente aprova. Você escolhe o que entra e manda o link.</p></div>
+      <div class="cab-acoes entra" style="--i:1"><button class="btn btn-claro" data-pf="fora">${icone('mais')}Trabalho de fora</button><button class="btn btn-verde" data-pf="link">${icone('link')}Copiar link</button></div>
+    </div>
+    <div id="pf-corpo">${esqueleto(6, 300)}</div>`;
+}
+function cardPf(i, n){
+  return `<article class="pfi ${i.destaque ? 'destaque' : ''}" data-pfi="${esc(i.id)}" draggable="true" style="--i:${Math.min(n, 14)}">
+    <div class="pfi-arte">${arteHTML({ ...i, cliente_id:null, titulo:i.titulo, formato:i.formato || 'Post' })}</div>
+    <div class="pfi-info"><b>${esc(i.titulo)}</b><small>${esc(i.nicho || 'Sem nicho')} · ${esc(i.formato || '')}</small></div>
+    <div class="pfi-acoes">
+      <button type="button" class="pfi-bt ${i.destaque ? 'on' : ''}" data-pf="destaque" data-id="${esc(i.id)}" title="${i.destaque ? 'Tirar do destaque' : 'Destacar no topo'}">${icone('estrela')}</button>
+      <button type="button" class="pfi-bt" data-pf="editar" data-id="${esc(i.id)}" title="Editar">${icone('editar')}</button>
+      <button type="button" class="pfi-bt" data-pf="tirar" data-id="${esc(i.id)}" title="Tirar do portfólio">${icone('x')}</button>
+    </div>
+  </article>`;
+}
+function cardSug(k, n){
+  const c = clientePorId(k.cliente_id);
+  return `<article class="pfi sug" style="--i:${Math.min(n, 14)}">
+    <div class="pfi-arte">${arteHTML(k)}</div>
+    <div class="pfi-info"><b>${esc(k.titulo)}</b><small>${esc(c?.nome || '')} · ${esc(nomeNicho(c))}</small></div>
+    <button type="button" class="btn btn-verde pfi-add" data-pf="add" data-id="${esc(k.id)}">${icone('estrela')}Pôr no portfólio</button>
+  </article>`;
+}
+function desenharPortfolio(){
+  const el = document.getElementById('pf-corpo'); if (!el) return;
+  if (pf.semTabela && !MODO_DEMO){ el.innerHTML = `<div class="aviso">Falta um passo: rode o arquivo <b>anya-portfolio.sql</b> no Supabase e crie a função <b>anya-portfolio</b>. Depois feche e abra o app.</div>`; return; }
+  if (!pf.carregado){ el.innerHTML = esqueleto(6, 300); return; }
+  const p = pfAtual();
+  const membros = pf.membros.length ? pf.membros : [state.membro].filter(Boolean);
+  const opcoes = [{ id:'__agencia', nome:'Agência (todos)' }, ...membros.map(m => ({ id:m.user_id || m.id, nome:m.nome || m.email }))];
+  const selAtual = p ? (p.user_id || '__agencia') : '';
+  const nichos = [...new Set(pf.itens.map(i => i.nicho).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const lista = pf.aba === 'portfolio' ? pf.itens.filter(i => !pf.filtroNicho || i.nicho === pf.filtroNicho) : pf.sugestoes;
+  el.innerHTML = `
+    <div class="pf-topo card">
+      <div class="pf-quem"><label for="pf-dono">Portfólio de</label><select id="pf-dono">${opcoes.map(o => `<option value="${esc(o.id)}" ${o.id === selAtual ? 'selected' : ''}>${esc(o.nome)}${o.id === euPf() ? ' (você)' : ''}</option>`).join('')}</select></div>
+      <div class="pf-nome"><b>${esc(p?.nome || '')}</b><small>${esc(p?.bio || '')}</small></div>
+      <div class="pf-bts"><button class="btn btn-claro btn-p" data-pf="ver">${icone('olho')}Ver como o cliente vê</button><button class="btn btn-claro btn-p" data-pf="perfil">${icone('editar')}Nome e WhatsApp</button></div>
+    </div>
+    ${nichos.length ? `<div class="pf-nichos"><span>Link por nicho:</span>${nichos.map(n => `<button class="chip" data-pf="link-nicho" data-n="${esc(n)}" title="Copiar link só de ${esc(n)}">${icone('link')}${esc(n)}</button>`).join('')}</div>` : ''}
+    <div class="abas pf-abas" role="tablist"><button class="${pf.aba === 'portfolio' ? 'ativo' : ''}" data-pf="aba" data-a="portfolio">No portfólio <span class="qtd">${pf.itens.length}</span></button><button class="${pf.aba === 'sugestoes' ? 'ativo' : ''}" data-pf="aba" data-a="sugestoes">Sugestões <span class="qtd">${pf.sugestoes.length}</span></button></div>
+    ${pf.aba === 'portfolio' && nichos.length > 1 ? `<div class="pf-filtro"><button class="chip ${!pf.filtroNicho ? 'ativo' : ''}" data-pf="filtro" data-n="">Todos</button>${nichos.map(n => `<button class="chip ${pf.filtroNicho === n ? 'ativo' : ''}" data-pf="filtro" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : ''}
+    <p class="pf-dica">${pf.aba === 'portfolio' ? 'Arraste para mudar a ordem. A estrela coloca no topo do link. O link mostra só o nicho, nunca o nome do cliente.' : 'Tudo que o cliente aprovou e ainda não está no portfólio. Escolha os melhores.'}</p>
+    <div class="pf-grade" id="pf-grade">${lista.length ? lista.map(pf.aba === 'portfolio' ? cardPf : cardSug).join('')
+      : `<div class="vazio"><p>${pf.aba === 'portfolio' ? 'Seu portfólio ainda está vazio.<br>Veja as Sugestões ou adicione um trabalho de fora.' : 'Nenhuma sugestão agora. Quando o cliente aprovar algo novo, aparece aqui.'}</p>${pf.aba === 'portfolio' ? `<button class="btn btn-verde" data-pf="aba" data-a="sugestoes">Ver sugestões</button>` : ''}</div>`}</div>`;
+}
+async function trocarDonoPf(v){
+  try { const p = await garantirPortfolio(v === '__agencia' ? null : v); pf.atual = p.id; pf.filtroNicho = ''; await carregarItensPf(); desenharPortfolio(); }
+  catch (e){ avisar(msgErro(e)); }
+}
+document.addEventListener('change', e => { if (e.target.id === 'pf-dono') trocarDonoPf(e.target.value); });
+async function adicionarDoSistema(id){
+  const k = pf.sugestoes.find(x => x.id === id); if (!k) return;
+  const c = clientePorId(k.cliente_id);
+  const novo = await api.insert('portfolio_itens', { portfolio_id:pf.atual, conteudo_id:k.id, titulo:k.titulo, nicho:nomeNicho(c), formato:k.formato || 'Post',
+    midia_path:k.midia_path || null, midia_url:k.midia_url || null, midia_tipo:k.midia_tipo || null, slides:k.slides || [], ordem:(Math.max(0, ...pf.itens.map(i => i.ordem || 0)) + 1) });
+  pf.itens.push(novo); pf.sugestoes = pf.sugestoes.filter(x => x.id !== id);
+  await resolverMidias([novo]).catch(() => {});
+  avisar(`Entrou no portfólio como ${novo.nicho}.`);
+}
+function modalItemPf(i){
+  const nichosTodos = [...new Set([...Object.values(NICHOS).map(n => n.nome), ...pf.itens.map(x => x.nicho).filter(Boolean)])];
+  const novo = !i;
+  abrirModal(`<form class="modal" id="form-pf" data-id="${esc(i?.id || '')}" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">${novo ? 'Trabalho de fora' : 'Editar trabalho'}</h2><p class="sub">${novo ? 'Coisas do seu estúdio ou de antes da ANYA. No link aparece só o nicho.' : 'O nome do cliente nunca aparece no link.'}</p>
+    <div class="campos">
+      <div class="campo largo"><label for="pf-tit">Título</label><input id="pf-tit" name="titulo" required maxlength="100" value="${esc(i?.titulo || '')}" placeholder="Ex.: Reels de lançamento de coleção"></div>
+      <div class="campo"><label for="pf-nicho">Nicho</label><input id="pf-nicho" name="nicho" list="pf-nichos" required maxlength="40" value="${esc(i?.nicho || '')}" placeholder="Ex.: Moda"><datalist id="pf-nichos">${nichosTodos.map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
+      <div class="campo"><label for="pf-fmt">Formato</label><select id="pf-fmt" name="formato">${FORMATOS_PF.map(f => `<option ${(i?.formato || 'Reels') === f ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
+      ${novo ? `<div class="campo largo"><label for="pf-arq">Arquivo (vídeo ou imagens; para carrossel, escolha várias)</label><input id="pf-arq" name="arquivos" type="file" accept="image/*,video/*" multiple></div>
+      <div class="campo largo"><label for="pf-link">Ou cole um link (Google Drive, YouTube)</label><input id="pf-link" name="link" type="url" placeholder="https://drive.google.com/file/d/…"><small class="g-dica" style="color:#6B7673">Vídeo com mais de 50 MB: suba no Google Drive, deixe “qualquer pessoa com o link” e cole aqui.</small></div>` : ''}
+    </div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">${novo ? 'Adicionar' : 'Salvar'}</button></div>
+  </form>`);
+}
+async function subirArquivoPf(file){
+  if (file.size > 50 * 1024 * 1024) throw new Error(`“${file.name}” passa de 50 MB. Suba no Google Drive e cole o link.`);
+  if (MODO_DEMO) return { path:null, url:URL.createObjectURL(file), tipo:file.type.startsWith('video') ? 'video' : 'imagem' };
+  const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = `${state.org.id}/portfolio/${novoId()}.${ext}`;
+  const { error } = await sb.storage.from('arquivos').upload(path, file, { contentType:file.type, upsert:false });
+  if (error) throw error;
+  return { path, url:null, tipo:file.type.startsWith('video') ? 'video' : 'imagem' };
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'form-pf') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), b = f.querySelector('[type=submit]');
+  b.disabled = true; const rot = b.textContent;
+  try {
+    const base = { titulo:d.titulo.trim(), nicho:d.nicho.trim(), formato:d.formato };
+    if (f.dataset.id){
+      const s = await api.update('portfolio_itens', f.dataset.id, base);
+      const i = pf.itens.find(x => x.id === f.dataset.id); Object.assign(i, s || base);
+    } else {
+      const arqs = [...(f.querySelector('#pf-arq')?.files || [])], link = (d.link || '').trim();
+      if (!arqs.length && !link) throw new Error('Escolha um arquivo ou cole um link.');
+      const obj = { ...base, portfolio_id:pf.atual, ordem:Math.min(0, ...pf.itens.map(i => i.ordem || 0)) - 1, slides:[] };
+      if (arqs.length > 1){
+        b.textContent = 'Enviando…';
+        for (let n = 0; n < arqs.length; n++){ b.textContent = `Enviando ${n + 1} de ${arqs.length}…`; const up = await subirArquivoPf(arqs[n]); obj.slides.push({ path:up.path, url:up.url, tipo:up.tipo }); }
+        obj.formato = obj.formato === 'Reels' || obj.formato === 'Vídeo' ? 'Carrossel' : obj.formato;
+      } else if (arqs.length === 1){
+        b.textContent = 'Enviando…'; const up = await subirArquivoPf(arqs[0]);
+        Object.assign(obj, { midia_path:up.path, midia_url:up.url, midia_tipo:up.tipo });
+      } else {
+        Object.assign(obj, { midia_url:link, midia_tipo:/drive\.google|youtu|vimeo|\.mp4|\.mov/i.test(link) ? 'video' : 'imagem' });
+      }
+      const s = await api.insert('portfolio_itens', obj);
+      pf.itens.unshift(s); await resolverMidias([s]).catch(() => {});
+      pf.aba = 'portfolio';
+    }
+    fecharModal(); desenharPortfolio(); avisar('Pronto.');
+  } catch (err){ avisar(err?.message && !/fetch|network/i.test(err.message) ? err.message : msgErro(err)); b.disabled = false; b.textContent = rot; }
+}, true);
+function modalPerfilPf(){
+  const p = pfAtual(); if (!p) return;
+  abrirModal(`<form class="modal" id="form-pf-perfil" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Como aparece no link</h2><p class="sub">Isso fica no topo da página do portfólio.</p>
+    <div class="campos">
+      <div class="campo largo"><label for="pp-nome">Nome</label><input id="pp-nome" name="nome" required maxlength="60" value="${esc(p.nome)}"></div>
+      <div class="campo largo"><label for="pp-bio">Frase curta</label><input id="pp-bio" name="bio" maxlength="120" value="${esc(p.bio || '')}" placeholder="Ex.: Reels, artes e identidade para marcas que querem crescer"></div>
+      <div class="campo largo"><label for="pp-zap">WhatsApp (botão “Falar comigo”, opcional)</label><input id="pp-zap" name="whatsapp" inputmode="tel" value="${esc(p.whatsapp || '')}" placeholder="(69) 99999-9999"></div>
+    </div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma btn-perigo" data-pf="novo-link" style="margin-right:auto">Gerar link novo</button><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Salvar</button></div>
+  </form>`);
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'form-pf-perfil') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const d = Object.fromEntries(new FormData(e.target)), p = pfAtual();
+  try { const s = await api.update('portfolios', p.id, { nome:d.nome.trim(), bio:d.bio.trim() || null, whatsapp:d.whatsapp.trim() || null }); Object.assign(p, s || d); fecharModal(); desenharPortfolio(); avisar('Salvo.'); }
+  catch (err){ avisar(msgErro(err)); }
+}, true);
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-pf]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const ac = b.dataset.pf, id = b.dataset.id, p = pfAtual();
+  try {
+    if (ac === 'aba'){ pf.aba = b.dataset.a; desenharPortfolio(); return; }
+    if (ac === 'filtro'){ pf.filtroNicho = b.dataset.n; desenharPortfolio(); return; }
+    if (ac === 'fora'){ if (!pf.atual){ await carregarPortfolio(); } modalItemPf(null); return; }
+    if (ac === 'editar'){ modalItemPf(pf.itens.find(x => x.id === id)); return; }
+    if (ac === 'perfil'){ modalPerfilPf(); return; }
+    if (ac === 'link' || ac === 'link-nicho'){
+      if (!p) return; const url = urlPortfolio(p, ac === 'link-nicho' ? b.dataset.n : '');
+      avisar(await copiarTexto(url) ? (ac === 'link' ? 'Link do portfólio copiado.' : `Link só de ${b.dataset.n} copiado.`) : url); return;
+    }
+    if (ac === 'ver'){ if (p) window.open(urlPortfolio(p, pf.filtroNicho), '_blank', 'noopener'); return; }
+    if (ac === 'novo-link'){
+      if (!confirm('Gerar um link novo? O link antigo para de funcionar.')) return;
+      const s = await api.update('portfolios', p.id, { token:crypto.randomUUID() }); Object.assign(p, s); fecharModal(); avisar('Link novo gerado.'); return;
+    }
+    b.disabled = true;
+    if (ac === 'add'){ await adicionarDoSistema(id); }
+    if (ac === 'destaque'){ const i = pf.itens.find(x => x.id === id); const s = await api.update('portfolio_itens', id, { destaque:!i.destaque }); Object.assign(i, s || { destaque:!i.destaque }); pf.itens.sort((a, c) => (c.destaque - a.destaque) || (a.ordem - c.ordem)); }
+    if (ac === 'tirar'){ if (!confirm('Tirar do portfólio? (O conteúdo continua na ANYA.)')) { b.disabled = false; return; } await api.remove('portfolio_itens', id); const i = pf.itens.find(x => x.id === id); pf.itens = pf.itens.filter(x => x.id !== id); if (i?.conteudo_id){ const [k] = await api.list('conteudos', { eq:{ id:i.conteudo_id } }).catch(() => []); if (k) pf.sugestoes.unshift(k); } }
+    desenharPortfolio();
+  } catch (err){ avisar(/portfolio/.test(err?.message || '') ? 'Falta rodar o arquivo anya-portfolio.sql no Supabase.' : msgErro(err)); b.disabled = false; }
+}, true);
+// arrastar para mudar a ordem (computador)
+let pfArr = null;
+document.addEventListener('dragstart', e => { const c = e.target.closest?.('[data-pfi]'); if (!c) return; pfArr = c; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', c.dataset.pfi); c.classList.add('arrastando'); });
+document.addEventListener('dragover', e => {
+  if (!pfArr) return; const alvo = e.target.closest?.('[data-pfi]'); const g = document.getElementById('pf-grade'); if (!g || !g.contains(e.target)) return;
+  e.preventDefault(); if (!alvo || alvo === pfArr) return;
+  const r = alvo.getBoundingClientRect(); const depois = (e.clientX - r.left) > r.width / 2;
+  alvo[depois ? 'after' : 'before'](pfArr);
+});
+document.addEventListener('dragend', async () => {
+  if (!pfArr) return; pfArr.classList.remove('arrastando'); pfArr = null;
+  const ids = [...document.querySelectorAll('#pf-grade [data-pfi]')].map(x => x.dataset.pfi);
+  const mud = [];
+  ids.forEach((id, n) => { const i = pf.itens.find(x => x.id === id); if (i && i.ordem !== n){ i.ordem = n; mud.push([id, n]); } });
+  pf.itens.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+  try { await Promise.all(mud.map(([id, n]) => api.update('portfolio_itens', id, { ordem:n }))); if (mud.length) avisar('Ordem salva.'); } catch (err){ avisar(msgErro(err)); }
+});
+window.PAGINAS_EXTRA = Object.assign(window.PAGINAS_EXTRA || {}, { portfolio:paginaPortfolio });
+// Configurações: atalho para o portfólio
+const _renderConfigPf = renderConfig;
+renderConfig = function(){
+  _renderConfigPf();
+  const alvo = document.getElementById('cfg'); if (!alvo || alvo.querySelector('.cfg-pf')) return;
+  const sec = `<section class="card cfg cfg-pf entra"><h2>${icone('portfolio')}Portfólio</h2><p class="sub">Monta sozinho com o que o cliente aprova. Cada pessoa tem o seu, e a agência também. Dá para colocar trabalhos de fora e mandar um link com vídeos que tocam.</p><a class="btn btn-verde" href="#/portfolio">${icone('portfolio')}Abrir portfólio</a></section>`;
+  const primeira = alvo.querySelector('section'); primeira ? primeira.insertAdjacentHTML('afterend', sec) : alvo.insertAdjacentHTML('afterbegin', sec);
+};
 
 iniciar();
 </script>

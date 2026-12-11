@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<script>/* link bonito (/aprovar/cliente/codigo) → endereço normal do portal */(function(){var m=location.pathname.match(/\/(aprovar|conteudos|equipe)\/[^\/]+\/([A-Za-z0-9_-]{22})\/?$/);if(!m)return;try{var s=atob(m[2].replace(/-/g,'+').replace(/_/g,'/')+'=='),h='';for(var i=0;i<s.length;i++)h+=('0'+s.charCodeAt(i).toString(16)).slice(-2);var id=h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);var q=new URLSearchParams(location.search);q.set(m[1]==='aprovar'?'aprovar':m[1]==='equipe'?'equipe':'pacote',id);history.replaceState(null,'','/anya-portal.html?'+q.toString()+location.hash)}catch(e){}})();</script>
+<script>/* link bonito (/aprovar/cliente/codigo) → endereço normal do portal */(function(){var m=location.pathname.match(/\/(aprovar|conteudos|equipe|portfolio)\/[^\/]+\/([A-Za-z0-9_-]{22})\/?$/);if(!m)return;try{var s=atob(m[2].replace(/-/g,'+').replace(/_/g,'/')+'=='),h='';for(var i=0;i<s.length;i++)h+=('0'+s.charCodeAt(i).toString(16)).slice(-2);var id=h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);var q=new URLSearchParams(location.search);q.set(m[1]==='aprovar'?'aprovar':m[1]==='equipe'?'equipe':m[1]==='portfolio'?'portfolio':'pacote',id);history.replaceState(null,'','/anya-portal.html?'+q.toString()+location.hash)}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="app-portal.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="portal-192.png">
@@ -722,6 +722,50 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .cp-leg.ok{background:#0F766E;border-color:#0F766E;color:#fff}
 .gav-legenda label .cp-leg{margin:0 0 0 auto;padding:5px 11px;font-size:12.5px}
 .gav-legenda label .cp-leg svg{width:14px;height:14px;color:inherit}
+
+/* portfólio público */
+.pv{max-width:1100px;margin:0 auto;padding:28px 18px 40px}
+.pv-topo{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.pv-logo{width:58px;height:58px;border-radius:18px;object-fit:cover;flex:none}
+.pv-logo.txt{display:inline-flex;align-items:center;justify-content:center;background:#0F766E;color:#fff;font-weight:700;font-size:20px}
+.pv-topo > div{flex:1;min-width:200px}
+.pv-topo h1{margin:0;font-size:26px;letter-spacing:-.01em}
+.pv-topo p{margin:4px 0 0;color:#5E6B68;font-size:15px}
+.pv-tag{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:#E3F2EE;color:#0F5F57;font-size:13px;font-weight:600}
+.pv-zap{display:inline-flex;align-items:center;text-decoration:none}
+.pv-filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.pv-filtros button{border:1px solid #DDE5E2;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:#2B3633}
+.pv-filtros button.on{background:#14302B;border-color:#14302B;color:#fff}
+.pv-sep{width:1px;height:22px;background:#DDE5E2;margin:0 4px}
+.pv-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.pv-item{display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.pv-capa{position:relative;display:block;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:#E8EEEC;box-shadow:0 2px 10px rgba(16,24,22,.08);transition:transform .25s}
+.pv-item:hover .pv-capa{transform:translateY(-3px)}
+.pv-item.dest .pv-capa{box-shadow:0 0 0 3px #0F766E,0 2px 10px rgba(16,24,22,.08)}
+.pv-capa img,.pv-capa video{width:100%;height:100%;object-fit:cover;display:block}
+.pv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);color:#14302B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.pv-qtd{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;border-radius:999px;padding:3px 9px}
+.pv-leg{display:flex;flex-direction:column;padding:0 4px}
+.pv-leg b{font-size:15px}
+.pv-leg small{font-size:13px;color:#6B7673}
+.pv-vazio,.pv-rodape{color:#6B7673;text-align:center}
+.pv-rodape{margin-top:30px;font-size:13px}
+.pv-modal{position:fixed;inset:0;z-index:100;background:rgba(10,18,16,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.pv-caixa{position:relative;width:min(520px,100%);max-height:94vh;overflow:auto;background:#111;border-radius:22px;padding:0 0 14px}
+.pv-x{position:absolute;top:8px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:24px;line-height:1;cursor:pointer}
+.pv-video,.pv-img{display:block;width:100%;max-height:78vh;object-fit:contain;background:#000}
+.pv-frame{position:relative;width:100%;aspect-ratio:9/16;max-height:78vh}
+.pv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pv-car-wrap{position:relative}
+.pv-seta{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:26px;line-height:1;cursor:pointer}
+.pv-seta.e{left:8px}.pv-seta.d{right:8px}
+.pv-car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.pv-lam{flex:0 0 100%;scroll-snap-align:center}
+.pv-lam img,.pv-lam video{width:100%;display:block;max-height:78vh;object-fit:contain;background:#000}
+.pv-dica{color:#cfd8d5;text-align:center;font-size:13px;margin:8px 0 0}
+.pv-info{display:flex;flex-direction:column;padding:12px 16px 0;color:#fff}
+.pv-info small{color:#b9c6c2}
+@media (max-width:640px){.pv{padding:20px 14px 30px}.pv-grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pv-topo h1{font-size:22px}.pv-capa{border-radius:16px}.pv-zap{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -2774,6 +2818,89 @@ document.addEventListener('click', async e => {
   b.classList.toggle('ok', ok); sp.textContent = ok ? 'Legenda copiada!' : 'Não deu para copiar';
   setTimeout(() => { b.classList.remove('ok'); sp.textContent = antes; }, 2000);
 }, true);
+
+/* =====================================================================
+   PÁGINA PÚBLICA DO PORTFÓLIO (?portfolio=TOKEN&n=nicho)
+   ===================================================================== */
+const TOKEN_PF = new URLSearchParams(location.search).get('portfolio');
+const NICHO_PF = new URLSearchParams(location.search).get('n') || '';
+const pv = { dados:null, erro:'', nicho:'', formato:'', aberto:null };
+const slugPf = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const driveIdPf = u => (String(u || '').match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]{10,})/) || [])[1];
+const ytIdPf = u => (String(u || '').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{6,})/) || [])[1];
+async function pfChamar(){
+  if (MODO_DEMO){
+    await new Promise(r => setTimeout(r, 300));
+    const nich = ['Saúde', 'Varejo', 'Limpeza', 'Saúde da mulher'];
+    const itens = demo.conteudos.filter(k => urlDe(k) || slidesDe(k).length).slice(0, 8).map((k, n) => ({ id:k.id, titulo:k.titulo, nicho:nich[n % nich.length], formato:k.formato, destaque:n === 0, midia:urlDe(k), midia_tipo:k.midia_tipo, slides:slidesDe(k).map(s => ({ url:urlSlide(s), tipo:s.tipo || 'imagem' })).filter(s => s.url) }));
+    return { ok:true, nome:'Waleriane · Design e vídeo', bio:'Reels, artes e identidade para marcas que querem crescer', whatsapp:'69999999999', agencia:{ nome:'Agência Demonstração', logo:null }, itens };
+  }
+  const { data, error } = await sb.functions.invoke('anya-portfolio', { body:{ token:TOKEN_PF } });
+  if (error) throw new Error('Não consegui abrir agora. Confira a internet e tente de novo.');
+  if (data?.erro) throw new Error(data.erro);
+  return data;
+}
+function capaPf(i){
+  const s0 = i.slides?.[0], u = s0?.url || i.midia, tipo = s0 ? s0.tipo : i.midia_tipo;
+  const dId = driveIdPf(u), yId = ytIdPf(u);
+  if (dId) return `<img src="https://drive.google.com/thumbnail?id=${dId}&sz=w800" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  if (yId) return `<img src="https://i.ytimg.com/vi/${yId}/hqdefault.jpg" alt="" loading="lazy">`;
+  if (!u) return '';
+  return tipo === 'video' ? `<video src="${esc(u)}#t=0.1" muted playsinline preload="metadata"></video>` : `<img src="${esc(u)}" alt="" loading="lazy">`;
+}
+const ehVideoPf = i => !i.slides?.length && (i.midia_tipo === 'video' || driveIdPf(i.midia) || ytIdPf(i.midia));
+function midiaGrandePf(i){
+  if (i.slides?.length > 1) return `<div class="pv-car-wrap"><button class="pv-seta e" data-pv-seta="-1" aria-label="Anterior">‹</button><button class="pv-seta d" data-pv-seta="1" aria-label="Próxima">›</button><div class="pv-car">${i.slides.map((s, n) => `<div class="pv-lam">${s.tipo === 'video' ? `<video src="${esc(s.url)}" controls playsinline preload="metadata"></video>` : `<img src="${esc(s.url)}" alt="Lâmina ${n + 1}">`}</div>`).join('')}</div></div><p class="pv-dica">Deslize ou use as setas: ${i.slides.length} lâminas</p>`;
+  const u = i.slides?.[0]?.url || i.midia; const dId = driveIdPf(u), yId = ytIdPf(u);
+  if (dId) return `<div class="pv-frame"><iframe src="https://drive.google.com/file/d/${dId}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+  if (yId) return `<div class="pv-frame"><iframe src="https://www.youtube.com/embed/${yId}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+  if ((i.slides?.[0]?.tipo || i.midia_tipo) === 'video') return `<video class="pv-video" src="${esc(u)}" controls autoplay playsinline></video>`;
+  return `<img class="pv-img" src="${esc(u)}" alt="">`;
+}
+function pfRender(){
+  const app = document.getElementById('app');
+  if (!pv.dados && !pv.erro){ app.innerHTML = ESQ_LINK; return; }
+  if (pv.erro){ app.innerHTML = `<div class="lk"><div class="lk-caixa entra"><h1>Não deu para abrir</h1><p class="lk-sub">${esc(pv.erro)}</p></div></div>`; return; }
+  const d = pv.dados; document.title = d.nome || 'Portfólio';
+  let itens = d.itens;
+  const travado = NICHO_PF ? (itens.find(i => slugPf(i.nicho) === NICHO_PF)?.nicho || '') : '';
+  if (NICHO_PF) itens = itens.filter(i => slugPf(i.nicho) === NICHO_PF);
+  const nichos = [...new Set(itens.map(i => i.nicho).filter(Boolean))];
+  const formatos = [...new Set(itens.map(i => i.formato).filter(Boolean))];
+  const vis = itens.filter(i => (!pv.nicho || i.nicho === pv.nicho) && (!pv.formato || i.formato === pv.formato));
+  const zap = String(d.whatsapp || '').replace(/\D/g, '');
+  app.innerHTML = `<div class="pv">
+    <header class="pv-topo entra">
+      ${d.agencia?.logo ? `<img class="pv-logo" src="${esc(d.agencia.logo)}" alt="">` : `<span class="pv-logo txt">${esc(iniciais(String(d.nome || "").split(/[·|\-–]/)[0]))}</span>`}
+      <div><h1>${esc(d.nome)}</h1>${d.bio ? `<p>${esc(d.bio)}</p>` : ''}${travado ? `<span class="pv-tag">${esc(travado)}</span>` : ''}</div>
+      ${zap.length >= 10 ? `<a class="btn btn-verde pv-zap" href="https://wa.me/${zap.length <= 11 ? '55' + zap : zap}?text=${encodeURIComponent('Oi! Vi seu portfólio e quero conversar.')}" target="_blank" rel="noopener">Falar comigo</a>` : ''}
+    </header>
+    ${(nichos.length > 1 && !travado) || formatos.length > 1 ? `<nav class="pv-filtros">
+      ${!travado && nichos.length > 1 ? `<button class="${!pv.nicho ? 'on' : ''}" data-pv-n="">Tudo</button>${nichos.map(n => `<button class="${pv.nicho === n ? 'on' : ''}" data-pv-n="${esc(n)}">${esc(n)}</button>`).join('')}<span class="pv-sep"></span>` : ''}
+      ${formatos.length > 1 ? `${travado || nichos.length <= 1 ? `<button class="${!pv.formato ? 'on' : ''}" data-pv-f="">Tudo</button>` : ''}${formatos.map(f => `<button class="${pv.formato === f ? 'on' : ''}" data-pv-f="${esc(f)}">${esc(f)}</button>`).join('')}` : ''}
+    </nav>` : ''}
+    <main class="pv-grade">${vis.map((i, n) => `<button class="pv-item entra ${i.destaque ? 'dest' : ''}" style="--i:${Math.min(n, 12)}" data-pv-abrir="${esc(i.id)}">
+      <span class="pv-capa">${capaPf(i)}${ehVideoPf(i) ? '<span class="pv-play"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>' : ''}${i.slides?.length > 1 ? `<span class="pv-qtd">${i.slides.length} lâminas</span>` : ''}</span>
+      <span class="pv-leg"><b>${esc(i.titulo)}</b><small>${esc(i.nicho)}${i.formato ? ' · ' + esc(i.formato) : ''}</small></span>
+    </button>`).join('') || '<p class="pv-vazio">Nada por aqui ainda.</p>'}</main>
+    <p class="pv-rodape">${esc(d.agencia?.nome || '')}</p>
+    ${pv.aberto ? (() => { const i = d.itens.find(x => x.id === pv.aberto); return i ? `<div class="pv-modal" data-pv-fechar><div class="pv-caixa" role="dialog" aria-modal="true"><button class="pv-x" data-pv-fechar aria-label="Fechar">×</button>${midiaGrandePf(i)}<div class="pv-info"><b>${esc(i.titulo)}</b><small>${esc(i.nicho)}${i.formato ? ' · ' + esc(i.formato) : ''}</small></div></div></div>` : ''; })() : ''}
+  </div>`;
+}
+document.addEventListener('click', e => {
+  if (!TOKEN_PF) return;
+  const st = e.target.closest?.('[data-pv-seta]'); if (st){ const c = st.parentElement.querySelector('.pv-car'); c.scrollBy({ left:c.clientWidth * Number(st.dataset.pvSeta), behavior:'smooth' }); return; }
+  const a = e.target.closest?.('[data-pv-abrir]'); if (a){ pv.aberto = a.dataset.pvAbrir; pfRender(); return; }
+  const f = e.target.closest?.('[data-pv-fechar]'); if (f && (e.target === f || e.target.classList.contains('pv-x'))){ pv.aberto = null; pfRender(); return; }
+  const n = e.target.closest?.('[data-pv-n]'); if (n){ pv.nicho = n.dataset.pvN; pfRender(); return; }
+  const fm = e.target.closest?.('[data-pv-f]'); if (fm){ pv.formato = fm.dataset.pvF; pfRender(); }
+});
+document.addEventListener('keydown', e => { if (TOKEN_PF && e.key === 'Escape' && pv.aberto){ pv.aberto = null; pfRender(); } });
+const _iniciarPf = iniciar;
+iniciar = async function(){
+  if (TOKEN_PF){ pfRender(); try { pv.dados = await pfChamar(); } catch (e){ pv.erro = e.message; } pfRender(); return; }
+  return _iniciarPf();
+};
 
 iniciar();
 </script>
