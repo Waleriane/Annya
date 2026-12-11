@@ -2247,6 +2247,13 @@ div.av-num{cursor:default}
 .chip-cli.agencia{display:inline-flex;align-items:center;gap:6px}
 .chip-cli.agencia .i{width:15px;height:15px}
 .aba-acoes{display:flex;justify-content:flex-end;margin:0 0 12px}
+
+/* copiar legenda */
+.cp-leg{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border:1px solid #D5DEDB;border-radius:999px;background:#fff;color:#0F5F57;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s}
+.cp-leg:hover{border-color:#0F766E;background:#F1F8F6}
+.cp-leg.ok{background:#0F766E;border-color:#0F766E;color:#fff}
+.gav-legenda label .cp-leg{margin:0 0 0 auto;padding:5px 11px;font-size:12.5px}
+.gav-legenda label .cp-leg svg{width:14px;height:14px;color:inherit}
 </style>
 </head>
 <body>
@@ -10997,6 +11004,36 @@ abaProjetos = function(){
 };
 
 document.addEventListener('change', e => { const f = e.target.closest?.('.agp [data-f=tipo]'); if (f) setTimeout(() => renderIA(), 0); });
+
+/* =====================================================================
+   BOTÃO "COPIAR LEGENDA" (copia a legenda inteira com 1 toque)
+   ===================================================================== */
+async function copiarLegendaTexto(t){
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok; }
+}
+const BT_COPIAR_LEG = '<button type="button" class="cp-leg" data-copiar-legenda><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar legenda</span></button>';
+function porBotoesLegenda(raiz){
+  (raiz || document).querySelectorAll('.lk-legenda, .ap-legenda p, .gav-legenda textarea').forEach(el => {
+    const alvo = el.closest('.gav-legenda') || el;
+    if (alvo.dataset.cpLeg) return; alvo.dataset.cpLeg = '1';
+    if (el.tagName === 'TEXTAREA') el.closest('.gav-legenda').querySelector('label')?.insertAdjacentHTML('beforeend', BT_COPIAR_LEG);
+    else el.insertAdjacentHTML('afterend', BT_COPIAR_LEG);
+  });
+}
+new MutationObserver(() => porBotoesLegenda()).observe(document.documentElement, { childList:true, subtree:true });
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-copiar-legenda]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const caixa = b.closest('.gav-legenda');
+  const el = caixa ? caixa.querySelector('textarea') : b.previousElementSibling;
+  const t = (el?.value ?? el?.innerText ?? '').trim();
+  if (!t){ return; }
+  const ok = await copiarLegendaTexto(t);
+  const sp = b.querySelector('span'), antes = 'Copiar legenda';
+  b.classList.toggle('ok', ok); sp.textContent = ok ? 'Legenda copiada!' : 'Não deu para copiar';
+  setTimeout(() => { b.classList.remove('ok'); sp.textContent = antes; }, 2000);
+}, true);
 
 iniciar();
 </script>
