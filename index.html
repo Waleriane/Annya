@@ -2271,6 +2271,9 @@ div.av-num{cursor:default}
 .agm-check:hover{border-color:#0F766E;color:#0F766E}
 .agm-check.feito{background:#0F766E;border-color:#0F766E;color:#fff}
 .ag-semana .sem-add{margin-top:auto}
+
+.in-ag{margin:0 0 18px}
+.in-ag .in-tit h2{font-size:17px}
 </style>
 </head>
 <body>
@@ -10667,6 +10670,7 @@ paginaInicio = function(){
     </section>
     ${banner}
     <div class="in-kpis">${kpis.map((x, i) => `<a class="in-kpi t${i + 1} entra" style="--i:${i + 1}" href="${x.rota}"><span class="in-kpi-rot">${icone(x.ic)}${x.rot}</span><b>${x.val}</b><small>${esc(x.sub)}</small></a>`).join('')}</div>
+    ${htmlSemanaTons()}
     <div class="in-grade">
       <section class="in-card in-foco entra" style="--i:5" aria-labelledby="t-atencao">
         <div class="in-tit"><h2 id="t-atencao">Foco de hoje${at.length ? `<span class="n" id="n-atencao">${at.length}</span>` : ''}</h2></div>
@@ -10677,8 +10681,7 @@ paginaInicio = function(){
         <section class="in-card in-agenda entra" style="--i:6"><div class="in-tit"><h2>Próximos dias</h2><a class="link" href="#/agenda">Agenda</a></div><div class="dias">${htmlProximosDias()}</div></section>
         ${htmlDatasResumo()}
       </div>
-    </div>
-    ${htmlSemanaTons()}`;
+    </div>`;
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-acao="in-mais"],[data-acao="in-foco"],[data-dtv]'); if (!b) return;
@@ -11105,6 +11108,25 @@ document.addEventListener('click', async e => {
   try { await api.update('tarefas', b.dataset.agTarefa, { feita:true }); ag.tarefas = ag.tarefas.filter(t => t.id !== b.dataset.agTarefa); setTimeout(() => { if (state.rota?.pagina === 'agenda') renderAgenda(); }, 400); avisar('Feito!'); atualizarBase?.(); }
   catch (err){ b.classList.remove('feito'); b.disabled = false; avisar(msgErro(err)); }
 }, true);
+
+/* ---------- Início: a semana da Agenda (mesmos cards) ---------- */
+htmlSemanaTons = function(){
+  setTimeout(desenharSemanaInicio, 0);
+  return `<section class="in-ag entra" style="--i:6" aria-labelledby="t-semana">
+    <div class="in-tit"><h2 id="t-semana">Sua semana</h2><a class="link" href="#/agenda">Abrir agenda</a></div>
+    <div id="in-ag-semana">${typeof esqueleto === 'function' ? esqueleto(7, 260) : ''}</div>
+  </section>`;
+};
+async function desenharSemanaInicio(){
+  const el = document.getElementById('in-ag-semana'); if (!el) return;
+  const ref = ag.ref; ag.ref = dia(0);
+  try { await carregarAgenda(); } catch {}
+  const alvo = document.getElementById('in-ag-semana'); if (!alvo){ ag.ref = ref; return; }
+  alvo.innerHTML = agendaSemana();
+  ag.ref = ref;
+  const sem = alvo.querySelector('.ag-semana'), hoje = sem?.querySelector('.sem-col.hoje');
+  if (sem && hoje && sem.scrollWidth > sem.clientWidth + 4) sem.scrollLeft = Math.max(0, hoje.offsetLeft - sem.offsetLeft - 12);
+}
 
 iniciar();
 </script>
