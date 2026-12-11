@@ -11462,7 +11462,8 @@ function modalItemPf(i){
       <div class="campo largo"><label for="pf-tit">Título</label><input id="pf-tit" name="titulo" required maxlength="100" value="${esc(i?.titulo || '')}" placeholder="Ex.: Reels de lançamento de coleção"></div>
       <div class="campo"><label for="pf-nicho">Nicho</label><input id="pf-nicho" name="nicho" list="pf-nichos" required maxlength="40" value="${esc(i?.nicho || '')}" placeholder="Ex.: Moda"><datalist id="pf-nichos">${nichosTodos.map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
       <div class="campo"><label for="pf-fmt">Formato</label><select id="pf-fmt" name="formato">${FORMATOS_PF.map(f => `<option ${(i?.formato || 'Reels') === f ? 'selected' : ''}>${f}</option>`).join('')}</select></div>
-      ${novo ? `<div class="campo largo"><label for="pf-arq">Arquivo (vídeo ou imagens; para carrossel, escolha várias)</label><input id="pf-arq" name="arquivos" type="file" accept="image/*,video/*" multiple></div>
+      ${novo ? `<div class="campo largo"><label for="pf-arq">Arquivos: pode escolher vários de uma vez</label><input id="pf-arq" name="arquivos" type="file" accept="image/*,video/*" multiple></div>
+      <p class="campo largo g-dica" style="color:#6B7673;margin:-4px 0 0">Formato <b>Carrossel</b>: as imagens viram um carrossel só. Outro formato: cada arquivo entra como um trabalho separado, no mesmo perfil (ótimo para subir as 3 artes de um cliente de uma vez).</p>
       <div class="campo largo"><label for="pf-link">Ou cole um link (Google Drive, YouTube)</label><input id="pf-link" name="link" type="url" placeholder="https://drive.google.com/file/d/…"><small class="g-dica" style="color:#6B7673">Vídeo com mais de 50 MB: suba no Google Drive, deixe “qualquer pessoa com o link” e cole aqui.</small></div>` : ''}
     </div>
     <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">${novo ? 'Adicionar' : 'Salvar'}</button></div>
@@ -11491,6 +11492,17 @@ document.addEventListener('submit', async e => {
       const arqs = [...(f.querySelector('#pf-arq')?.files || [])], link = (d.link || '').trim();
       if (!arqs.length && !link) throw new Error('Escolha um arquivo ou cole um link.');
       const obj = { ...base, portfolio_id:pf.atual, ordem:Math.min(0, ...pf.itens.map(i => i.ordem || 0)) - 1, slides:[] };
+      if (arqs.length > 1 && obj.formato !== 'Carrossel'){
+        // várias artes separadas no mesmo perfil
+        const novos = [];
+        for (let n = 0; n < arqs.length; n++){
+          b.textContent = `Enviando ${n + 1} de ${arqs.length}…`;
+          const up = await subirArquivoPf(arqs[n]);
+          novos.push(await api.insert('portfolio_itens', { ...base, titulo:`${base.titulo} ${n + 1}`, portfolio_id:pf.atual, ordem:obj.ordem - arqs.length + n, slides:[], midia_path:up.path, midia_url:up.url, midia_tipo:up.tipo }));
+        }
+        pf.itens.unshift(...novos); await resolverMidias(novos).catch(() => {});
+        pf.aba = 'portfolio'; fecharModal(); desenharPortfolio(); avisar(`${novos.length} trabalhos adicionados em ${base.nicho}.`); return;
+      }
       if (arqs.length > 1){
         b.textContent = 'Enviando…';
         for (let n = 0; n < arqs.length; n++){ b.textContent = `Enviando ${n + 1} de ${arqs.length}…`; const up = await subirArquivoPf(arqs[n]); obj.slides.push({ path:up.path, url:up.url, tipo:up.tipo }); }

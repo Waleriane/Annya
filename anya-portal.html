@@ -843,6 +843,40 @@ body.pvs-corpo{background:#F6F4EF}
   .pvs-sobre-foto{max-width:280px}
 }
 @media (max-width:480px){.pvs-leg b{font-size:15px}.pvs-leg small{font-size:12.5px}.pvs-capa{border-radius:18px}.pvs-selo{left:50%;transform:translateX(-50%);bottom:-14px;white-space:nowrap}.pvs-num{gap:24px}.pvs-bt-p{display:none}}
+
+/* portfólio: seções no estilo do site da Waleriane */
+body.pvs-corpo{background:#F5F4F1 radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.95),transparent 55%) fixed,radial-gradient(ellipse at 85% 60%,rgba(255,255,255,.8),transparent 50%) fixed}
+.pvs h1,.pvs h2,.pvs-marca,.pvs-num dt{font-family:'Cormorant Garamond','Fraunces',Georgia,serif;font-weight:400}
+.pvp-grupo{margin:0 0 clamp(40px,6vw,80px)}
+.pvp-tit{text-align:center;margin:0 0 clamp(20px,3vw,36px);font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.01em}
+.pvp-palco{position:relative}
+.pvp-trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pvp-trilho::-webkit-scrollbar{display:none}
+.pvp-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center}
+.pvp-tres{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,34px);width:100%;padding:10px 0}
+.pvp-item{background:none;border:0;padding:0;cursor:pointer;flex:0 0 auto;transition:transform .35s}
+.pvp-item.lado{width:clamp(150px,24vw,300px)}
+.pvp-item.meio{width:clamp(190px,30vw,370px)}
+.pvp-item .pvs-capa{border-radius:6px;box-shadow:0 14px 34px rgba(20,30,28,.16)}
+.pvp-item:hover{transform:translateY(-4px)}
+.pvp-perfil{margin:22px 0 0;font-size:clamp(18px,2vw,24px);font-weight:600;color:#14302B}
+.pvp-seta{position:absolute;top:44%;z-index:2;width:44px;height:44px;border:0;background:none;font-size:44px;line-height:1;color:#14302B;cursor:pointer;opacity:.75}
+.pvp-seta:hover{opacity:1}
+.pvp-seta.e{left:-6px}.pvp-seta.d{right:-6px}
+.pvp-pontos{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.pvp-pontos button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#C9C7C1;cursor:pointer}
+.pvp-pontos button.on{background:#14302B}
+@media (max-width:700px){
+  .pvp-trilho{display:block;overflow:visible}
+  .pvp-slide{width:100%;min-width:0;margin:0 0 28px}
+  .pvp-pontos{display:none}
+  .pvp-perfil{margin-top:12px}
+  .pvp-tres{box-sizing:border-box;max-width:100vw;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 8vw;gap:14px;scrollbar-width:none}
+  .pvp-tres::-webkit-scrollbar{display:none}
+  .pvp-item.lado,.pvp-item.meio{width:64vw;scroll-snap-align:center}
+  .pvp-tres.n1{justify-content:center}
+  .pvp-seta{display:none}
+}
 </style>
 </head>
 <body>
@@ -2934,6 +2968,54 @@ function midiaGrandePf(i){
   if ((i.slides?.[0]?.tipo || i.midia_tipo) === 'video') return `<video class="pv-video" src="${esc(u)}" controls autoplay playsinline></video>`;
   return `<img class="pv-img" src="${esc(u)}" alt="">`;
 }
+const GRUPOS_PF = [['Artes estáticas', f => /post|arte|stories|banner|convite|cart/i.test(f || '') || !f], ['Carrosséis', f => /carross/i.test(f || '')], ['Vídeos', f => /reels|v[ií]deo/i.test(f || '')], ['Identidade visual', f => /identidade|logo/i.test(f || '')], ['Outros', () => true]];
+function gruposPf(itens){
+  const usados = new Set(), out = [];
+  GRUPOS_PF.forEach(([nome, teste]) => {
+    const l = itens.filter(i => !usados.has(i.id) && teste(i.formato)); l.forEach(i => usados.add(i.id));
+    if (!l.length) return;
+    // um "perfil" por nicho; mais de 3 no mesmo nicho vira mais de um slide
+    const porNicho = new Map(); l.forEach(i => { const n = i.nicho || 'Outros'; if (!porNicho.has(n)) porNicho.set(n, []); porNicho.get(n).push(i); });
+    const slides = []; porNicho.forEach((arr, n) => { for (let k = 0; k < arr.length; k += 3) slides.push({ nicho:n, itens:arr.slice(k, k + 3) }); });
+    out.push({ nome, slides });
+  });
+  return out;
+}
+function itemPfHTML(i, pos){
+  return `<button class="pvp-item ${pos}" data-pv-abrir="${esc(i.id)}"><span class="pvs-capa">${capaPf(i)}${ehVideoPf(i) ? '<span class="pv-play"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>' : ''}${i.slides?.length > 1 ? `<span class="pv-qtd">${i.slides.length} lâminas</span>` : ''}</span></button>`;
+}
+function grupoPfHTML(g, gi){
+  return `<section class="pvp-grupo" data-pvp="${gi}">
+    <h2 class="pvp-tit">${esc(g.nome)}</h2>
+    <div class="pvp-palco">
+      ${g.slides.length > 1 ? `<button class="pvp-seta e" data-pvp-ir="-1" aria-label="Anterior">‹</button><button class="pvp-seta d" data-pvp-ir="1" aria-label="Próximo">›</button>` : ''}
+      <div class="pvp-trilho">${g.slides.map((s, si) => {
+        const ord = s.itens.length === 3 ? [s.itens[1], s.itens[0], s.itens[2]] : s.itens;
+        const pos = s.itens.length === 3 ? ['meio', 'lado', 'lado'] : s.itens.map(() => 'lado');
+        const vis = s.itens.length === 3 ? [ord[1], ord[0], ord[2]] : s.itens;
+        const posVis = s.itens.length === 3 ? ['lado', 'meio', 'lado'] : (s.itens.length === 1 ? ['meio'] : ['lado', 'lado']);
+        return `<div class="pvp-slide" data-si="${si}"><div class="pvp-tres n${s.itens.length}">${vis.map((i, k) => itemPfHTML(i, posVis[k])).join('')}</div><p class="pvp-perfil">Perfil ${esc(s.nicho)}</p></div>`;
+      }).join('')}</div>
+    </div>
+    ${g.slides.length > 1 ? `<div class="pvp-pontos">${g.slides.map((_, si) => `<button class="${si === 0 ? 'on' : ''}" data-pvp-ponto="${si}" aria-label="Perfil ${si + 1}"></button>`).join('')}</div>` : ''}
+  </section>`;
+}
+function pvpIr(grupo, idx){
+  const tr = grupo.querySelector('.pvp-trilho'), n = tr.children.length;
+  idx = (idx + n) % n; tr.scrollTo({ left:tr.clientWidth * idx, behavior:'smooth' });
+  grupo.querySelectorAll('.pvp-pontos button').forEach((b, k) => b.classList.toggle('on', k === idx));
+  grupo.dataset.atual = idx;
+}
+document.addEventListener('click', e => {
+  if (!TOKEN_PF) return;
+  const s = e.target.closest?.('[data-pvp-ir]'); if (s){ const g = s.closest('.pvp-grupo'); pvpIr(g, Number(g.dataset.atual || 0) + Number(s.dataset.pvpIr)); return; }
+  const p = e.target.closest?.('[data-pvp-ponto]'); if (p){ pvpIr(p.closest('.pvp-grupo'), Number(p.dataset.pvpPonto)); }
+}, true);
+document.addEventListener('scroll', e => {
+  const tr = e.target; if (!tr.classList?.contains('pvp-trilho')) return;
+  const g = tr.closest('.pvp-grupo'), idx = Math.round(tr.scrollLeft / tr.clientWidth);
+  if (String(idx) !== g.dataset.atual){ g.dataset.atual = idx; g.querySelectorAll('.pvp-pontos button').forEach((b, k) => b.classList.toggle('on', k === idx)); }
+}, true);
 function pfRender(){
   const app = document.getElementById('app');
   if (!pv.dados && !pv.erro){ app.innerHTML = `<div class="pvs-carregando"><span></span></div>`; return; }
@@ -2968,15 +3050,8 @@ function pfRender(){
       <div class="pvs-hero-foto"><span class="pvs-blob"></span><div class="pvs-foto">${foto}</div><span class="pvs-selo">Disponível para novos projetos</span></div>
     </header>
     <section class="pvs-sec" id="trabalhos">
-      <div class="pvs-sec-cab"><p class="pvs-olho">Trabalhos</p><h2>${travado ? `Projetos de ${esc(travado.toLowerCase())}` : 'Projetos selecionados'}</h2></div>
-      ${(nichos.length > 1 && !travado) || formatos.length > 1 ? `<div class="pvs-filtros">
-        ${!travado && nichos.length > 1 ? `<button class="${!pv.nicho ? 'on' : ''}" data-pv-n="">Tudo</button>${nichos.map(n => `<button class="${pv.nicho === n ? 'on' : ''}" data-pv-n="${esc(n)}">${esc(n)}</button>`).join('')}` : ''}
-        ${formatos.length > 1 ? `<span class="pvs-sep"></span>${travado || nichos.length <= 1 ? `<button class="${!pv.formato ? 'on' : ''}" data-pv-f="">Todos</button>` : ''}${formatos.map(f => `<button class="${pv.formato === f ? 'on' : ''} fmt" data-pv-f="${esc(f)}">${esc(f)}</button>`).join('')}` : ''}
-      </div>` : ''}
-      <div class="pvs-grade">${vis.map((i, n) => `<button class="pvs-item ${i.destaque ? 'dest' : ''}" style="--i:${Math.min(n, 12)}" data-pv-abrir="${esc(i.id)}">
-        <span class="pvs-capa">${capaPf(i)}${ehVideoPf(i) ? '<span class="pv-play"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>' : ''}${i.slides?.length > 1 ? `<span class="pv-qtd">${i.slides.length} lâminas</span>` : ''}${i.destaque ? '<span class="pvs-dest">Destaque</span>' : ''}</span>
-        <span class="pvs-leg"><b>${esc(i.titulo)}</b><small>${esc(i.nicho)}${i.formato ? ' · ' + esc(i.formato) : ''}</small></span>
-      </button>`).join('') || '<p class="pv-vazio">Nada por aqui ainda.</p>'}</div>
+      ${travado ? `<p class="pvs-olho" style="text-align:center">Perfil ${esc(travado)}</p>` : ''}
+      ${itens.length ? gruposPf(itens).map(grupoPfHTML).join('') : '<p class="pv-vazio">Nada por aqui ainda.</p>'}
     </section>
     ${d.sobre || d.servicos?.length ? `<section class="pvs-sec pvs-sobre" id="sobre">
       <div class="pvs-sobre-foto">${foto}</div>
@@ -3002,7 +3077,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (TOKEN_PF && e.key === 'Escape' && pv.aberto){ pv.aberto = null; pfRender(); } });
 const _iniciarPf = iniciar;
 iniciar = async function(){
-  if (TOKEN_PF){ const lf = document.createElement('link'); lf.rel = 'stylesheet'; lf.href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap'; document.head.appendChild(lf); pfRender(); try { pv.dados = await pfChamar(); } catch (e){ pv.erro = e.message; } pfRender(); return; }
+  if (TOKEN_PF){ const lf = document.createElement('link'); lf.rel = 'stylesheet'; lf.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap'; document.head.appendChild(lf); pfRender(); try { pv.dados = await pfChamar(); } catch (e){ pv.erro = e.message; } pfRender(); return; }
   return _iniciarPf();
 };
 
