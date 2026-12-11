@@ -2254,6 +2254,23 @@ div.av-num{cursor:default}
 .cp-leg.ok{background:#0F766E;border-color:#0F766E;color:#fff}
 .gav-legenda label .cp-leg{margin:0 0 0 auto;padding:5px 11px;font-size:12.5px}
 .gav-legenda label .cp-leg svg{width:14px;height:14px;color:inherit}
+
+/* agenda: semana em cards */
+.ag-semana .sem-col{display:flex;flex-direction:column}
+.agm-fora{display:flex;flex-direction:column;gap:3px;margin:0 0 6px}
+.agm-lista{display:flex;flex-direction:column;gap:5px;margin:0 0 8px}
+.agm{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:7px 9px;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(16,24,22,.06);font:inherit;text-align:left;cursor:pointer;border-left:3px solid var(--cor,#8B9290)}
+.agm:hover{box-shadow:0 2px 8px rgba(16,24,22,.1)}
+.agm-hora{flex:none;font-size:11.5px;font-weight:700;color:var(--cor,#5E6B68)}
+.agm-txt{min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.agm-txt b{font-size:12.5px;font-weight:600;color:#1D2321;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agm-txt small{font-size:11px;color:#6B7673;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agm-tar{cursor:default;border-left-color:#C9CECC}
+.agm-check{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid #B9C2BF;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:transparent}
+.agm-check .i{width:13px;height:13px}
+.agm-check:hover{border-color:#0F766E;color:#0F766E}
+.agm-check.feito{background:#0F766E;border-color:#0F766E;color:#fff}
+.ag-semana .sem-add{margin-top:auto}
 </style>
 </head>
 <body>
@@ -11033,6 +11050,60 @@ document.addEventListener('click', async e => {
   const sp = b.querySelector('span'), antes = 'Copiar legenda';
   b.classList.toggle('ok', ok); sp.textContent = ok ? 'Legenda copiada!' : 'Não deu para copiar';
   setTimeout(() => { b.classList.remove('ok'); sp.textContent = antes; }, 2000);
+}, true);
+
+/* =====================================================================
+   AGENDA — SEMANA EM CARDS (posts grandes, compromissos pequenos)
+   ===================================================================== */
+ag.tarefas = [];
+const _carregarAgendaCards = carregarAgenda;
+carregarAgenda = async function(forcar){
+  const antes = ag.janela;
+  await _carregarAgendaCards(forcar);
+  if (ag.janela !== antes || forcar || !ag._tarJanela){
+    try { ag.tarefas = await api.list('tarefas', { eq:{ feita:false }, gte:{ prazo:ag.janela[0] }, lte:{ prazo:ag.janela[1] }, order:'prazo', limit:400 }); } catch { ag.tarefas = []; }
+    ag._tarJanela = ag.janela;
+  }
+};
+function miniEvento(e){
+  const c = clientePorId(e.cliente_id);
+  return `<button class="agm agm-ev" style="--cor:${esc(corEvento(e))}" data-evento="${esc(e.id)}" title="${esc(faixaHorario(e))}: ${esc(e.titulo)}">
+    <span class="agm-hora">${hora(e.inicio)}</span><span class="agm-txt"><b>${esc(e.titulo)}</b><small>${esc(c?.nome || 'Interno')}</small></span></button>`;
+}
+function miniTarefa(t){
+  const c = clientePorId(t.cliente_id);
+  return `<div class="agm agm-tar"><button class="agm-check" data-ag-tarefa="${esc(t.id)}" aria-label="Marcar como feita">${icone('check')}</button><span class="agm-txt"><b>${esc(t.titulo)}</b><small>${esc(c?.nome || 'Lembrete')}</small></span></div>`;
+}
+agendaSemana = function(){
+  const ini = inicioSemana(ag.ref);
+  if (typeof aus !== 'undefined' && !aus.carregado) setTimeout(carregarAusencias, 0);
+  const cols = [...Array(7)].map((_, i) => {
+    const d = somarDias(ini, i), dd = diffDias(d);
+    const evs = eventosDoDia(d), tars = (ag.tarefas || []).filter(t => t.prazo === d), ps = pubsDoDia(d).sort(ordemNoDia);
+    const fora = typeof ausenciasDoDia === 'function' ? ausenciasDoDia(d) : [];
+    const n = evs.length + tars.length + ps.length;
+    return `<section class="sem-col ag-col ${dd === 0 ? 'hoje' : ''} ${dd < 0 ? 'passado' : ''}" aria-label="${maiuscula(paraData(d).toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' }))}">
+      <header class="sem-cab"><span class="sem-num">${paraData(d).getDate()}</span><span class="sem-dia">${dd === 0 ? 'Hoje' : DIAS_SEMANA[i]}</span>${n ? `<span class="sem-qtd">${n}</span>` : ''}</header>
+      ${fora.length ? `<div class="agm-fora">${fora.map(chipAus).join('')}</div>` : ''}
+      ${evs.length || tars.length ? `<div class="agm-lista">${evs.map(miniEvento).join('')}${tars.map(miniTarefa).join('')}</div>` : ''}
+      <div class="sem-lista">${ps.map((k, j) => cardConteudo(k, i + j)).join('')}</div>
+      <button class="sem-add" data-acao="novo-evento" data-dia="${d}">${icone('mais')}Compromisso</button>
+    </section>`;
+  }).join('');
+  return `<div class="semana ag-semana">${cols}</div>`;
+};
+const _renderAgendaCards = renderAgenda;
+renderAgenda = function(){
+  _renderAgendaCards();
+  const sem = document.querySelector('.ag-semana'), hoje = sem?.querySelector('.sem-col.hoje');
+  if (sem && hoje && sem.scrollWidth > sem.clientWidth + 4) sem.scrollLeft = Math.max(0, hoje.offsetLeft - sem.offsetLeft - 12);
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-ag-tarefa]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  b.classList.add('feito'); b.disabled = true;
+  try { await api.update('tarefas', b.dataset.agTarefa, { feita:true }); ag.tarefas = ag.tarefas.filter(t => t.id !== b.dataset.agTarefa); setTimeout(() => { if (state.rota?.pagina === 'agenda') renderAgenda(); }, 400); avisar('Feito!'); atualizarBase?.(); }
+  catch (err){ b.classList.remove('feito'); b.disabled = false; avisar(msgErro(err)); }
 }, true);
 
 iniciar();
