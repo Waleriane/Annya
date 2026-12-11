@@ -2940,6 +2940,7 @@ function pfRender(){
   if (pv.erro){ app.innerHTML = `<div class="lk"><div class="lk-caixa entra"><h1>Não deu para abrir</h1><p class="lk-sub">${esc(pv.erro)}</p></div></div>`; return; }
   document.body.classList.add('pvs-corpo');
   const d = pv.dados; document.title = d.nome || 'Portfólio';
+  const ag = d.tipo === 'agencia';
   let itens = d.itens;
   const travado = NICHO_PF ? (itens.find(i => slugPf(i.nicho) === NICHO_PF)?.nicho || '') : '';
   if (NICHO_PF) itens = itens.filter(i => slugPf(i.nicho) === NICHO_PF);
@@ -2948,20 +2949,20 @@ function pfRender(){
   const vis = itens.filter(i => (!pv.nicho || i.nicho === pv.nicho) && (!pv.formato || i.formato === pv.formato));
   const nVideos = itens.filter(ehVideoPf).length;
   const zap = String(d.whatsapp || '').replace(/\D/g, '');
-  const linkZap = zap.length >= 10 ? `https://wa.me/${zap.length <= 11 ? '55' + zap : zap}?text=${encodeURIComponent('Oi! Vi seu portfólio e quero conversar sobre um projeto.')}` : '';
+  const linkZap = zap.length >= 10 ? `https://wa.me/${zap.length <= 11 ? '55' + zap : zap}?text=${encodeURIComponent(ag ? 'Oi! Vi o portfólio de vocês e quero conversar sobre um projeto.' : 'Oi! Vi seu portfólio e quero conversar sobre um projeto.')}` : '';
   const insta = (d.instagram || '').replace(/^@/, '').trim();
   const [nomeCurto, ...resto] = String(d.nome || '').split(/\s*[·|–-]\s*/);
   const cargo = d.cargo || resto.join(' · ');
   const zapBt = (cls, txt) => linkZap ? `<a class="pvs-bt ${cls}" href="${linkZap}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.2 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 3.9 3.5 2.3.9 2.3.6 2.8.6.4 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.3z"/></svg>${txt}</a>` : '';
   const foto = d.foto ? `<img src="${esc(d.foto)}" alt="${esc(nomeCurto)}">` : `<span class="pvs-foto-ini">${esc(iniciais(nomeCurto))}</span>`;
   app.innerHTML = `<div class="pvs">
-    <nav class="pvs-nav"><a class="pvs-marca" href="#topo">${esc(nomeCurto)}</a><div class="pvs-links"><a href="#trabalhos">Trabalhos</a>${d.sobre || d.servicos?.length ? '<a href="#sobre">Sobre</a>' : ''}<a href="#contato">Contato</a></div>${zapBt('pvs-bt-p', 'Falar comigo')}</nav>
+    <nav class="pvs-nav"><a class="pvs-marca" href="#topo">${esc(nomeCurto)}</a><div class="pvs-links"><a href="#trabalhos">Trabalhos</a>${d.sobre || d.servicos?.length ? '<a href="#sobre">Sobre</a>' : ''}<a href="#contato">Contato</a></div>${zapBt('pvs-bt-p', ag ? 'Fale com a gente' : 'Falar comigo')}</nav>
     <header class="pvs-hero" id="topo">
       <div class="pvs-hero-txt">
-        <p class="pvs-olho">${esc(cargo || 'Portfólio')}${travado ? ` · <b>${esc(travado)}</b>` : ''}</p>
+        <p class="pvs-olho">${esc(cargo || (ag ? 'Agência de marketing' : 'Portfólio'))}${travado ? ` · <b>${esc(travado)}</b>` : ''}</p>
         <h1>${esc(nomeCurto)}</h1>
         ${d.bio ? `<p class="pvs-bio">${esc(d.bio)}</p>` : ''}
-        <div class="pvs-ctas"><a class="pvs-bt pvs-bt-escuro" href="#trabalhos">Ver trabalhos <span aria-hidden="true">↓</span></a>${zapBt('pvs-bt-claro', 'Falar comigo')}</div>
+        <div class="pvs-ctas"><a class="pvs-bt pvs-bt-escuro" href="#trabalhos">Ver trabalhos <span aria-hidden="true">↓</span></a>${zapBt('pvs-bt-claro', ag ? 'Fale com a gente' : 'Falar comigo')}</div>
         <dl class="pvs-num"><div><dt>${itens.length}</dt><dd>${itens.length === 1 ? 'trabalho' : 'trabalhos'}</dd></div>${nichos.length ? `<div><dt>${nichos.length}</dt><dd>${nichos.length === 1 ? 'nicho' : 'nichos'}</dd></div>` : ''}${nVideos ? `<div><dt>${nVideos}</dt><dd>${nVideos === 1 ? 'vídeo' : 'vídeos'}</dd></div>` : ''}</dl>
       </div>
       <div class="pvs-hero-foto"><span class="pvs-blob"></span><div class="pvs-foto">${foto}</div><span class="pvs-selo">Disponível para novos projetos</span></div>
@@ -2979,11 +2980,11 @@ function pfRender(){
     </section>
     ${d.sobre || d.servicos?.length ? `<section class="pvs-sec pvs-sobre" id="sobre">
       <div class="pvs-sobre-foto">${foto}</div>
-      <div><p class="pvs-olho">Sobre</p><h2>Prazer, ${esc(nomeCurto.split(' ')[0])}</h2>${d.sobre ? `<p class="pvs-sobre-txt">${esc(d.sobre)}</p>` : ''}
-        ${d.servicos?.length ? `<p class="pvs-olho pvs-mt">O que eu faço</p><ul class="pvs-servicos">${d.servicos.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}</div>
+      <div><p class="pvs-olho">Sobre</p><h2>${ag ? `Prazer, somos a ${esc(nomeCurto)}` : `Prazer, ${esc(nomeCurto.split(' ')[0])}`}</h2>${d.sobre ? `<p class="pvs-sobre-txt">${esc(d.sobre)}</p>` : ''}
+        ${d.servicos?.length ? `<p class="pvs-olho pvs-mt">${ag ? 'O que fazemos' : 'O que eu faço'}</p><ul class="pvs-servicos">${d.servicos.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}</div>
     </section>` : ''}
     <footer class="pvs-fim" id="contato">
-      <h2>Vamos criar algo juntos?</h2><p>Conte sua ideia e eu te respondo.</p>
+      <h2>Vamos criar algo juntos?</h2><p>${ag ? 'Conte sua ideia e a gente te responde.' : 'Conte sua ideia e eu te respondo.'}</p>
       <div class="pvs-ctas">${zapBt('pvs-bt-branco', 'Chamar no WhatsApp')}${insta ? `<a class="pvs-bt pvs-bt-contorno" href="https://instagram.com/${encodeURIComponent(insta)}" target="_blank" rel="noopener">@${esc(insta)}</a>` : ''}</div>
       <small>${esc(d.agencia?.nome || '')}</small>
     </footer>
