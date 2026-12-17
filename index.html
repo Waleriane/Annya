@@ -12589,6 +12589,53 @@ document.addEventListener('click', e => {
   abrirVisor(m._visor.itens, +b.dataset.gvVisor, m._visor.titulo);
 }, true);
 
+/* =====================================================================
+   BAIXAR VÁRIOS DO DRIVE: baixa de verdade (o navegador bloqueava as janelas)
+   ===================================================================== */
+function nomeOrigDrive(url){
+  for (const g of (typeof gv !== 'undefined' ? gv.itens : []) || []){
+    for (const a of [...(g.arquivos || []), ...(g.editado ? [g.editado] : [])]) if (a.url === url && a.nome) return a.nome;
+  }
+  return null;
+}
+const _baixarMidiasOrig = baixarMidias;
+baixarMidias = async function(lista, base, botao){
+  lista = (lista || []).filter(x => x && x.url);
+  const temDrive = lista.some(x => _BX_RE.test(x.url));
+  if (!temDrive || MODO_DEMO || typeof tokenDrive !== 'function' || !state.org?.drive_conectado) return _baixarMidiasOrig(lista, base, botao);
+  const rot = botao ? botao.innerHTML : '';
+  const msg = t => { if (botao) botao.innerHTML = `<span>${t}</span>`; };
+  let t; try { t = await tokenDrive(); } catch { return _baixarMidiasOrig(lista, base, botao); }
+  const urlApi = x => { const id = x.url.match(_BX_RE)?.[1]; return id ? `https://www.googleapis.com/drive/v3/files/${id}?alt=media&access_token=${encodeURIComponent(t.token)}` : x.url; };
+  const nomeDe = (x, i, tipo) => { const o = nomeOrigDrive(x.url); return o || _bxNome(base, i, lista.length, tipo || (x.tipo === 'imagem' ? 'image/jpeg' : 'video/mp4')); };
+  // computador (Chrome/Edge): escolhe a pasta uma vez e salva tudo direto, sem limite de tamanho
+  if (window.showDirectoryPicker && !/android|iphone|ipad/i.test(navigator.userAgent)){
+    let pasta;
+    try { pasta = await showDirectoryPicker({ mode:'readwrite', startIn:'downloads' }); } catch { return; }
+    if (botao) botao.disabled = true;
+    let ok = 0;
+    try {
+      for (let i = 0; i < lista.length; i++){
+        const x = lista[i];
+        try {
+          const r = await fetch(urlApi(x)); if (!r.ok || !r.body) throw 0;
+          const total = +r.headers.get('content-length') || 0;
+          const arq = await pasta.getFileHandle(nomeDe(x, i, r.headers.get('content-type')).replace(/[\\/:*?"<>|]/g, '-'), { create:true });
+          const w = await arq.createWritable();
+          let feito = 0;
+          const conta = new TransformStream({ transform(ch, c){ feito += ch.byteLength; msg(`Baixando ${i + 1} de ${lista.length}${total ? ' · ' + Math.round(feito / total * 100) + '%' : ''}`); c.enqueue(ch); } });
+          await r.body.pipeThrough(conta).pipeTo(w);
+          ok++;
+        } catch { }
+      }
+      avisar(ok === lista.length ? `${ok} ${ok > 1 ? 'arquivos salvos' : 'arquivo salvo'} na pasta “${pasta.name}”.` : `${ok} de ${lista.length} salvos. Os outros não baixaram — tente de novo.`);
+    } finally { if (botao){ botao.disabled = false; botao.innerHTML = rot; } }
+    return;
+  }
+  // celular e outros navegadores: baixa um por um com o endereço direto e salva/compartilha
+  return _baixarMidiasOrig(lista.map(x => _BX_RE.test(x.url) ? { ...x, url:urlApi(x), _orig:x.url } : x), base, botao);
+};
+
 iniciar();
 </script>
 
