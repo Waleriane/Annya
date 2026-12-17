@@ -1,5 +1,5 @@
 /* ANYA — motor do app (funciona offline e recebe notificações) */
-const VERSAO = 'anya-v50';
+const VERSAO = 'anya-v51';
 const BASICO = ['./', './index.html', './anya-portal.html', './anya-v2-192.png', './portal-192.png', './selo-notificacao.png'];
 
 self.addEventListener('install', e => {

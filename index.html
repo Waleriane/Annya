@@ -2572,6 +2572,9 @@ body.sem-fin .cli-sub-abas [data-aba="financeiro"],body.sem-fin .cli-sub-abas [d
 
 .gv-dia-campo[hidden]{display:none!important}
 .gv-origem span{display:inline-flex;align-items:center;gap:6px}.gv-origem svg{width:16px;height:16px}
+
+.gv-tit-campo[hidden]{display:none!important}
+.gv-cont-dica{display:block;margin-top:6px;font-size:12px;color:#6B7572}
 </style>
 </head>
 <body>
@@ -11833,7 +11836,7 @@ renderConfig = function(){
    GRAVAÇÕES — vídeos brutos → edição → aprovação da equipe → cliente
    ===================================================================== */
 Object.assign(ICONES, { camera:'<path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.5-2h6l1.5 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>' });
-if (!MENU.some(m => m[0] === 'gravacoes')) MENU.splice(MENU.findIndex(m => m[0] === 'conteudos') + 1, 0, ['gravacoes', 'Gravações', 'camera']);
+if (!MENU.some(m => m[0] === 'gravacoes')) MENU.splice(MENU.findIndex(m => m[0] === 'conteudos') + 1, 0, ['gravacoes', 'Material bruto', 'camera']);
 const gv = { itens:[], membros:[], conts:{}, carregado:false, semTabela:false, filtro:'editar' };
 const ETAPAS_GV = {
   para_editar:['Para editar','tom-ambar'], editando:['Editando','tom-azul'], revisao_equipe:['Revisão da equipe','tom-roxo'],
@@ -11863,8 +11866,8 @@ async function carregarGravacoes(){
 function paginaGravacoes(){
   setTimeout(carregarGravacoes, 0);
   return `<div class="cab-pagina">
-      <div class="entra"><h1>Gravações</h1><p class="sub">Os vídeos brutos da equipe, organizados por vídeo. Tudo vai para o Drive da agência.</p></div>
-      <div class="cab-acoes entra" style="--i:1"><button class="btn btn-verde" data-gv="enviar">${icone('mais')}Enviar vídeo</button></div>
+      <div class="entra"><h1>Material bruto</h1><p class="sub">Vídeos e fotos brutos da equipe (gravados, gerados ou baixados). Tudo vai para o Drive da agência.</p></div>
+      <div class="cab-acoes entra" style="--i:1"><button class="btn btn-verde" data-gv="enviar">${icone('mais')}Enviar material</button></div>
     </div>
     <div id="gv-corpo">${esqueleto(4, 140)}</div>`;
 }
@@ -11873,7 +11876,7 @@ function thumbGv(a){
   return a.tipo === 'imagem' ? `<img src="${esc(a.url)}" alt="" loading="lazy">` : `<video src="${esc(a.url)}#t=0.1" muted playsinline preload="metadata"></video>`;
 }
 function etapaVisivel(g){
-  const k = g.conteudo_id ? gv.conts[g.conteudo_id] : null;
+  const k = g.conteudo_id && ['com_cliente','pronto'].includes(g.status) ? gv.conts[g.conteudo_id] : null;
   if (!k) return ETAPAS_GV[g.status] || ['', ''];
   if (['aprovado','publicado'].includes(k.status)) return ['Cliente aprovou','tom-verde'];
   if (k.status === 'alteracao_solicitada') return ['Cliente pediu ajuste','tom-vermelho'];
@@ -11897,7 +11900,7 @@ function desenharGravacoes(){
   el.innerHTML = `${!driveAtivo() && !MODO_DEMO ? `<div class="aviso">O Google Drive não está conectado: vídeos acima de 50 MB não vão subir. Conecte em Configurações → Google Drive.</div>` : ''}
     <div class="gv-filtros">${Object.entries(FILTROS_GV).map(([k, [n, f]]) => `<button class="chip ${gv.filtro === k ? 'ativo' : ''}" data-gv="filtro" data-f="${k}">${n} <span>${gv.itens.filter(f).length}</span></button>`).join('')}</div>
     ${lista.length ? [...grupos.entries()].map(([ch, gs]) => { const [d, onde] = ch.split('|'); return `<section class="gv-dia"><h3>${esc(maiuscula(paraData(d).toLocaleDateString('pt-BR', { weekday:'short', day:'numeric', month:'short' }).replace(/\./g, '')))} · ${esc(onde)}</h3><div class="gv-lista">${gs.map(cartaoGv).join('')}</div></section>`; }).join('')
-      : `<div class="vazio entra"><p>${gv.itens.length ? 'Nada aqui com esse filtro.' : 'Nenhuma gravação ainda.<br>Gravou no cliente? Envie aqui em vez de mandar no WhatsApp.'}</p>${gv.itens.length ? '' : `<button class="btn btn-verde" data-gv="enviar">${icone('mais')}Enviar vídeo</button>`}</div>`}`;
+      : `<div class="vazio entra"><p>${gv.itens.length ? 'Nada aqui com esse filtro.' : 'Nenhum material ainda.<br>Gravou, gerou ou baixou um vídeo ou foto? Envie aqui em vez de mandar no WhatsApp.'}</p>${gv.itens.length ? '' : `<button class="btn btn-verde" data-gv="enviar">${icone('mais')}Enviar material</button>`}</div>`}`;
 }
 
 /* ---------- enviar ---------- */
@@ -11907,13 +11910,14 @@ function modalEnviarGv(){
   gvArqs = [];
   const clientes = (state.base?.clientes || []).filter(c => c.status !== 'finalizado').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   abrirModal(`<form class="modal gv-modal" id="form-gv" role="dialog" aria-modal="true" aria-labelledby="mt">
-    <h2 id="mt">Enviar vídeo</h2><p class="sub">Escolha os arquivos e diga que vídeo eles vão virar.</p>
+    <h2 id="mt">Enviar material</h2><p class="sub">Escolha os arquivos e diga em qual conteúdo eles vão virar.</p>
     <div class="campos">
-      <div class="campo largo"><label>De onde vem?</label><div class="aus-tipos gv-origem"><label><input type="radio" name="origem" value="gravacao" checked><span>${icone('camera')}Nós gravamos</span></label><label><input type="radio" name="origem" value="pronto"><span>${icone('arquivo')}Vídeo pronto (gerado ou baixado)</span></label></div></div>
+      <div class="campo largo"><label>De onde vem?</label><div class="aus-tipos gv-origem"><label><input type="radio" name="origem" value="gravacao" checked><span>${icone('camera')}Nós gravamos</span></label><label><input type="radio" name="origem" value="pronto"><span>${icone('arquivo')}Pronto (gerado ou baixado)</span></label></div></div>
       <div class="campo largo gv-drop"><label>1. Arquivos (pode escolher vários)</label><label class="gv-escolher" for="gv-arq">${icone('arquivo')}<span>Escolher vídeos ou fotos</span><small>ou arraste aqui · pode escolher de novo para somar mais</small></label><input id="gv-arq" type="file" accept="video/*,image/*" multiple hidden><ul class="gv-lista-arq" id="gv-lista-arq"></ul><small class="gv-qtd" id="gv-qtd"></small></div>
       <div class="campo"><label for="gv-cli">2. É para quem?</label><select id="gv-cli" name="cliente_id"><option value="">Agência (nosso)</option>${clientes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join('')}</select></div>
       <div class="campo gv-dia-campo"><label for="gv-dia">Dia da gravação</label><input id="gv-dia" name="data_gravacao" type="date" value="${dia(0)}"></div>
-      <div class="campo largo"><label for="gv-tit">3. Que vídeo vai virar?</label><input id="gv-tit" name="titulo" required maxlength="100" placeholder="Ex.: Reels tobogã novo"></div>
+      <div class="campo largo"><label for="gv-cont">3. Vai virar qual conteúdo?</label><select id="gv-cont" name="conteudo_id"><option value="">Um novo (escrever o nome)</option></select><small class="gv-cont-dica">Os conteúdos já lançados no sistema aparecem aqui.</small></div>
+      <div class="campo largo gv-tit-campo"><label for="gv-tit">Nome do novo conteúdo</label><input id="gv-tit" name="titulo" required maxlength="100" placeholder="Ex.: Reels tobogã novo"></div>
       <div class="campo largo gv-modo" hidden><label>Esses arquivos são…</label><div class="aus-tipos"><label><input type="radio" name="modo" value="um" checked><span>Um vídeo só (takes)</span></label><label><input type="radio" name="modo" value="cada"><span>Cada arquivo é um vídeo</span></label></div></div>
       <div class="campo"><label for="gv-ed">Quem vai editar?</label><select id="gv-ed" name="editor_id">${opcoesMembros('')}</select></div>
       <div class="campo"><label for="gv-rec">Recado para quem edita</label><input id="gv-rec" name="recado" maxlength="300" placeholder="Ex.: usar o take 2 no começo"></div>
@@ -12005,7 +12009,7 @@ document.addEventListener('submit', async e => {
   const f = e.target, d = Object.fromEntries(new FormData(f)), b = f.querySelector('[type=submit]');
   const files = gvArqs.slice(); if (!files.length){ avisar('Escolha os arquivos.'); return; }
   const cliente = clientePorId(d.cliente_id), ed = gv.membros.find(m => (m.user_id || m.id) === d.editor_id);
-  const base = { cliente_id:d.cliente_id || null, data_gravacao:d.data_gravacao || dia(0), recado:(d.recado || '').trim() || null, status:'para_editar',
+  const base = { ...(d.conteudo_id ? { conteudo_id:d.conteudo_id } : {}), cliente_id:d.cliente_id || null, data_gravacao:d.data_gravacao || dia(0), recado:(d.recado || '').trim() || null, status:'para_editar',
     gravado_por:meuIdGv(), gravado_por_nome:meuNomeGv(), editor_id:d.editor_id || null, editor_nome:ed ? nomeMembro(ed) : null };
   b.disabled = true; const rot = b.innerHTML;
   try {
@@ -12093,14 +12097,17 @@ document.addEventListener('click', async e => {
     }
     if (ac === 'cliente'){
       b.disabled = true;
-      const k = await api.insert('conteudos', { cliente_id:g.cliente_id, titulo:g.titulo, formato:'Reels', status:'revisao_interna',
+      const dadosK = { status:'revisao_interna',
         midia_url:g.editado?.path ? null : (g.editado?.url || null), midia_path:g.editado?.path || null, midia_tipo:g.editado?.tipo || 'video',
-        aprovado_equipe_por:g.aprovado_por || null, aprovado_equipe_nome:g.aprovado_por_nome || null, aprovado_equipe_em:g.aprovado_em || new Date().toISOString() });
+        aprovado_equipe_por:g.aprovado_por || null, aprovado_equipe_nome:g.aprovado_por_nome || null, aprovado_equipe_em:g.aprovado_em || new Date().toISOString() };
+      let k = null;
+      if (g.conteudo_id){ try { const r = await api.update('conteudos', g.conteudo_id, dadosK); const velho = (state.base?.conteudos || []).find(x => x.id === g.conteudo_id) || (await api.list('conteudos', { eq:{ id:g.conteudo_id } }).catch(() => []))[0]; if (velho || r) k = { ...(velho || {}), ...(r || {}), ...dadosK, id:g.conteudo_id }; } catch {} }
+      if (!k) k = await api.insert('conteudos', { cliente_id:g.cliente_id, titulo:g.titulo, formato:'Reels', ...dadosK });
       await salvarGv(g, { conteudo_id:k.id, status:'com_cliente' }); gv.conts[k.id] = k;
       fecharModal(); atualizarBase?.();
       if (window.resolverMidias) await resolverMidias([k]).catch(() => {});
       abrirGaveta(k);
-      avisar('Conteúdo criado com o vídeo. Escreva a legenda, escolha o dia e toque em “Enviar ao cliente”.');
+      avisar(g.conteudo_id === k.id ? 'O vídeo entrou no conteúdo. Confira a legenda e o dia e toque em “Enviar ao cliente”.' : 'Conteúdo criado com o vídeo. Escreva a legenda, escolha o dia e toque em “Enviar ao cliente”.');
       return;
     }
     if (ac === 'ver-conteudo'){
@@ -12425,6 +12432,37 @@ document.addEventListener('change', e => {
   const f = e.target.closest('#form-gv'), pronto = e.target.value === 'pronto';
   const c = f.querySelector('.gv-dia-campo'); if (c) c.hidden = pronto;
   if (pronto){ const d = f.querySelector('#gv-dia'); if (d) d.value = dia(0); }
+});
+
+/* material bruto: escolher o conteúdo que já existe */
+let contsGv = null;
+async function encherContsGv(){
+  const sel = document.getElementById('gv-cont'); if (!sel) return;
+  if (!contsGv){ try { contsGv = (await api.list('conteudos', { select:'id,numero,titulo,cliente_id,status,formato', order:'numero', desc:true, limit:400 })).filter(k => !['publicado'].includes(k.status)); } catch { contsGv = []; } setTimeout(() => contsGv = null, 60000); }
+  const cli = document.getElementById('gv-cli')?.value || '', atual = sel.value;
+  const lista = contsGv.filter(k => !cli || k.cliente_id === cli);
+  const nomeCli = id => clientePorId(id)?.nome || 'Agência';
+  const grupos = {}; lista.forEach(k => (grupos[nomeCli(k.cliente_id)] ||= []).push(k));
+  sel.innerHTML = '<option value="">Um novo (escrever o nome)</option>' + Object.keys(grupos).sort((a, b) => a.localeCompare(b, 'pt-BR')).map(g => `<optgroup label="${esc(g)}">${grupos[g].map(k => `<option value="${esc(k.id)}">#${esc(k.numero ?? '')} ${esc(k.titulo || 'Sem título')}${k.formato ? ' · ' + esc(k.formato) : ''} (${esc(STATUS_CONTEUDO[k.status] || k.status)})</option>`).join('')}</optgroup>`).join('');
+  if (lista.some(k => k.id === atual)) sel.value = atual;
+  const dica = document.querySelector('.gv-cont-dica'); if (dica) dica.textContent = lista.length ? `${lista.length} conteúdo${lista.length > 1 ? 's' : ''} ${cli ? 'desse cliente' : 'no sistema'} para escolher.` : 'Nenhum conteúdo lançado ainda para esse cliente. Escreva o nome abaixo.';
+  ligarContGv();
+}
+function ligarContGv(){
+  const sel = document.getElementById('gv-cont'), tit = document.getElementById('gv-tit'), campo = document.querySelector('.gv-tit-campo'); if (!sel || !tit) return;
+  const k = sel.value && (contsGv || []).find(x => x.id === sel.value);
+  if (k){
+    tit.value = k.titulo || ('Conteúdo #' + k.numero); campo.hidden = true;
+    const c = document.getElementById('gv-cli'); if (c && c.value !== (k.cliente_id || '')){ c.value = k.cliente_id || ''; }
+    const um = document.querySelector('#form-gv [name=modo][value=um]'); if (um) um.checked = true;
+  } else { if (campo.hidden) tit.value = ''; campo.hidden = false; }
+}
+const _modalEnviarGvCont = modalEnviarGv;
+modalEnviarGv = function(){ _modalEnviarGvCont(); encherContsGv(); };
+document.addEventListener('change', e => {
+  if (!e.target.closest?.('#form-gv')) return;
+  if (e.target.id === 'gv-cont') ligarContGv();
+  else if (e.target.id === 'gv-cli') encherContsGv();
 });
 
 iniciar();
