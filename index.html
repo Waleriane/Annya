@@ -2558,6 +2558,17 @@ body.sem-fin .cli-sub-abas [data-aba="financeiro"],body.sem-fin .cli-sub-abas [d
 .sem-lista.q-lista .kc .kc-rodape .pill{font-size:.66rem;padding:1px 6px}
 .sem-lista.q-lista .kc .kc-num{font-size:.68rem}
 @media (min-width:901px){.sem-lista.q-lista .kc .kc-rodape .pill{font-size:0;padding:0;width:8px;height:8px;min-width:0}.sem-lista.q-lista .kc .arte,.sem-lista.q-lista .kc .arte.vertical{width:34px;height:34px}.sem-lista.q-lista .kc{gap:7px;padding:5px}.sem-lista.q-lista .kc-mini-tit{-webkit-line-clamp:3;font-size:.74rem}}
+
+.gv-escolher{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 14px;border:1.5px dashed #F0997B;border-radius:14px;background:#FDF6F3;color:#993C1D;cursor:pointer;text-align:center}
+.gv-escolher svg{width:22px;height:22px}.gv-escolher span{font-weight:600}.gv-escolher small{color:#7A6A64;font-size:.78rem}
+.gv-drop.sobre .gv-escolher{background:#FAECE7;border-style:solid}
+.gv-lista-arq{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.gv-lista-arq li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#F6F6F4;font-size:.85rem}
+.gv-lista-arq li svg{width:16px;height:16px;flex:none;opacity:.7}
+.gv-lista-arq li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gv-lista-arq li small{color:#6B7572;flex:none}
+.gv-lista-arq li button{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:none;font-size:1.2rem;color:#8A8F8D;cursor:pointer}
+.gv-lista-arq li button:hover{background:#ECECE8;color:#A32D2D}
 </style>
 </head>
 <body>
@@ -11888,12 +11899,14 @@ function desenharGravacoes(){
 
 /* ---------- enviar ---------- */
 function opcoesMembros(sel){ return `<option value="">Ninguém ainda</option>${gv.membros.map(m => { const id = m.user_id || m.id; return `<option value="${esc(id)}" ${sel === id ? 'selected' : ''}>${esc(m.nome || m.email)}${id === meuIdGv() ? ' (você)' : ''}</option>`; }).join('')}`; }
+let gvArqs = [];
 function modalEnviarGv(){
+  gvArqs = [];
   const clientes = (state.base?.clientes || []).filter(c => c.status !== 'finalizado').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   abrirModal(`<form class="modal gv-modal" id="form-gv" role="dialog" aria-modal="true" aria-labelledby="mt">
     <h2 id="mt">Enviar gravação</h2><p class="sub">Escolha os arquivos e diga que vídeo eles vão virar.</p>
     <div class="campos">
-      <div class="campo largo"><label for="gv-arq">1. Arquivos (pode escolher vários)</label><input id="gv-arq" name="arquivos" type="file" accept="video/*,image/*" multiple required><small class="gv-qtd" id="gv-qtd"></small></div>
+      <div class="campo largo gv-drop"><label>1. Arquivos (pode escolher vários)</label><label class="gv-escolher" for="gv-arq">${icone('arquivo')}<span>Escolher vídeos ou fotos</span><small>ou arraste aqui · pode escolher de novo para somar mais</small></label><input id="gv-arq" type="file" accept="video/*,image/*" multiple hidden><ul class="gv-lista-arq" id="gv-lista-arq"></ul><small class="gv-qtd" id="gv-qtd"></small></div>
       <div class="campo"><label for="gv-cli">2. É para quem?</label><select id="gv-cli" name="cliente_id"><option value="">Agência (nosso)</option>${clientes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join('')}</select></div>
       <div class="campo"><label for="gv-dia">Dia da gravação</label><input id="gv-dia" name="data_gravacao" type="date" value="${dia(0)}"></div>
       <div class="campo largo"><label for="gv-tit">3. Que vídeo vai virar?</label><input id="gv-tit" name="titulo" required maxlength="100" placeholder="Ex.: Reels tobogã novo"></div>
@@ -11904,12 +11917,26 @@ function modalEnviarGv(){
     <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">${icone('drive')}Enviar</button></div>
   </form>`);
 }
+function desenharArqsGv(){
+  const fs = gvArqs, tot = fs.reduce((s, f) => s + f.size, 0), mb = b => b >= 1073741824 ? (b / 1073741824).toFixed(1).replace('.', ',') + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB';
+  const ul = document.getElementById('gv-lista-arq'); if (!ul) return;
+  ul.innerHTML = fs.map((f, i) => `<li>${icone(f.type.startsWith('image/') ? 'arquivo' : 'camera')}<span>${esc(f.name)}</span><small>${mb(f.size)}</small><button type="button" data-gv-tirar="${i}" aria-label="Tirar ${esc(f.name)}">×</button></li>`).join('');
+  document.getElementById('gv-qtd').textContent = fs.length ? `${fs.length} ${fs.length === 1 ? 'arquivo' : 'arquivos'} · ${mb(tot)}` : '';
+  const esc2 = document.querySelector('.gv-escolher span'); if (esc2) esc2.textContent = fs.length ? 'Adicionar mais arquivos' : 'Escolher vídeos ou fotos';
+  const m = document.querySelector('.gv-modo'); if (m) m.hidden = fs.length < 2;
+}
+function somarArqsGv(lista){
+  [...lista].forEach(f => { if (!/^(video|image)\//.test(f.type) && !/\.(mp4|mov|m4v|avi|mkv|webm|jpe?g|png|heic|webp)$/i.test(f.name)) return; if (!gvArqs.some(x => x.name === f.name && x.size === f.size)) gvArqs.push(f); });
+  desenharArqsGv();
+}
 document.addEventListener('change', e => {
   if (e.target.id !== 'gv-arq') return;
-  const fs = [...e.target.files], tot = fs.reduce((s, f) => s + f.size, 0);
-  document.getElementById('gv-qtd').textContent = fs.length ? `${fs.length} ${fs.length === 1 ? 'arquivo' : 'arquivos'} · ${Math.max(1, Math.round(tot / 1048576))} MB` : '';
-  const m = document.querySelector('.gv-modo'); if (m) m.hidden = fs.length < 2;
+  somarArqsGv(e.target.files); e.target.value = '';
 });
+document.addEventListener('click', e => { const b = e.target.closest('[data-gv-tirar]'); if (!b) return; e.preventDefault(); gvArqs.splice(+b.dataset.gvTirar, 1); desenharArqsGv(); });
+['dragover', 'dragenter'].forEach(ev => document.addEventListener(ev, e => { const z = e.target.closest?.('.gv-drop'); if (!z) return; e.preventDefault(); z.classList.add('sobre'); }));
+document.addEventListener('dragleave', e => { const z = e.target.closest?.('.gv-drop'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('sobre'); });
+document.addEventListener('drop', e => { const z = e.target.closest?.('.gv-drop'); if (!z) return; e.preventDefault(); z.classList.remove('sobre'); somarArqsGv(e.dataTransfer.files); });
 const pastasGv = {};
 async function pastaDrivePor(t, nome, pai){
   const ch = pai + '/' + nome; if (pastasGv[ch]) return pastasGv[ch];
@@ -11972,7 +11999,7 @@ document.addEventListener('submit', async e => {
   if (e.target.id !== 'form-gv') return;
   e.preventDefault(); e.stopImmediatePropagation();
   const f = e.target, d = Object.fromEntries(new FormData(f)), b = f.querySelector('[type=submit]');
-  const files = [...f.querySelector('#gv-arq').files]; if (!files.length){ avisar('Escolha os arquivos.'); return; }
+  const files = gvArqs.slice(); if (!files.length){ avisar('Escolha os arquivos.'); return; }
   const cliente = clientePorId(d.cliente_id), ed = gv.membros.find(m => (m.user_id || m.id) === d.editor_id);
   const base = { cliente_id:d.cliente_id || null, data_gravacao:d.data_gravacao || dia(0), recado:(d.recado || '').trim() || null, status:'para_editar',
     gravado_por:meuIdGv(), gravado_por_nome:meuNomeGv(), editor_id:d.editor_id || null, editor_nome:ed ? nomeMembro(ed) : null };
