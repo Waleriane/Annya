@@ -2445,6 +2445,19 @@ body[data-area] .abas button.ativo{color:var(--a-cor)}
 .card.at[data-ir*="cliente"]{--at-cor:#378ADD}.card.at[data-ir*="conteudo"]{--at-cor:#D4537E}.card.at[data-ir*="financeiro"]{--at-cor:#EF9F27}.card.at[data-ir*="aprova"]{--at-cor:#639922}
 .card.at[data-ir*="gravac"]{--at-cor:#D85A30}.card.at[data-ir*="projeto"]{--at-cor:#7F77DD}
 .card.at[data-ir*="agenda"]{--at-cor:#1D9E75}.card.at[data-ir*="entrega"]{--at-cor:#378ADD}.card.at[data-ir*="tarefa"]{--at-cor:#888780}
+
+/* quem não vê o financeiro */
+body.sem-fin [data-rota="financeiro"],body.sem-fin .in-receita,body.sem-fin .din,body.sem-fin .av-pg,
+body.sem-fin [data-av="recebi"],body.sem-fin [data-av="cobrar"],body.sem-fin [data-av="valor"],body.sem-fin [data-f="receber"],
+body.sem-fin [data-aba="financeiro"],body.sem-fin [data-aba="contrato"],body.sem-fin .tag-av{display:none!important}
+body.sem-fin .in-hero{grid-template-columns:1fr}
+body.sem-fin .av-ind{grid-template-columns:1fr}
+body.sem-fin #form-avulso .campo:has(#av-valor),body.sem-fin #form-avulso .campo:has(#av-sinal),body.sem-fin #form-avulso .campo:has(#av-venc),
+body.sem-fin #form-cliente .campo:has(#c-valor){display:none!important}
+.acesso-linha{flex-basis:100%;display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0 50px;font-size:13px;color:#5E6B68}
+.acesso-linha label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.acesso-linha input{width:16px;height:16px;accent-color:#0F766E}
+.membro{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -10559,8 +10572,8 @@ function corpoAvulsos(){
   const recMes = av.pags.filter(p => p.status === 'recebido' && (p.recebido_em || p.vencimento || '').slice(0, 7) === hojeM).reduce((s, p) => s + Number(p.valor || 0), 0);
   const ind = `<div class="av-ind">
     <button class="card av-num" data-av="filtro" data-f="abertos"><span>Em andamento</span><b>${abertos.length}</b></button>
-    <button class="card av-num ${aReceber ? 'ambar' : ''}" data-av="filtro" data-f="receber"><span>A receber</span><b>${moeda(aReceber)}</b></button>
-    <div class="card av-num verde"><span>Recebido este mês</span><b>${moeda(recMes)}</b></div>
+    <button class="card av-num din ${aReceber ? 'ambar' : ''}" data-av="filtro" data-f="receber"><span>A receber</span><b>${moeda(aReceber)}</b></button>
+    <div class="card av-num verde din"><span>Recebido este mês</span><b>${moeda(recMes)}</b></div>
   </div>`;
   const abas = `<div class="abas" data-indicador role="tablist"><span class="abas-ind"></span>
     <button class="${av.aba === 'pedidos' ? 'ativo' : ''}" data-av="aba" data-a="pedidos">Pedidos</button>
@@ -10599,7 +10612,7 @@ function htmlPessoasAv(){
   return `<div class="av-lista">${ps.map(({ c, ks, gasto, meses }) => `<div class="card av-pes">
       <span class="avatar p" style="--cor:${esc(c.cor || '#0F766E')}">${avCli(c)}</span>
       <div class="av-info"><b>${esc(c.nome)}</b><small>${esc(c.telefone || 'Sem WhatsApp')}${c.empresa ? ' · ' + esc(c.empresa) : ''}</small>
-        <div class="av-meta"><span>${ks.length} ${ks.length === 1 ? 'pedido' : 'pedidos'}</span><span>Já pagou ${moeda(gasto)}</span>${meses.length ? `<span>Pediu em: ${meses.join(', ')}</span>` : ''}</div></div>
+        <div class="av-meta"><span>${ks.length} ${ks.length === 1 ? 'pedido' : 'pedidos'}</span><span class="din">Já pagou ${moeda(gasto)}</span>${meses.length ? `<span>Pediu em: ${meses.join(', ')}</span>` : ''}</div></div>
       <div class="av-acoes">
         <button class="btn btn-verde btn-p" data-av="novo" data-cli="${esc(c.id)}">${icone('mais')}Novo pedido</button>
         ${c.telefone ? `<button class="btn btn-claro btn-p" data-av="zap" data-cli="${esc(c.id)}">${icone('mensagem')}WhatsApp</button>` : ''}
@@ -12040,6 +12053,49 @@ function marcarArea(){
   document.body.dataset.area = p === 'cliente' ? 'clientes' : p;
 }
 window.addEventListener('hashchange', marcarArea); marcarArea();
+
+/* =====================================================================
+   ACESSOS: quem vê o financeiro (a dona escolhe em Configurações → Equipe)
+   ===================================================================== */
+const podeFinanceiro = () => { const m = state.membro; if (!m) return true; return m.papel === 'dono' || m.ver_financeiro === true; };
+const podeMudarAcessos = () => { const m = state.membro; return !!m && (m.papel === 'dono' || m.gerente === true); };
+function aplicarAcesso(){
+  const sem = !!state.membro && !podeFinanceiro();
+  document.body.classList.toggle('sem-fin', sem);
+  if (sem){
+    const h = location.hash;
+    if (/^#\/financeiro/.test(h)) location.replace('#/inicio');
+    else if (/^#\/cliente\/[^/]+\/(financeiro|contrato)/.test(h)) location.replace(h.replace(/\/(financeiro|contrato).*$/, '/visao'));
+  }
+}
+window.addEventListener('hashchange', aplicarAcesso);
+setInterval(aplicarAcesso, 1500);
+// avulso feito por quem não vê o financeiro: não grava valores
+const _pagamentosPedidoAcesso = pagamentosPedido;
+pagamentosPedido = async function(...a){ if (!podeFinanceiro()) return []; return _pagamentosPedidoAcesso(...a); };
+// Configurações → Equipe: caixinhas de acesso
+const _renderConfigAcesso = renderConfig;
+renderConfig = function(){
+  _renderConfigAcesso();
+  if (!podeMudarAcessos()) return;
+  const equipe = [...document.querySelectorAll('#cfg > section')].find(s => /^Equipe/.test(s.querySelector('h2')?.textContent || ''));
+  if (!equipe || equipe.querySelector('.acesso-linha')) return;
+  const sub = equipe.querySelector('.sub'); if (sub) sub.insertAdjacentHTML('afterend', '<p class="sub" style="margin-top:4px">Escolha quem pode ver valores (financeiro, receita, contratos). A dona sempre vê.</p>');
+  equipe.querySelectorAll('.membros > .membro').forEach((el, i) => {
+    const m = cfg.membros[i]; if (!m || m.papel !== 'equipe' || !m.user_id || m.user_id === state.user?.id) return;
+    el.insertAdjacentHTML('beforeend', `<div class="acesso-linha"><label><input type="checkbox" data-acesso="financeiro" data-id="${esc(m.user_id)}" ${m.ver_financeiro ? 'checked' : ''}>Vê o financeiro</label><label><input type="checkbox" data-acesso="gerente" data-id="${esc(m.user_id)}" ${m.gerente ? 'checked' : ''}>Pode mudar os acessos</label></div>`);
+  });
+};
+document.addEventListener('change', async e => {
+  const c = e.target.closest?.('[data-acesso]'); if (!c) return;
+  const m = cfg.membros.find(x => x.user_id === c.dataset.id); if (!m) return;
+  const fin = c.dataset.acesso === 'financeiro' ? c.checked : null, ger = c.dataset.acesso === 'gerente' ? c.checked : null;
+  try {
+    if (MODO_DEMO){ if (fin !== null) m.ver_financeiro = fin; if (ger !== null) m.gerente = ger; }
+    else { const { error } = await sb.rpc('definir_acesso', { p_user:m.user_id, p_financeiro:fin, p_gerente:ger }); if (error) throw error; if (fin !== null) m.ver_financeiro = fin; if (ger !== null) m.gerente = ger; }
+    avisar(`${(m.nome || m.email || '').split(' ')[0]} ${c.dataset.acesso === 'financeiro' ? (c.checked ? 'agora vê o financeiro.' : 'não vê mais o financeiro.') : (c.checked ? 'agora pode mudar os acessos.' : 'não muda mais os acessos.')}`);
+  } catch (err){ c.checked = !c.checked; avisar(/definir_acesso/.test(err?.message || '') ? 'Falta rodar o arquivo anya-permissoes.sql no Supabase.' : msgErro(err)); }
+});
 
 iniciar();
 </script>
