@@ -2356,6 +2356,63 @@ div.av-num{cursor:default}
 .pf-donos button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;border-radius:9px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:600;color:#5E6B68;cursor:pointer}
 .pf-donos button .i{width:14px;height:14px}
 .pf-donos button.on{background:#fff;color:#0F5F57;box-shadow:0 1px 3px rgba(16,24,22,.12)}
+
+/* gravações */
+.gv-filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.gv-filtros .chip span{opacity:.65;margin-left:2px}
+.gv-filtros .chip.ativo{background:#0F766E;color:#fff;border-color:#0F766E}
+.gv-dia{margin:0 0 20px}
+.gv-dia h3{margin:0 0 8px;font-size:13.5px;font-weight:600;color:#5E6B68}
+.gv-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.gvc{display:flex;flex-direction:column;gap:10px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid #E2EAE7}
+.gvc:hover{border-color:#9FCFC7}
+.gvc-cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.gvc-tit{display:flex;flex-direction:column;min-width:0}
+.gvc-tit b{font-size:15px}
+.gvc-tit small{font-size:12.5px;color:#6B7673}
+.gvc-takes{display:flex;gap:6px}
+.gvc-th{position:relative;width:52px;height:70px;border-radius:9px;overflow:hidden;background:#E3EEEA;flex:none}
+.gvc-th.editado{outline:2px solid #0F766E;outline-offset:1px}
+.gvc-th img,.gvc-th video,.gvc-th .drive-caixa{width:100%;height:100%;object-fit:cover;display:block}
+.gvc-th i{position:absolute;left:3px;bottom:3px;font-style:normal;font-size:9.5px;font-weight:600;color:#fff;background:rgba(0,0,0,.5);border-radius:5px;padding:1px 4px;z-index:2}
+.gvc-mais{width:52px;height:70px;border-radius:9px;background:#F1F3F2;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#5E6B68}
+.gvc-pe{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:#5E6B68}
+.gvc-pe span{display:inline-flex;align-items:center;gap:4px}
+.gvc-pe .i{width:13px;height:13px}
+.gvc-pe .sem{color:#B45309}
+.gvc-recado{font-style:italic}
+.gv-modal{max-width:600px}
+.gv-qtd{display:block;margin-top:6px;font-size:12.5px;color:#0F5F57;font-weight:600}
+.gv-ver{max-width:760px;width:100%}
+.gv-ver-cab{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.gv-ajuste{margin:10px 0;padding:10px 12px;border-radius:12px;background:#FDECEC;color:#8B1C1C;font-size:14px}
+.gv-rec{display:flex;gap:6px;align-items:center;margin:8px 0;font-size:14px;color:#3F4A47}
+.gv-rec .i{width:16px;height:16px}
+.gv-h{margin:14px 0 8px;font-size:14px}
+.gv-grande{border-radius:14px;overflow:hidden;background:#000;max-height:60vh}
+.gv-grande video,.gv-grande img{display:block;width:100%;max-height:60vh;object-fit:contain}
+.gv-takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gv-takes figure{margin:0}
+.gv-takes video,.gv-takes img,.gv-takes .drive-caixa{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000}
+.gv-takes figcaption{font-size:12px;color:#6B7673;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gv-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.gv-linha label{font-size:13px;color:#6B7673}
+.gv-linha select{padding:8px 10px;border:1px solid #D8DEDC;border-radius:10px;font:inherit;font-size:14px;background:#fff}
+.gv-linha .bx-botao{margin:0 0 0 auto;width:auto}
+.gv-subir{cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.gv-subir.carregando{opacity:.6;pointer-events:none}
+.tom-roxo{background:#EEEDFE;color:#3C3489}
+.gv-ajuste-campo{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.gv-ajuste-campo textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #D8DEDC;border-radius:12px;font:inherit;font-size:14px}
+@media (max-width:640px){.gv-lista{grid-template-columns:1fr}.gv-takes{grid-template-columns:repeat(2,1fr)}.gv-ver .modal-rodape{flex-wrap:wrap}.gv-ver .modal-rodape .btn{flex:1 1 auto}.gv-linha .bx-botao{margin:0;width:100%}}
+
+.dg-modal{max-width:520px}
+.dg-lista{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:8px}
+.dg{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#F4F7F6}
+.dg > span{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:#C9CECC;color:#fff}
+.dg.ok > span{background:#0F766E}.dg.ruim > span{background:#B42318}.dg.espera > span{background:#B45309}
+.dg b{display:block;font-size:14px}.dg small{display:block;font-size:12.5px;color:#5E6B68;margin-top:2px;line-height:1.45}
+.dg-dica{font-size:13px;color:#5E6B68;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -11611,6 +11668,338 @@ renderConfig = function(){
   const alvo = document.getElementById('cfg'); if (!alvo || alvo.querySelector('.cfg-pf')) return;
   const sec = `<section class="card cfg cfg-pf entra"><h2>${icone('portfolio')}Portfólio</h2><p class="sub">Monta sozinho com o que o cliente aprova. Cada pessoa tem o seu, e a agência também. Dá para colocar trabalhos de fora e mandar um link com vídeos que tocam.</p><a class="btn btn-verde" href="#/portfolio">${icone('portfolio')}Abrir portfólio</a></section>`;
   const primeira = alvo.querySelector('section'); primeira ? primeira.insertAdjacentHTML('afterend', sec) : alvo.insertAdjacentHTML('afterbegin', sec);
+};
+
+/* =====================================================================
+   GRAVAÇÕES — vídeos brutos → edição → aprovação da equipe → cliente
+   ===================================================================== */
+Object.assign(ICONES, { camera:'<path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.5-2h6l1.5 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>' });
+if (!MENU.some(m => m[0] === 'gravacoes')) MENU.splice(MENU.findIndex(m => m[0] === 'conteudos') + 1, 0, ['gravacoes', 'Gravações', 'camera']);
+const gv = { itens:[], membros:[], conts:{}, carregado:false, semTabela:false, filtro:'editar' };
+const ETAPAS_GV = {
+  para_editar:['Para editar','tom-ambar'], editando:['Editando','tom-azul'], revisao_equipe:['Revisão da equipe','tom-roxo'],
+  ajuste:['Pediram ajuste','tom-vermelho'], aprovado:['Aprovado pela equipe','tom-verde'], com_cliente:['Com o cliente','tom-azul'], pronto:['Pronto','tom-verde']
+};
+const FILTROS_GV = {
+  editar:['Para editar', g => ['para_editar','ajuste'].includes(g.status)],
+  editando:['Editando', g => g.status === 'editando'],
+  revisao:['Revisão da equipe', g => g.status === 'revisao_equipe'],
+  prontos:['Aprovados', g => ['aprovado','com_cliente','pronto'].includes(g.status)],
+  todos:['Todos', () => true]
+};
+const meuIdGv = () => state.user?.id || state.membro?.user_id || state.membro?.id || null;
+const meuNomeGv = () => (state.membro?.nome || state.user?.email || 'Equipe').split(' ')[0];
+const nomeMembro = m => (m?.nome || m?.email || '').split(' ')[0];
+async function carregarGravacoes(){
+  if (MODO_DEMO && typeof demo !== 'undefined' && demo && !demo.gravacoes) demo.gravacoes = [];
+  try { gv.itens = await api.list('gravacoes', { order:'criado_em', desc:true, limit:500 }); gv.semTabela = false; }
+  catch { gv.itens = []; gv.semTabela = true; }
+  gv.itens.forEach(g => { if (!Array.isArray(g.arquivos)) g.arquivos = []; });
+  try { gv.membros = (await api.list('membros', { order:'nome' })).filter(m => m.papel === 'dono' || m.papel === 'equipe'); } catch { gv.membros = []; }
+  if (!gv.membros.length && state.membro) gv.membros = [state.membro];
+  const ids = gv.itens.map(g => g.conteudo_id).filter(Boolean);
+  if (ids.length){ try { (await api.list('conteudos', { select:'id,numero,status,titulo', in:{ id:ids } })).forEach(k => gv.conts[k.id] = k); } catch {} }
+  gv.carregado = true; desenharGravacoes();
+}
+function paginaGravacoes(){
+  setTimeout(carregarGravacoes, 0);
+  return `<div class="cab-pagina">
+      <div class="entra"><h1>Gravações</h1><p class="sub">Os vídeos brutos da equipe, organizados por vídeo. Tudo vai para o Drive da agência.</p></div>
+      <div class="cab-acoes entra" style="--i:1"><button class="btn btn-verde" data-gv="enviar">${icone('mais')}Enviar gravação</button></div>
+    </div>
+    <div id="gv-corpo">${esqueleto(4, 140)}</div>`;
+}
+function thumbGv(a){
+  if (!a?.url) return '';
+  return a.tipo === 'imagem' ? `<img src="${esc(a.url)}" alt="" loading="lazy">` : `<video src="${esc(a.url)}#t=0.1" muted playsinline preload="metadata"></video>`;
+}
+function etapaVisivel(g){
+  const k = g.conteudo_id ? gv.conts[g.conteudo_id] : null;
+  if (!k) return ETAPAS_GV[g.status] || ['', ''];
+  if (['aprovado','publicado'].includes(k.status)) return ['Cliente aprovou','tom-verde'];
+  if (k.status === 'alteracao_solicitada') return ['Cliente pediu ajuste','tom-vermelho'];
+  if (k.status === 'aguardando_cliente') return ['Com o cliente','tom-azul'];
+  return ['Falta enviar ao cliente','tom-ambar'];
+}
+function cartaoGv(g){
+  const c = clientePorId(g.cliente_id), st = etapaVisivel(g), lim = g.editado ? 4 : 5;
+  return `<button class="card gvc" data-gv="abrir" data-id="${esc(g.id)}">
+    <div class="gvc-cab"><div class="gvc-tit"><b>${esc(g.titulo)}</b><small>${esc(c?.nome || 'Agência')} · gravado por ${esc(g.gravado_por_nome || 'equipe')} · ${g.arquivos.length} ${g.arquivos.length === 1 ? 'arquivo' : 'takes'}</small></div><span class="pill ${st[1]}">${st[0]}</span></div>
+    <div class="gvc-takes">${g.editado ? `<span class="gvc-th editado">${thumbGv(g.editado)}<i>Editado</i></span>` : ''}${g.arquivos.slice(0, lim).map((a, n) => `<span class="gvc-th">${thumbGv(a)}<i>Take ${n + 1}</i></span>`).join('')}${g.arquivos.length > lim ? `<span class="gvc-mais">+${g.arquivos.length - lim}</span>` : ''}</div>
+    <div class="gvc-pe">${g.editor_nome ? `<span>${icone('editar')}${esc(g.editor_nome)} edita</span>` : '<span class="sem">Ninguém editando ainda</span>'}${g.recado ? `<span class="gvc-recado">“${esc(g.recado)}”</span>` : ''}</div>
+  </button>`;
+}
+function desenharGravacoes(){
+  const el = document.getElementById('gv-corpo'); if (!el) return;
+  if (gv.semTabela && !MODO_DEMO){ el.innerHTML = `<div class="aviso">Falta um passo: rode o arquivo <b>anya-gravacoes.sql</b> no Supabase. Depois feche e abra o app.</div>`; return; }
+  const lista = gv.itens.filter(FILTROS_GV[gv.filtro][1]).sort((a, b) => (b.data_gravacao || '').localeCompare(a.data_gravacao || '') || (b.criado_em || '').localeCompare(a.criado_em || ''));
+  const grupos = new Map();
+  lista.forEach(g => { const c = clientePorId(g.cliente_id); const ch = `${g.data_gravacao}|${c?.nome || 'Agência'}`; if (!grupos.has(ch)) grupos.set(ch, []); grupos.get(ch).push(g); });
+  el.innerHTML = `${!driveAtivo() && !MODO_DEMO ? `<div class="aviso">O Google Drive não está conectado: vídeos acima de 50 MB não vão subir. Conecte em Configurações → Google Drive.</div>` : ''}
+    <div class="gv-filtros">${Object.entries(FILTROS_GV).map(([k, [n, f]]) => `<button class="chip ${gv.filtro === k ? 'ativo' : ''}" data-gv="filtro" data-f="${k}">${n} <span>${gv.itens.filter(f).length}</span></button>`).join('')}</div>
+    ${lista.length ? [...grupos.entries()].map(([ch, gs]) => { const [d, onde] = ch.split('|'); return `<section class="gv-dia"><h3>${esc(maiuscula(paraData(d).toLocaleDateString('pt-BR', { weekday:'short', day:'numeric', month:'short' }).replace(/\./g, '')))} · ${esc(onde)}</h3><div class="gv-lista">${gs.map(cartaoGv).join('')}</div></section>`; }).join('')
+      : `<div class="vazio entra"><p>${gv.itens.length ? 'Nada aqui com esse filtro.' : 'Nenhuma gravação ainda.<br>Gravou no cliente? Envie aqui em vez de mandar no WhatsApp.'}</p>${gv.itens.length ? '' : `<button class="btn btn-verde" data-gv="enviar">${icone('mais')}Enviar gravação</button>`}</div>`}`;
+}
+
+/* ---------- enviar ---------- */
+function opcoesMembros(sel){ return `<option value="">Ninguém ainda</option>${gv.membros.map(m => { const id = m.user_id || m.id; return `<option value="${esc(id)}" ${sel === id ? 'selected' : ''}>${esc(m.nome || m.email)}${id === meuIdGv() ? ' (você)' : ''}</option>`; }).join('')}`; }
+function modalEnviarGv(){
+  const clientes = (state.base?.clientes || []).filter(c => c.status !== 'finalizado').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  abrirModal(`<form class="modal gv-modal" id="form-gv" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Enviar gravação</h2><p class="sub">Escolha os arquivos e diga que vídeo eles vão virar.</p>
+    <div class="campos">
+      <div class="campo largo"><label for="gv-arq">1. Arquivos (pode escolher vários)</label><input id="gv-arq" name="arquivos" type="file" accept="video/*,image/*" multiple required><small class="gv-qtd" id="gv-qtd"></small></div>
+      <div class="campo"><label for="gv-cli">2. É para quem?</label><select id="gv-cli" name="cliente_id"><option value="">Agência (nosso)</option>${clientes.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join('')}</select></div>
+      <div class="campo"><label for="gv-dia">Dia da gravação</label><input id="gv-dia" name="data_gravacao" type="date" value="${dia(0)}"></div>
+      <div class="campo largo"><label for="gv-tit">3. Que vídeo vai virar?</label><input id="gv-tit" name="titulo" required maxlength="100" placeholder="Ex.: Reels tobogã novo"></div>
+      <div class="campo largo gv-modo" hidden><label>Esses arquivos são…</label><div class="aus-tipos"><label><input type="radio" name="modo" value="um" checked><span>Um vídeo só (takes)</span></label><label><input type="radio" name="modo" value="cada"><span>Cada arquivo é um vídeo</span></label></div></div>
+      <div class="campo"><label for="gv-ed">Quem vai editar?</label><select id="gv-ed" name="editor_id">${opcoesMembros('')}</select></div>
+      <div class="campo"><label for="gv-rec">Recado para quem edita</label><input id="gv-rec" name="recado" maxlength="300" placeholder="Ex.: usar o take 2 no começo"></div>
+    </div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">${icone('drive')}Enviar</button></div>
+  </form>`);
+}
+document.addEventListener('change', e => {
+  if (e.target.id !== 'gv-arq') return;
+  const fs = [...e.target.files], tot = fs.reduce((s, f) => s + f.size, 0);
+  document.getElementById('gv-qtd').textContent = fs.length ? `${fs.length} ${fs.length === 1 ? 'arquivo' : 'arquivos'} · ${Math.max(1, Math.round(tot / 1048576))} MB` : '';
+  const m = document.querySelector('.gv-modo'); if (m) m.hidden = fs.length < 2;
+});
+const pastasGv = {};
+async function pastaDrivePor(t, nome, pai){
+  const ch = pai + '/' + nome; if (pastasGv[ch]) return pastasGv[ch];
+  const n = nome.replace(/'/g, '');
+  const q = encodeURIComponent(`name='${n}' and '${pai}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`, { headers:{ Authorization:'Bearer ' + t.token } }).then(x => x.json());
+  let id = r.files?.[0]?.id;
+  if (!id){
+    const c = await fetch('https://www.googleapis.com/drive/v3/files?fields=id', { method:'POST', headers:{ Authorization:'Bearer ' + t.token, 'Content-Type':'application/json' }, body:JSON.stringify({ name:n, mimeType:'application/vnd.google-apps.folder', parents:[pai] }) }).then(x => x.json());
+    id = c.id;
+  }
+  if (!id) throw new Error('Não consegui criar a pasta no Drive.');
+  return pastasGv[ch] = id;
+}
+async function subirGv(file, cliente, data, titulo, rotulo){
+  const tipo = file.type.startsWith('image/') ? 'imagem' : 'video';
+  if (MODO_DEMO) return { nome:file.name, url:URL.createObjectURL(file), tipo, tamanho:file.size };
+  if (driveAtivo()){
+    const t = await tokenDrive();
+    const p1 = await pastaDrivePor(t, 'Gravações', t.pasta), p2 = await pastaDrivePor(t, cliente?.nome || 'Agência', p1), p3 = await pastaDrivePor(t, `${data} ${titulo}`.slice(0, 120), p2);
+    progressoDrive(rotulo, 0);
+    const ini = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id', { method:'POST',
+      headers:{ Authorization:'Bearer ' + t.token, 'Content-Type':'application/json; charset=UTF-8', 'X-Upload-Content-Type':file.type || 'video/mp4', 'X-Upload-Content-Length':String(file.size) },
+      body:JSON.stringify({ name:file.name, parents:[p3] }) });
+    const url = ini.headers.get('Location');
+    if (!ini.ok || !url){ progressoDrive(null, null); throw new Error('O Google Drive recusou o envio (' + ini.status + '). Tente conectar o Drive de novo em Configurações.'); }
+    const PARTE = 32 * 1024 * 1024; let pos = 0, id = null;
+    try {
+      while (pos < file.size){
+        const fim = Math.min(pos + PARTE, file.size); let r, tent = 0;
+        for (;;){ try { r = await putParte(url, file.slice(pos, fim), pos, file.size, n => progressoDrive(rotulo, (pos + n) / file.size * 100)); break; } catch (e){ if (++tent >= 4) throw e; await new Promise(z => setTimeout(z, 2000 * tent)); } }
+        if (r.status === 200 || r.status === 201){ id = JSON.parse(r.corpo || '{}').id; break; }
+        if (r.status !== 308) throw new Error('O Google Drive interrompeu o envio (' + r.status + ').');
+        pos = fim;
+      }
+    } catch (e){ progressoDrive(null, null); throw e; }
+    if (!id){ progressoDrive(null, null); throw new Error('O envio terminou, mas o Drive não confirmou o arquivo.'); }
+    await fetch(`https://www.googleapis.com/drive/v3/files/${id}/permissions`, { method:'POST', headers:{ Authorization:'Bearer ' + t.token, 'Content-Type':'application/json' }, body:JSON.stringify({ role:'reader', type:'anyone' }) });
+    try { window.driveLocal[id] = URL.createObjectURL(file); } catch {}
+    return { nome:file.name, url:`https://drive.google.com/file/d/${id}/view`, tipo, tamanho:file.size };
+  }
+  if (file.size > 50 * 1024 * 1024) throw new Error(`“${file.name}” passa de 50 MB. Conecte o Google Drive em Configurações.`);
+  const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = `${state.org.id}/gravacoes/${novoId()}.${ext}`;
+  const { error } = await sb.storage.from('arquivos').upload(path, file, { contentType:file.type, upsert:false });
+  if (error) throw error;
+  const m = await api.urlsMidia([path]).catch(() => ({}));
+  return { nome:file.name, path, url:m[path] || null, tipo, tamanho:file.size };
+}
+async function subirVarios(files, cliente, data, titulo, botao){
+  const out = [];
+  for (let n = 0; n < files.length; n++){
+    if (botao) botao.textContent = `Enviando ${n + 1} de ${files.length}…`;
+    out.push(await subirGv(files[n], cliente, data, titulo, `${titulo} · ${n + 1} de ${files.length}`));
+  }
+  progressoDrive(null, null);
+  return out;
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'form-gv') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), b = f.querySelector('[type=submit]');
+  const files = [...f.querySelector('#gv-arq').files]; if (!files.length){ avisar('Escolha os arquivos.'); return; }
+  const cliente = clientePorId(d.cliente_id), ed = gv.membros.find(m => (m.user_id || m.id) === d.editor_id);
+  const base = { cliente_id:d.cliente_id || null, data_gravacao:d.data_gravacao || dia(0), recado:(d.recado || '').trim() || null, status:'para_editar',
+    gravado_por:meuIdGv(), gravado_por_nome:meuNomeGv(), editor_id:d.editor_id || null, editor_nome:ed ? nomeMembro(ed) : null };
+  b.disabled = true; const rot = b.innerHTML;
+  try {
+    if (d.modo === 'cada' && files.length > 1){
+      for (let n = 0; n < files.length; n++){
+        const tit = `${d.titulo.trim()} ${n + 1}`;
+        const arq = await subirVarios([files[n]], cliente, base.data_gravacao, tit, b);
+        gv.itens.unshift(await api.insert('gravacoes', { ...base, titulo:tit, arquivos:arq }));
+      }
+    } else {
+      const arq = await subirVarios(files, cliente, base.data_gravacao, d.titulo.trim(), b);
+      gv.itens.unshift(await api.insert('gravacoes', { ...base, titulo:d.titulo.trim(), arquivos:arq }));
+    }
+    fecharModal(); gv.filtro = 'editar'; desenharGravacoes();
+    avisar(base.editor_nome && base.editor_id !== meuIdGv() ? `Enviado! ${base.editor_nome} vai receber o aviso para editar.` : 'Enviado! Já está no Drive da agência.');
+  } catch (err){ progressoDrive(null, null); avisar(/gravacoes/.test(err?.message || '') ? 'Falta rodar o arquivo anya-gravacoes.sql no Supabase.' : (err?.message || msgErro(err))); b.disabled = false; b.innerHTML = rot; }
+}, true);
+
+/* ---------- abrir um vídeo ---------- */
+function modalGv(g){
+  const c = clientePorId(g.cliente_id), k = g.conteudo_id ? gv.conts[g.conteudo_id] : null, eu = meuIdGv(), st = etapaVisivel(g);
+  let acoes = '';
+  if (['para_editar','editando','ajuste'].includes(g.status)){
+    acoes = `${g.editor_id !== eu ? `<button type="button" class="btn btn-claro" data-gv="pegar" data-id="${esc(g.id)}">${icone('editar')}Eu vou editar</button>` : ''}
+      <label class="btn btn-verde gv-subir" tabindex="0">${icone('drive')}${g.editado ? 'Enviar nova edição' : 'Enviar vídeo editado'}<input type="file" accept="video/*,image/*" data-gv-editado="${esc(g.id)}" hidden></label>`;
+  } else if (g.status === 'revisao_equipe'){
+    acoes = `<button type="button" class="btn btn-alterar" data-gv="pedir-ajuste" data-id="${esc(g.id)}">${icone('editar')}Pedir ajuste</button><button type="button" class="btn btn-verde" data-gv="aprovar" data-id="${esc(g.id)}">${icone('check')}Aprovar</button>`;
+  } else if (g.status === 'aprovado' && g.cliente_id){
+    acoes = `<button type="button" class="btn btn-verde" data-gv="cliente" data-id="${esc(g.id)}">${icone('aprovacoes')}Enviar para o cliente aprovar</button>`;
+  } else if (k){
+    acoes = `<button type="button" class="btn btn-verde" data-gv="ver-conteudo" data-id="${esc(g.id)}">${icone('conteudos')}Abrir o conteúdo #${esc(k.numero)}</button>`;
+  }
+  const lista = [...(g.editado ? [g.editado] : []), ...g.arquivos].filter(a => a.url);
+  abrirModal(`<div class="modal gv-ver" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <div class="gv-ver-cab"><div><h2 id="mt">${esc(g.titulo)}</h2><p class="sub">${esc(c?.nome || 'Agência')} · ${esc(paraData(g.data_gravacao).toLocaleDateString('pt-BR', { day:'numeric', month:'long' }))} · gravado por ${esc(g.gravado_por_nome || 'equipe')}${g.aprovado_por_nome ? ` · aprovado por ${esc(g.aprovado_por_nome)}` : ''}</p></div><span class="pill ${st[1]}">${st[0]}</span></div>
+    ${g.status === 'ajuste' && g.ajuste ? `<div class="gv-ajuste"><b>Pediram ajuste:</b> ${esc(g.ajuste)}</div>` : ''}
+    ${g.recado ? `<p class="gv-rec">${icone('mensagem')}“${esc(g.recado)}”</p>` : ''}
+    ${g.editado ? `<h3 class="gv-h">Vídeo editado</h3><div class="gv-grande">${g.editado.tipo === 'imagem' ? `<img src="${esc(g.editado.url)}" alt="">` : `<video src="${esc(g.editado.url)}" controls playsinline preload="metadata"></video>`}</div>` : ''}
+    <h3 class="gv-h">${g.arquivos.length} ${g.arquivos.length === 1 ? 'arquivo bruto' : 'takes brutos'}</h3>
+    <div class="gv-takes">${g.arquivos.map((a, n) => `<figure>${a.tipo === 'imagem' ? `<img src="${esc(a.url)}" alt="">` : `<video src="${esc(a.url)}" controls playsinline preload="metadata"></video>`}<figcaption>Take ${n + 1} · ${esc(a.nome || '')}</figcaption></figure>`).join('')}</div>
+    <div class="gv-linha"><label for="gv-quem">Quem edita</label><select id="gv-quem" data-gv-editor="${esc(g.id)}">${opcoesMembros(g.editor_id || '')}</select>${typeof botaoBaixarHTML === 'function' && lista.length ? botaoBaixarHTML(lista.map(a => ({ url:a.url, tipo:a.tipo })), g.titulo, lista.length > 1 ? `Baixar os ${lista.length}` : 'Baixar') : ''}</div>
+    <div class="gv-ajuste-campo" id="gv-ajuste-campo" hidden><label for="gv-aj">O que precisa ajustar?</label><textarea id="gv-aj" rows="3" placeholder="Ex.: cortar o começo, trocar a música"></textarea><div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn btn-fantasma" data-gv="cancelar-ajuste" data-id="${esc(g.id)}">Cancelar</button><button type="button" class="btn btn-alterar" data-gv="confirmar-ajuste" data-id="${esc(g.id)}">Enviar pedido de ajuste</button></div></div>
+    <div class="modal-rodape"><button type="button" class="btn btn-fantasma btn-perigo" data-gv="excluir" data-id="${esc(g.id)}" style="margin-right:auto">${icone('lixo')}Excluir</button><button type="button" class="btn btn-fantasma" data-acao="fechar-modal">Fechar</button>${acoes}</div>
+  </div>`);
+}
+async function salvarGv(g, mud){
+  const s = await api.update('gravacoes', g.id, mud); Object.assign(g, s || mud);
+  if (!Array.isArray(g.arquivos)) g.arquivos = [];
+  desenharGravacoes(); return g;
+}
+document.addEventListener('change', async e => {
+  const sel = e.target.closest?.('[data-gv-editor]');
+  if (sel){
+    const g = gv.itens.find(x => x.id === sel.dataset.gvEditor); if (!g) return;
+    const m = gv.membros.find(x => (x.user_id || x.id) === sel.value);
+    try { await salvarGv(g, { editor_id:sel.value || null, editor_nome:m ? nomeMembro(m) : null }); avisar(m && sel.value !== meuIdGv() ? `${nomeMembro(m)} vai receber o aviso.` : 'Pronto.'); } catch (err){ avisar(msgErro(err)); }
+    return;
+  }
+  const inp = e.target.closest?.('[data-gv-editado]'); if (!inp) return;
+  const g = gv.itens.find(x => x.id === inp.dataset.gvEditado); const file = inp.files[0]; if (!g || !file) return;
+  const lb = inp.closest('label'); lb.classList.add('carregando');
+  try {
+    const arq = await subirGv(file, clientePorId(g.cliente_id), g.data_gravacao, g.titulo, `${g.titulo} · editado`);
+    progressoDrive(null, null);
+    await salvarGv(g, { editado:arq, status:'revisao_equipe', ajuste:null, editor_id:g.editor_id || meuIdGv(), editor_nome:g.editor_nome || meuNomeGv() });
+    fecharModal(); avisar('Vídeo editado enviado. A equipe recebeu o aviso para revisar.');
+  } catch (err){ progressoDrive(null, null); lb.classList.remove('carregando'); avisar(err?.message || msgErro(err)); }
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest?.('[data-gv]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const ac = b.dataset.gv, g = gv.itens.find(x => x.id === b.dataset.id);
+  try {
+    if (ac === 'enviar'){ if (gv.semTabela && !MODO_DEMO){ avisar('Antes, rode o arquivo anya-gravacoes.sql no Supabase.'); return; } if (!gv.carregado) await carregarGravacoes(); modalEnviarGv(); return; }
+    if (ac === 'filtro'){ gv.filtro = b.dataset.f; desenharGravacoes(); return; }
+    if (!g) return;
+    if (ac === 'abrir'){ modalGv(g); return; }
+    if (ac === 'pegar'){ await salvarGv(g, { editor_id:meuIdGv(), editor_nome:meuNomeGv(), status:g.status === 'para_editar' ? 'editando' : g.status }); modalGv(g); avisar('É seu! Quando terminar, envie o vídeo editado aqui.'); return; }
+    if (ac === 'aprovar'){ await salvarGv(g, { status:g.cliente_id ? 'aprovado' : 'pronto', aprovado_por:meuIdGv(), aprovado_por_nome:meuNomeGv(), aprovado_em:new Date().toISOString(), ajuste:null }); modalGv(g); avisar(g.cliente_id ? 'Aprovado pela equipe. Agora envie para o cliente aprovar.' : 'Aprovado! O vídeo da agência está pronto.'); return; }
+    if (ac === 'pedir-ajuste'){ const c = document.getElementById('gv-ajuste-campo'); c.hidden = false; c.querySelector('textarea').focus(); return; }
+    if (ac === 'cancelar-ajuste'){ document.getElementById('gv-ajuste-campo').hidden = true; return; }
+    if (ac === 'confirmar-ajuste'){
+      const msg = document.getElementById('gv-aj').value.trim(); if (!msg){ avisar('Escreva o que precisa ajustar.'); return; }
+      await salvarGv(g, { status:'ajuste', ajuste:msg.slice(0, 500) }); fecharModal(); avisar(g.editor_nome ? `${g.editor_nome} recebeu o pedido de ajuste.` : 'Ajuste pedido.'); return;
+    }
+    if (ac === 'cliente'){
+      b.disabled = true;
+      const k = await api.insert('conteudos', { cliente_id:g.cliente_id, titulo:g.titulo, formato:'Reels', status:'revisao_interna',
+        midia_url:g.editado?.path ? null : (g.editado?.url || null), midia_path:g.editado?.path || null, midia_tipo:g.editado?.tipo || 'video',
+        aprovado_equipe_por:g.aprovado_por || null, aprovado_equipe_nome:g.aprovado_por_nome || null, aprovado_equipe_em:g.aprovado_em || new Date().toISOString() });
+      await salvarGv(g, { conteudo_id:k.id, status:'com_cliente' }); gv.conts[k.id] = k;
+      fecharModal(); atualizarBase?.();
+      if (window.resolverMidias) await resolverMidias([k]).catch(() => {});
+      abrirGaveta(k);
+      avisar('Conteúdo criado com o vídeo. Escreva a legenda, escolha o dia e toque em “Enviar ao cliente”.');
+      return;
+    }
+    if (ac === 'ver-conteudo'){
+      const [k] = await api.list('conteudos', { eq:{ id:g.conteudo_id } }); if (!k){ avisar('O conteúdo foi apagado.'); return; }
+      if (window.resolverMidias) await resolverMidias([k]).catch(() => {});
+      fecharModal(); abrirGaveta(k); return;
+    }
+    if (ac === 'excluir'){
+      if (!confirm('Excluir esta gravação da ANYA? (Os arquivos continuam no Drive.)')) return;
+      await api.remove('gravacoes', g.id); gv.itens = gv.itens.filter(x => x.id !== g.id); fecharModal(); desenharGravacoes(); avisar('Excluído da ANYA.'); return;
+    }
+  } catch (err){ avisar(msgErro(err)); b.disabled = false; }
+}, true);
+window.PAGINAS_EXTRA = Object.assign(window.PAGINAS_EXTRA || {}, { gravacoes:paginaGravacoes });
+
+/* =====================================================================
+   NOTIFICAÇÕES: "Consertar e testar" (refaz o cadastro do aparelho e mostra o que falta)
+   ===================================================================== */
+function linhaDiag(ok, titulo, txt){ return `<li class="dg ${ok === true ? 'ok' : ok === false ? 'ruim' : 'espera'}"><span>${ok === true ? '✓' : ok === false ? '!' : '…'}</span><div><b>${esc(titulo)}</b>${txt ? `<small>${txt}</small>` : ''}</div></li>`; }
+async function consertarPush(){
+  const passos = [];
+  const mostrar = (fim) => abrirModal(`<div class="modal dg-modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Notificações neste aparelho</h2><p class="sub">${ehIOS() ? 'iPhone / iPad' : /android/i.test(navigator.userAgent) ? 'Android' : 'Computador'} · ${appInstalado() ? 'app instalado' : 'navegador'}</p><ul class="dg-lista">${passos.join('')}</ul>${fim || ''}<div class="modal-rodape"><button type="button" class="btn btn-verde" data-acao="fechar-modal">Fechar</button></div></div>`);
+  if (MODO_DEMO){ passos.push(linhaDiag(false, 'Modo demonstração', 'As notificações funcionam no site publicado.')); mostrar(); return; }
+  // 1) aparelho aceita?
+  if (ehIOS() && !appInstalado()){
+    passos.push(linhaDiag(false, 'No iPhone, precisa instalar o app', 'Abra no Safari → botão Compartilhar → “Adicionar à Tela de Início”. Depois abra a ANYA pelo ícone e toque aqui de novo.'));
+    mostrar(); return;
+  }
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)){
+    passos.push(linhaDiag(false, 'Este navegador não aceita notificações', 'No Android use o Chrome. No iPhone, instale o app pelo Safari.')); mostrar(); return;
+  }
+  // 2) permissão
+  let perm = Notification.permission;
+  if (perm === 'default') perm = await Notification.requestPermission();
+  if (perm !== 'granted'){
+    passos.push(linhaDiag(false, 'Permissão bloqueada', ehIOS() ? 'Ajustes do iPhone → Notificações → ANYA → ligar “Permitir Notificações”.' : 'Toque no cadeado ao lado do endereço (ou Configurações do Chrome → Configurações do site → Notificações) e permita para este site. No Android, confira também Configurações → Apps → Chrome → Notificações.'));
+    mostrar(); return;
+  }
+  passos.push(linhaDiag(true, 'Permissão liberada'));
+  mostrar();
+  // 3) refaz o cadastro do aparelho do zero
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const velho = await reg.pushManager.getSubscription();
+    if (velho){ try { await sb.rpc('remover_inscricao_push', { p_endpoint:velho.endpoint }); } catch {} try { await velho.unsubscribe(); } catch {} }
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64ParaBytes(VAPID_PUBLICA) });
+    const j = sub.toJSON();
+    const { error } = await sb.rpc('salvar_inscricao_push', { p_endpoint:j.endpoint, p_p256dh:j.keys.p256dh, p_auth:j.keys.auth, p_app:APP_TIPO });
+    if (error) throw error;
+    pushSincronizado = true;
+    passos.push(linhaDiag(true, 'Aparelho cadastrado de novo', esc(new URL(j.endpoint).host)));
+  } catch (e){
+    passos.push(linhaDiag(false, 'Não consegui cadastrar o aparelho', esc(e?.message || '') + '<br>Feche o app por completo, abra de novo e tente outra vez.'));
+    mostrar(); return;
+  }
+  mostrar();
+  // 4) aviso direto do aparelho (sem servidor): mostra se o celular está exibindo
+  try { const reg = await navigator.serviceWorker.ready; await reg.showNotification('Teste do aparelho ✓', { body:'Se apareceu, o celular está mostrando os avisos da ANYA.', icon:'anya-v2-192.png', badge:'selo-notificacao.png', tag:'teste-local' }); passos.push(linhaDiag(true, 'O aparelho mostrou um aviso', 'Se você não viu nada, o aviso foi silenciado no celular (Não Perturbe, modo Foco ou economia de bateria).')); }
+  catch (e){ passos.push(linhaDiag(false, 'O aparelho não deixou mostrar o aviso', esc(e?.message || ''))); }
+  mostrar();
+  // 5) aviso pelo servidor
+  try {
+    const { error } = await sb.rpc('testar_aviso');
+    if (error) throw error;
+    passos.push(linhaDiag(null, 'Aviso enviado pelo servidor', 'Deve chegar em até 30 segundos com o título “Teste de notificação”. Pode até bloquear a tela para ver se chega.'));
+  } catch (e){ passos.push(linhaDiag(false, 'O servidor não enviou', /testar_aviso/.test(e?.message || '') ? 'Falta rodar o SQL anya-teste-aviso.sql no Supabase.' : esc(e?.message || ''))); }
+  mostrar(`<p class="dg-dica">Se o “Teste do aparelho” chegou mas o “Teste de notificação” não chegou, o problema está no envio pelo servidor: me mande um print do resultado do SQL <b>anya-teste-aviso.sql</b>.</p>`);
+  atualizarBotoesApp();
+}
+document.addEventListener('click', e => { const b = e.target.closest?.('[data-acao="consertar-push"]'); if (!b) return; e.preventDefault(); consertarPush(); });
+const _renderConfigPush = renderConfig;
+renderConfig = function(){
+  _renderConfigPush();
+  const bt = document.querySelector('[data-app-teste]');
+  if (bt && !document.querySelector('[data-acao="consertar-push"]')) bt.insertAdjacentHTML('afterend', `<button class="btn btn-verde" data-acao="consertar-push">${icone('sino')}Consertar e testar notificações</button>`);
 };
 
 iniciar();

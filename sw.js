@@ -1,5 +1,5 @@
 /* ANYA — motor do app (funciona offline e recebe notificações) */
-const VERSAO = 'anya-v43';
+const VERSAO = 'anya-v44';
 const BASICO = ['./', './index.html', './anya-portal.html', './anya-v2-192.png', './portal-192.png', './selo-notificacao.png'];
 
 self.addEventListener('install', e => {
@@ -33,7 +33,8 @@ self.addEventListener('push', e => {
     // se a pessoa está com o sistema aberto e olhando para ele, mostra o cartão dentro da tela
     const olhando = lista.filter(c => c.focused || c.visibilityState === 'visible');
     const teste = String(d.titulo || '').startsWith('Teste de notificação');
-    if (!teste && olhando.some(c => c.focused)){ olhando.forEach(c => c.postMessage({ tipo:'aviso-recebido' })); return; }
+    // sempre mostra o aviso (o iPhone corta as notificações de quem recebe aviso sem mostrar)
+    olhando.forEach(c => c.postMessage({ tipo:'aviso-recebido' }));
     return self.registration.showNotification(d.titulo || 'ANYA', {
     body:d.texto || '',
     icon:portal ? './portal-192.png' : './anya-v2-192.png',
