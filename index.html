@@ -2413,6 +2413,38 @@ div.av-num{cursor:default}
 .dg.ok > span{background:#0F766E}.dg.ruim > span{background:#B42318}.dg.espera > span{background:#B45309}
 .dg b{display:block;font-size:14px}.dg small{display:block;font-size:12.5px;color:#5E6B68;margin-top:2px;line-height:1.45}
 .dg-dica{font-size:13px;color:#5E6B68;margin:6px 0 0}
+
+/* cores por área */
+[data-rota="inicio"],body[data-area="inicio"]{--a-bg:#E3F2EE;--a-cor:#0F766E}
+[data-rota="clientes"],body[data-area="clientes"]{--a-bg:#E6F1FB;--a-cor:#185FA5}
+[data-rota="projetos"],body[data-area="projetos"]{--a-bg:#EEEDFE;--a-cor:#534AB7}
+[data-rota="conteudos"],body[data-area="conteudos"]{--a-bg:#FBEAF0;--a-cor:#993556}
+[data-rota="gravacoes"],body[data-area="gravacoes"]{--a-bg:#FAECE7;--a-cor:#993C1D}
+[data-rota="agenda"],body[data-area="agenda"]{--a-bg:#E1F5EE;--a-cor:#0F6E56}
+[data-rota="entregas"],body[data-area="entregas"]{--a-bg:#E8EEFB;--a-cor:#2D4F9E}
+[data-rota="aprovacoes"],body[data-area="aprovacoes"]{--a-bg:#EAF3DE;--a-cor:#3B6D11}
+[data-rota="financeiro"],body[data-area="financeiro"]{--a-bg:#FAEEDA;--a-cor:#854F0B}
+[data-rota="ia"],body[data-area="ia"]{--a-bg:#F1EFE8;--a-cor:#5F5E5A}
+[data-rota="biblioteca"],body[data-area="biblioteca"]{--a-bg:#F1EFE8;--a-cor:#5F5E5A}
+[data-rota="cofre"],body[data-area="cofre"]{--a-bg:#F1EFE8;--a-cor:#5F5E5A}
+[data-rota="configuracoes"],body[data-area="configuracoes"]{--a-bg:#F1EFE8;--a-cor:#5F5E5A}
+[data-rota="portfolio"],body[data-area="portfolio"]{--a-bg:#F1EFE8;--a-cor:#5F5E5A}
+.nav a .i{box-sizing:border-box;width:28px;height:28px;padding:6px;border-radius:9px;background:var(--a-bg,#F1F3F2);color:var(--a-cor,currentColor);flex:none}
+.nav a{gap:10px;padding:0 8px}
+.nav a.ativo{color:var(--a-cor,var(--verde))}
+.nav-mobile a.ativo{color:var(--a-cor,var(--verde))}
+body[data-area] .cab-pagina h1::before{content:'';display:block;width:34px;height:5px;border-radius:3px;background:var(--a-cor);margin:0 0 12px}
+body[data-area="inicio"] .cab-pagina h1::before{display:none}
+body[data-area] .chip.ativo,body[data-area] .chip-cli.ativo{background:var(--a-cor);border-color:var(--a-cor);color:#fff}
+body[data-area] .abas-ind{background:var(--a-cor)}
+body[data-area] .abas button.ativo{color:var(--a-cor)}
+/* Início: números nas cores das áreas */
+.in-kpi.t1{background:#E6F1FB;color:#0C447C}.in-kpi.t2{background:#EEEDFE;color:#3C3489}.in-kpi.t3{background:#EAF3DE;color:#27500A}.in-kpi.t4{background:#FBEAF0;color:#72243E}
+.in-agenda{background:#F4F2FD}.in-agenda h2{color:#3C3489}
+.in-foco .card.at{box-shadow:inset 4px 0 0 var(--at-cor,#C9CECC)}
+.card.at[data-ir*="cliente"]{--at-cor:#378ADD}.card.at[data-ir*="conteudo"]{--at-cor:#D4537E}.card.at[data-ir*="financeiro"]{--at-cor:#EF9F27}.card.at[data-ir*="aprova"]{--at-cor:#639922}
+.card.at[data-ir*="gravac"]{--at-cor:#D85A30}.card.at[data-ir*="projeto"]{--at-cor:#7F77DD}
+.card.at[data-ir*="agenda"]{--at-cor:#1D9E75}.card.at[data-ir*="entrega"]{--at-cor:#378ADD}.card.at[data-ir*="tarefa"]{--at-cor:#888780}
 </style>
 </head>
 <body>
@@ -12001,6 +12033,13 @@ renderConfig = function(){
   const bt = document.querySelector('[data-app-teste]');
   if (bt && !document.querySelector('[data-acao="consertar-push"]')) bt.insertAdjacentHTML('afterend', `<button class="btn btn-verde" data-acao="consertar-push">${icone('sino')}Consertar e testar notificações</button>`);
 };
+
+/* cores por área: a página atual ganha a cor da sua área */
+function marcarArea(){
+  const p = (location.hash.replace(/^#\/?/, '').split(/[/?]/)[0]) || 'inicio';
+  document.body.dataset.area = p === 'cliente' ? 'clientes' : p;
+}
+window.addEventListener('hashchange', marcarArea); marcarArea();
 
 iniciar();
 </script>
