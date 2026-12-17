@@ -2575,6 +2575,41 @@ body.sem-fin .cli-sub-abas [data-aba="financeiro"],body.sem-fin .cli-sub-abas [d
 
 .gv-tit-campo[hidden]{display:none!important}
 .gv-cont-dica{display:block;margin-top:6px;font-size:12px;color:#6B7572}
+/* visualizador em tela cheia */
+.gv-thumb{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:12px;overflow:hidden;background:#1B1F1E;cursor:pointer}
+.gv-thumb img,.gv-thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gv-thumb .gv-play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#111;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.gv-thumb .gv-play svg{width:20px;height:20px;margin-left:2px}
+.gv-grande-thumb{background:none;max-height:none}
+.gv-grande-thumb .gv-thumb.grande{aspect-ratio:16/10;max-height:52vh}
+.gv-grande-thumb .gv-thumb.grande img,.gv-grande-thumb .gv-thumb.grande video{object-fit:contain;background:#000}
+body.visor-aberto{overflow:hidden}
+.visor{position:fixed;inset:0;z-index:300;background:#0B0D0C;display:flex;flex-direction:column;color:#fff;touch-action:pan-y}
+.visor-topo{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px 18px}
+.visor-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.visor-tit{font-weight:600;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visor-qtd{font-size:.8rem;color:#A9B0AE}
+.visor-x{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.visor-x:hover{background:rgba(255,255,255,.24)}
+.visor-palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.visor-palco video,.visor-palco img{max-width:100%;max-height:100%;object-fit:contain;background:#000;border-radius:8px}
+.visor-palco iframe{width:100%;height:100%;border:0;border-radius:8px;background:#000}
+.visor-carregando{color:#A9B0AE;font-size:.9rem}
+.visor-seta{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:34px;line-height:1;cursor:pointer;z-index:2}
+.visor-seta:hover{background:rgba(255,255,255,.28)}
+.visor-seta.esq{left:14px}.visor-seta.dir{right:14px}
+.visor-seta[hidden]{display:none}
+.visor-rodape{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px 14px calc(14px + env(safe-area-inset-bottom))}
+.visor-rodape .btn{min-height:44px}
+.visor-rodape .bx-botao{margin:0}
+.visor-rodape .btn,.visor-rodape .bx-botao{background:#fff!important;color:#171A19!important;border:0}
+.visor-rodape .btn svg{color:#171A19}
+@media (max-width:900px){
+  .visor-seta{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));margin:0;width:46px;height:46px;background:rgba(255,255,255,.14)}
+  .visor-rodape{padding-left:70px;padding-right:70px}
+  .visor-palco{padding:0}
+  .visor-palco video,.visor-palco img{border-radius:0}
+}
 </style>
 </head>
 <body>
@@ -12464,6 +12499,95 @@ document.addEventListener('change', e => {
   if (e.target.id === 'gv-cont') ligarContGv();
   else if (e.target.id === 'gv-cli') encherContsGv();
 });
+
+/* =====================================================================
+   MATERIAL BRUTO: visualizador em tela cheia (qualidade original, X, deslizar)
+   ===================================================================== */
+const visor = { lista:[], i:0, titulo:'' };
+function capaMidiaGv(a){
+  const id = driveId(a.url), local = id && window.driveLocal[id];
+  if (a.tipo === 'imagem') return `<img src="${esc(id && !local ? `https://drive.google.com/thumbnail?id=${id}&sz=w600` : (local || a.url))}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  if (id && !local) return `<img src="https://drive.google.com/thumbnail?id=${id}&sz=w600" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+  return `<video src="${esc((local || a.url) + '#t=0.1')}" muted playsinline preload="metadata"></video>`;
+}
+function abrirVisor(lista, i, titulo){
+  visor.lista = lista; visor.i = i; visor.titulo = titulo || '';
+  document.querySelector('.visor')?.remove();
+  const v = document.createElement('div'); v.className = 'visor'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true');
+  v.innerHTML = `<div class="visor-topo"><div class="visor-info"><b class="visor-tit"></b><span class="visor-qtd"></span></div><button type="button" class="visor-x" data-visor="fechar" aria-label="Fechar">×</button></div>
+    <div class="visor-palco"></div>
+    <button type="button" class="visor-seta esq" data-visor="ant" aria-label="Anterior">‹</button><button type="button" class="visor-seta dir" data-visor="prox" aria-label="Próximo">›</button>
+    <div class="visor-rodape"></div>`;
+  document.body.appendChild(v); document.body.classList.add('visor-aberto');
+  try { history.pushState({ visor:1 }, ''); } catch {}
+  let x0 = null, y0 = null;
+  v.addEventListener('touchstart', e => { if (e.target.closest('video,iframe')) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true });
+  v.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) irVisor(dx < 0 ? 1 : -1); else if (dy > 110 && Math.abs(dy) > Math.abs(dx) * 1.5) fecharVisor(); });
+  desenharVisor();
+}
+function fecharVisor(deHistorico){
+  const v = document.querySelector('.visor'); if (!v) return;
+  v.querySelectorAll('video').forEach(x => { try { x.pause(); } catch {} });
+  v.remove(); document.body.classList.remove('visor-aberto');
+  if (!deHistorico && history.state?.visor) { try { history.back(); } catch {} }
+}
+function irVisor(d){ const n = visor.lista.length; if (n < 2) return; visor.i = (visor.i + d + n) % n; desenharVisor(); }
+async function desenharVisor(){
+  const v = document.querySelector('.visor'); if (!v) return;
+  const a = visor.lista[visor.i], n = visor.lista.length, id = driveId(a.url), local = id && window.driveLocal[id];
+  v.querySelector('.visor-tit').textContent = a.rotulo || a.nome || visor.titulo;
+  v.querySelector('.visor-qtd').textContent = n > 1 ? `${visor.i + 1} de ${n}` : '';
+  v.querySelectorAll('.visor-seta').forEach(b => b.hidden = n < 2);
+  const palco = v.querySelector('.visor-palco');
+  palco.querySelectorAll('video').forEach(x => { try { x.pause(); } catch {} });
+  palco.innerHTML = '<span class="visor-carregando">Carregando…</span>';
+  const pos = visor.i;
+  let src = local || (!id ? a.url : null);
+  if (!src && id && !MODO_DEMO){ try { const t = await tokenDrive(); src = `https://www.googleapis.com/drive/v3/files/${id}?alt=media&access_token=${encodeURIComponent(t.token)}`; } catch {} }
+  if (visor.i !== pos || !document.querySelector('.visor')) return;
+  const previa = () => { palco.innerHTML = `<iframe src="https://drive.google.com/file/d/${id}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`; };
+  if (!src){ if (id) previa(); else palco.innerHTML = '<span class="visor-carregando">Arquivo indisponível.</span>'; }
+  else if (a.tipo === 'imagem'){ palco.innerHTML = `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer">`; palco.querySelector('img').onerror = () => id ? previa() : null; }
+  else {
+    palco.innerHTML = `<video src="${esc(src)}" controls autoplay playsinline preload="auto"></video>`;
+    palco.querySelector('video').onerror = () => { if (id) previa(); };
+  }
+  const rod = v.querySelector('.visor-rodape');
+  rod.innerHTML = `${typeof botaoBaixarHTML === 'function' ? botaoBaixarHTML([{ url:a.url, tipo:a.tipo }], a.nome ? a.nome.replace(/\.[^.]+$/, '') : visor.titulo, 'Baixar original') : ''}${id ? `<a class="btn btn-claro" href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener">Abrir no Drive ↗</a>` : ''}`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-visor]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  ({ fechar:() => fecharVisor(), ant:() => irVisor(-1), prox:() => irVisor(1) })[b.dataset.visor]?.();
+}, true);
+document.addEventListener('keydown', e => {
+  if (!document.querySelector('.visor')) return;
+  if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); fecharVisor(); }
+  else if (e.key === 'ArrowLeft' && !e.target.closest('input,textarea')) irVisor(-1);
+  else if (e.key === 'ArrowRight' && !e.target.closest('input,textarea')) irVisor(1);
+}, true);
+window.addEventListener('popstate', () => { if (document.querySelector('.visor')) fecharVisor(true); });
+window.addEventListener('hashchange', () => fecharVisor(true));
+
+// na janela do material: miniaturas que abrem o visualizador
+const _modalGvVisor = modalGv;
+modalGv = function(g){
+  _modalGvVisor(g);
+  const m = document.querySelector('.gv-ver'); if (!m) return;
+  const itens = [...(g.editado ? [{ ...g.editado, rotulo:'Vídeo editado' }] : []), ...g.arquivos.map((a, n) => ({ ...a, rotulo:`${g.arquivos.length > 1 ? 'Take ' + (n + 1) + ' · ' : ''}${a.nome || ''}` }))].filter(a => a.url);
+  m._visor = { itens, titulo:g.titulo };
+  const thumb = (a, i, cls) => `<button type="button" class="gv-thumb ${cls || ''}" data-gv-visor="${i}" aria-label="Abrir ${esc(a.rotulo)}">${capaMidiaGv(a)}${a.tipo === 'imagem' ? '' : '<i class="gv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></i>'}</button>`;
+  let k = 0;
+  const gr = m.querySelector('.gv-grande'); if (gr && g.editado?.url){ gr.outerHTML = `<div class="gv-grande gv-grande-thumb">${thumb(itens[0], 0, 'grande')}</div>`; k = 1; }
+  const tk = m.querySelector('.gv-takes');
+  if (tk) tk.innerHTML = g.arquivos.filter(a => a.url).map((a, n) => `<figure>${thumb(itens[k + n], k + n)}<figcaption>${g.arquivos.length > 1 ? 'Take ' + (n + 1) + ' · ' : ''}${esc(a.nome || '')}</figcaption></figure>`).join('');
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('[data-gv-visor]'); if (!b) return;
+  const m = b.closest('.gv-ver'); if (!m?._visor) return;
+  e.preventDefault(); e.stopPropagation();
+  abrirVisor(m._visor.itens, +b.dataset.gvVisor, m._visor.titulo);
+}, true);
 
 iniciar();
 </script>
