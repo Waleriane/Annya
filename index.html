@@ -2458,6 +2458,84 @@ body.sem-fin #form-cliente .campo:has(#c-valor){display:none!important}
 .acesso-linha label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .acesso-linha input{width:16px;height:16px;accent-color:#0F766E}
 .membro{flex-wrap:wrap}
+/* cliente: capa + ficha + menu em grupos */
+.cli-hero{background:#fff;border:1px solid var(--linha);border-radius:22px;overflow:hidden;margin:10px 0 26px}
+.cli-capa{position:relative;height:170px;background:color-mix(in srgb,var(--cor) 55%,#fff)}
+.cli-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cli-capa.enviando{opacity:.6}
+.cli-capa-btn{position:absolute;right:14px;top:14px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.92);font-size:.8rem;font-weight:500;color:#333;cursor:pointer}
+.cli-capa-btn .i,.cli-capa-btn svg{width:15px;height:15px}
+.cli-hero-corpo{display:flex;align-items:center;gap:16px;padding:12px 24px 0;position:relative;flex-wrap:wrap}
+.cli-hero-corpo .cli-logo{margin-top:-58px;align-self:flex-start}
+.cli-hero-corpo .cli-logo .avatar.g{width:92px;height:92px;font-size:1.6rem;border-radius:50%;box-shadow:0 0 0 4px #fff}
+.cli-hero-corpo .cli-logo .avatar.g .av-img{border-radius:50%}
+.cli-hero-corpo .nome{flex:1;min-width:200px}
+.cli-hero-corpo .nome h1{font-size:1.7rem;margin:0}
+.cli-hero-corpo .pill{margin:0}
+.cli-ficha{margin:18px 24px 0;padding:16px 18px;border-radius:16px;background:#F7F8F7;border:1px solid var(--linha)}
+.cli-ficha.vazia{display:flex;align-items:center;gap:12px;width:calc(100% - 48px);text-align:left;border:1.5px dashed #B5D4F4;background:#F5F9FD;cursor:pointer;color:#185FA5}
+.cli-ficha.vazia span{display:flex;flex-direction:column;gap:2px}.cli-ficha.vazia b{font-weight:600}.cli-ficha.vazia small{color:#5E6B68;font-size:.8rem}
+.fc-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.fc-topo h3{font-size:.95rem;margin:0}
+.fc-topo .btn-link{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:#185FA5;font-weight:500;font-size:.85rem;cursor:pointer;padding:4px}
+.fc-topo .btn-link svg{width:14px;height:14px}
+.fc-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.fc-num{background:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;border:1px solid var(--linha)}
+.fc-num small{font-size:.75rem;color:#5E6B68}.fc-num b{font-size:1rem}.fc-num span{font-size:.75rem;color:#5E6B68}
+.fc-desc{margin:12px 0 0;color:#4A5552;font-size:.9rem;line-height:1.5}
+.fc-txts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.85rem;color:#4A5552}
+.fc-txt{display:inline-flex;align-items:center;gap:5px}.fc-txt i{font-style:normal;color:#5E6B68}
+.fc-txt svg{width:14px;height:14px;opacity:.7}
+.fc-txt.imp{color:#854F0B}
+.fc-ver{display:none}
+#cli-nav{padding:14px 24px 0}
+.cli-menu{display:flex;align-items:center;gap:12px}
+.cli-grupos{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;background:#F1F2F1;padding:4px;border-radius:14px}
+.cli-grupos::-webkit-scrollbar{display:none}
+.cli-grupos button{flex:none;border:0;background:none;padding:9px 16px;border-radius:10px;font-weight:500;font-size:.9rem;color:#5E6B68;cursor:pointer;white-space:nowrap}
+.cli-grupos button.ativo{background:#fff;color:var(--a-cor,#185FA5);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cli-grupos .qtd,.cli-sub-abas .qtd{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:99px;background:#D85A30;color:#fff;font-size:.68rem;font-weight:600}
+.cli-add{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.cli-add svg{width:16px;height:16px}
+.cli-sub-abas{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0 0}
+.cli-sub-abas::-webkit-scrollbar{display:none}
+.cli-sub-abas button{flex:none;border:1px solid var(--linha);background:#fff;border-radius:99px;padding:6px 14px;font-size:.84rem;color:#5E6B68;cursor:pointer;white-space:nowrap}
+.cli-sub-abas button.ativo{background:var(--a-bg,#E6F1FB);border-color:transparent;color:var(--a-cor,#185FA5);font-weight:500}
+#cli-nav{padding-bottom:16px}
+.cli-add-menu{position:absolute;z-index:80;width:230px;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.05);padding:6px;display:flex;flex-direction:column}
+.cli-add-menu button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:10px 12px;border-radius:10px;font-size:.9rem;text-align:left;cursor:pointer;color:#222}
+.cli-add-menu button:hover{background:#F3F4F3}
+.cli-add-menu svg{width:17px;height:17px;opacity:.75}
+@media (max-width:900px){
+  .cli-hero{border-radius:18px;margin:6px -4px 20px}
+  .cli-capa{height:120px}
+  .cli-hero-corpo{flex-direction:column;align-items:center;text-align:center;padding:0 16px;gap:6px}
+  .cli-hero-corpo .cli-logo{margin-top:-40px;align-self:center}
+  .cli-hero-corpo .cli-logo .avatar.g{width:80px;height:80px}
+  .cli-hero-corpo .nome{min-width:0;padding:0}
+  .cli-hero-corpo .nome h1{font-size:1.35rem}
+  .cli-hero-corpo .pill{margin:0}
+  .cli-ficha{margin:14px 12px 0;padding:12px}
+  .cli-ficha.vazia{width:calc(100% - 24px)}
+  .fc-nums{grid-template-columns:1fr 1fr}
+  .fc-extra{display:none}.cli-ficha.aberta .fc-extra{display:block}
+  .fc-ver{display:block;margin:10px auto 0;border:0;background:none;color:#185FA5;font-weight:500;font-size:.85rem;padding:6px 10px}
+  #cli-nav{padding:12px 12px 14px}
+  .cli-grupos button{padding:9px 13px;font-size:.88rem}
+  .cli-add-wrap{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45}
+  .cli-add{width:56px;height:56px;border-radius:50%;justify-content:center;padding:0;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .cli-add span{display:none}.cli-add svg{width:22px;height:22px}
+  .cli-add-menu.cel{position:fixed;left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));width:auto;top:auto}
+  .cli-add-menu.cel button{padding:13px 14px;font-size:1rem}
+  .fc-campos .fc-par>div{grid-template-columns:1fr}
+}
+.fc-modal{max-width:560px}
+.fc-campos{display:flex;flex-direction:column;gap:12px;margin:14px 0 4px}
+.fc-sec{margin:6px 0 -2px;font-weight:600;font-size:.82rem;color:#185FA5;text-transform:none}
+.fc-par label{display:block;font-weight:500;font-size:.86rem;margin-bottom:5px}
+.fc-par>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fc-campos .campo textarea{height:auto;padding:12px 14px}
+body.sem-fin .cli-sub-abas [data-aba="financeiro"],body.sem-fin .cli-sub-abas [data-aba="contrato"]{display:none!important}
 </style>
 </head>
 <body>
@@ -12096,6 +12174,176 @@ document.addEventListener('change', async e => {
     avisar(`${(m.nome || m.email || '').split(' ')[0]} ${c.dataset.acesso === 'financeiro' ? (c.checked ? 'agora vê o financeiro.' : 'não vê mais o financeiro.') : (c.checked ? 'agora pode mudar os acessos.' : 'não muda mais os acessos.')}`);
   } catch (err){ c.checked = !c.checked; avisar(/definir_acesso/.test(err?.message || '') ? 'Falta rodar o arquivo anya-permissoes.sql no Supabase.' : msgErro(err)); }
 });
+
+/* =====================================================================
+   CLIENTE: CAPA + FICHA + MENU EM GRUPOS + BOTÃO "ADICIONAR"
+   ===================================================================== */
+const GRUPOS_CLI = [
+  ['visao', 'Visão geral', ['visao']],
+  ['conteudos', 'Conteúdos', ['conteudos', 'feed', 'aprovacoes', 'datas']],
+  ['projetos', 'Projetos', ['projetos']],
+  ['arquivos', 'Arquivos', ['arquivos', 'documentos', 'contrato', 'financeiro', 'acessos']],
+  ['estrategia', 'Estratégia', ['estrategia', 'insights', 'relatorios']]
+];
+const NOME_SUB = { conteudos:'Lista', arquivos:'Arquivos' };
+function gruposCliVisiveis(){
+  const existe = k => ABAS.some(a => a[0] === k);
+  const usados = new Set(GRUPOS_CLI.flatMap(g => g[2]));
+  const sobra = ABAS.map(a => a[0]).filter(k => !usados.has(k));   // abas novas que ainda não têm grupo
+  return GRUPOS_CLI.map(([k, l, subs], i) => [k, l, (i === GRUPOS_CLI.length - 1 ? [...subs, ...sobra] : subs).filter(existe)]).filter(g => g[2].length);
+}
+const grupoDaAba = aba => gruposCliVisiveis().find(g => g[2].includes(aba)) || gruposCliVisiveis()[0];
+const rotuloAbaCli = k => NOME_SUB[k] || (ABAS.find(a => a[0] === k) || [k, k])[1];
+
+function navCliHTML(){
+  const { aba, conteudos } = state.cli;
+  const pend = (conteudos || []).filter(x => ['aguardando_cliente','alteracao_solicitada'].includes(x.status)).length;
+  const g = grupoDaAba(aba);
+  const qtd = k => k === 'aprovacoes' && pend ? `<span class="qtd">${pend}</span>` : '';
+  const grupos = gruposCliVisiveis().map(([k, l, subs]) => {
+    const ativo = g[0] === k, alvo = ativo ? aba : subs[0];
+    const temPend = subs.includes('aprovacoes') && pend;
+    return `<button class="${ativo ? 'ativo' : ''}" data-acao="aba" data-aba="${esc(alvo)}" role="tab" aria-selected="${ativo}">${esc(l)}${temPend ? `<span class="qtd">${pend}</span>` : ''}</button>`;
+  }).join('');
+  const subs = g[2].length > 1 ? `<div class="cli-sub-abas">${g[2].map(k => `<button class="${k === aba ? 'ativo' : ''}" data-acao="aba" data-aba="${esc(k)}">${esc(rotuloAbaCli(k))}${qtd(k)}</button>`).join('')}</div>` : '';
+  return `<div class="cli-menu"><div class="cli-grupos" role="tablist" aria-label="Seções do cliente">${grupos}</div>
+    <div class="cli-add-wrap"><button class="btn btn-verde cli-add" data-acao="cli-adicionar" aria-haspopup="true">${icone('mais')}<span>Adicionar</span></button></div></div>${subs}`;
+}
+
+const FICHA_NUM = [['feed', 'Posts no feed', 'feed_dias'], ['reels', 'Reels', 'reels_dias'], ['stories', 'Stories', 'stories_obs'], ['gravacao', 'Gravação', 'gravacao_obs']];
+const FICHA_TXT = [['contato', 'Fala com', 'clientes'], ['tom', 'Tom de voz', 'mensagem'], ['cores', 'Cores', 'portal'], ['recado', 'Importante', 'insight']];
+const fichaDe = c => (c && typeof c.ficha === 'object' && c.ficha) || {};
+const capaUrl = c => c ? (c._capa_url || (c.capa_path && midiaCache[c.capa_path]) || null) : null;
+
+function fichaHTML(c){
+  const f = fichaDe(c);
+  const tem = Object.values(f).some(v => String(v || '').trim());
+  if (!tem) return `<button class="cli-ficha vazia" data-acao="editar-ficha">${icone('editar')}<span><b>Preencher a ficha do cliente</b><small>Quantos posts por semana, Reels, Stories, com quem falar, tom de voz…</small></span></button>`;
+  const nums = FICHA_NUM.filter(([k]) => f[k]).map(([k, l, d]) => `<div class="fc-num"><small>${l}</small><b>${esc(f[k])}</b>${f[d] ? `<span>${esc(f[d])}</span>` : ''}</div>`).join('');
+  const txts = FICHA_TXT.filter(([k]) => f[k]).map(([k, l, ic]) => `<span class="fc-txt ${k === 'recado' ? 'imp' : ''}">${icone(ic)}<i>${l}:</i> ${esc(f[k])}</span>`).join('');
+  const extra = (f.descricao || txts) ? `<div class="fc-mais">${f.descricao ? `<p class="fc-desc">${esc(f.descricao)}</p>` : ''}${txts ? `<div class="fc-txts">${txts}</div>` : ''}</div>` : '';
+  return `<section class="cli-ficha">
+    <div class="fc-topo"><h3>Ficha do cliente</h3><button class="btn-link" data-acao="editar-ficha">${icone('editar')}Editar</button></div>
+    ${nums ? `<div class="fc-nums">${nums}</div>` : ''}
+    ${extra ? `<div class="fc-extra">${extra}</div><button class="fc-ver" data-acao="ficha-ver">Ver ficha completa</button>` : ''}
+  </section>`;
+}
+
+paginaCliente = function(){
+  const { cliente:c } = state.cli;
+  const sub = [c.segmento || c.servico, c.cidade].filter(Boolean).join(' · ');
+  const cor = c.cor || '#185FA5', capa = capaUrl(c);
+  if (c.capa_path && !capa) setTimeout(() => carregarCapaCli(c), 0);
+  return `
+    <a class="voltar" href="#/clientes">${icone('voltar')}Clientes</a>
+    <header class="cli-hero entra" style="--cor:${esc(cor)}">
+      <div class="cli-capa ${capa ? 'com-foto' : ''}">${capa ? `<img src="${esc(capa)}" alt="">` : ''}
+        <label class="cli-capa-btn">${icone('arquivo')}<span>${capa ? 'Trocar capa' : 'Pôr capa'}</span><input type="file" id="inp-capa-cli" accept="image/*" hidden></label>
+      </div>
+      <div class="cli-hero-corpo">
+        <label class="cli-logo" title="Trocar a logo do cliente"><span class="avatar g" style="--cor:${esc(cor)}">${avCli(c)}</span><span class="cli-logo-ed">${icone('editar')}</span><input type="file" id="inp-logo-cli" accept="image/*" hidden></label>
+        <div class="nome"><h1>${esc(c.nome)}</h1><p class="cli-sub">${esc(sub || c.empresa || '')}${c.instagram_usuario ? ` · @${esc(c.instagram_usuario)}` : ''}</p></div>
+        <span class="pill pill-${c.status} grande">${c.status === 'ativo' ? 'Cliente ativo' : STATUS_CLIENTE[c.status]}</span>
+      </div>
+      ${fichaHTML(c)}
+      <nav id="cli-nav">${navCliHTML()}</nav>
+    </header>
+    <div id="aba-conteudo">${htmlAba(state.cli.aba)}</div>`;
+};
+
+const _trocarAbaFicha = trocarAba;
+trocarAba = function(aba){
+  _trocarAbaFicha(aba);
+  const n = document.getElementById('cli-nav'); if (n && state.cli) n.innerHTML = navCliHTML();
+};
+
+async function carregarCapaCli(c){
+  try { Object.assign(midiaCache, await api.urlsMidia([c.capa_path])); } catch { return; }
+  const u = capaUrl(c), el = document.querySelector('.cli-capa');
+  if (u && el && state.cli?.cliente?.id === c.id){ el.classList.add('com-foto'); el.insertAdjacentHTML('afterbegin', `<img src="${esc(u)}" alt="">`); el.querySelector('.cli-capa-btn span').textContent = 'Trocar capa'; }
+}
+
+async function trocarCapaCliente(file){
+  const c = state.cli?.cliente; if (!c || !file) return;
+  if (!file.type.startsWith('image/')){ avisar('Escolha uma foto (JPG ou PNG).'); return; }
+  const el = document.querySelector('.cli-capa'); el?.classList.add('enviando');
+  try {
+    const pronto = await reduzirImagem(file, 1800, false);
+    const local = URL.createObjectURL(pronto);
+    let patch = {};
+    if (!MODO_DEMO){
+      const path = `${state.org.id}/${c.id}/capa/${novoId()}.jpg`;
+      const { error } = await sb.storage.from('arquivos').upload(path, pronto, { contentType:pronto.type, upsert:false });
+      if (error) throw error;
+      patch = { capa_path:path }; midiaCache[path] = local;
+      await api.update('clientes', c.id, patch);
+    }
+    c._capa_url = local; Object.assign(c, patch);
+    const b = state.base?.clientes?.find(x => x.id === c.id); if (b){ Object.assign(b, patch); b._capa_url = local; }
+    if (el){ el.classList.add('com-foto'); el.querySelector('img')?.remove(); el.insertAdjacentHTML('afterbegin', `<img src="${esc(local)}" alt="">`); el.querySelector('.cli-capa-btn span').textContent = 'Trocar capa'; }
+    avisar('Capa do cliente atualizada.');
+  } catch (e){ avisar(/capa_path/.test(e?.message || '') ? 'Falta rodar o arquivo anya-ficha.sql no Supabase.' : msgErro(e)); }
+  el?.classList.remove('enviando');
+}
+document.addEventListener('change', e => { if (e.target.id === 'inp-capa-cli'){ trocarCapaCliente(e.target.files[0]); e.target.value = ''; } });
+
+function modalFichaCli(){
+  const c = state.cli?.cliente; if (!c) return;
+  const f = fichaDe(c);
+  const v = k => esc(f[k] || '');
+  const par = (k, l, ph, d, phd) => `<div class="fc-par campo"><label for="fc-${k}">${l}</label><div><input id="fc-${k}" name="${k}" value="${v(k)}" placeholder="${ph}" maxlength="40"><input name="${d}" value="${v(d)}" placeholder="${phd}" maxlength="60" aria-label="${l}: detalhe"></div></div>`;
+  abrirModal(`<form class="modal fc-modal" id="form-ficha" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Ficha de ${esc(c.nome)}</h2><p class="sub">Preencha só o que fizer sentido. Aparece no topo da página do cliente.</p>
+    <div class="fc-campos">
+      <p class="fc-sec">Quanto postar</p>
+      ${par('feed', 'Posts no feed', 'Ex.: 3x por semana', 'feed_dias', 'Dias: seg, qua, sex')}
+      ${par('reels', 'Reels', 'Ex.: 1x por semana', 'reels_dias', 'Ex.: sábado')}
+      ${par('stories', 'Stories', 'Ex.: todo dia', 'stories_obs', 'Ex.: 3 a 5 por dia')}
+      ${par('gravacao', 'Gravação', 'Ex.: 1x por mês', 'gravacao_obs', 'Ex.: no local')}
+      <p class="fc-sec">Sobre o cliente</p>
+      <div class="campo"><label for="fc-descricao">Resumo</label><textarea id="fc-descricao" name="descricao" rows="2" maxlength="300" placeholder="Ex.: Resort com parque aquático. Foco em famílias. Alta temporada em julho e dezembro.">${v('descricao')}</textarea></div>
+      <div class="campo"><label for="fc-contato">Fala com</label><input id="fc-contato" name="contato" value="${v('contato')}" maxlength="60" placeholder="Ex.: Marcos (dono)"></div>
+      <div class="campo"><label for="fc-tom">Tom de voz</label><input id="fc-tom" name="tom" value="${v('tom')}" maxlength="80" placeholder="Ex.: alegre, para família"></div>
+      <div class="campo"><label for="fc-cores">Cores</label><input id="fc-cores" name="cores" value="${v('cores')}" maxlength="80" placeholder="Ex.: azul e amarelo"></div>
+      <div class="campo"><label for="fc-recado">Importante</label><input id="fc-recado" name="recado" value="${v('recado')}" maxlength="120" placeholder="Ex.: não postar preço no feed"></div>
+    </div>
+    <div class="modal-rodape"><button type="button" class="btn btn-claro" data-acao="fechar-modal">Cancelar</button><button type="submit" class="btn btn-verde">Salvar ficha</button></div>
+  </form>`);
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'form-ficha') return;
+  e.preventDefault();
+  const c = state.cli?.cliente; if (!c) return;
+  const ficha = {}; new FormData(e.target).forEach((v, k) => { v = String(v).trim(); if (v) ficha[k] = v; });
+  const bt = e.target.querySelector('.btn-verde'); bt.disabled = true;
+  try {
+    await api.update('clientes', c.id, { ficha });
+    c.ficha = ficha; const b = state.base?.clientes?.find(x => x.id === c.id); if (b) b.ficha = ficha;
+    fecharModal();
+    const velho = document.querySelector('.cli-hero .cli-ficha'); if (velho) velho.outerHTML = fichaHTML(c);
+    avisar('Ficha salva.');
+  } catch (err){ bt.disabled = false; avisar(/ficha/.test(err?.message || '') ? 'Falta rodar o arquivo anya-ficha.sql no Supabase.' : msgErro(err)); }
+});
+
+function menuAdicionarCli(bt){
+  document.querySelector('.cli-add-menu')?.remove();
+  const c = state.cli?.cliente; if (!c) return;
+  const it = (acao, ic, l, extra = '') => `<button data-acao="${acao}" ${extra}>${icone(ic)}${l}</button>`;
+  const m = document.createElement('div'); m.className = 'cli-add-menu'; m.setAttribute('role', 'menu');
+  m.innerHTML = it('novo-conteudo', 'conteudos', 'Novo conteúdo', `data-cliente="${esc(c.id)}"`) + it('enviar-arquivo', 'arquivo', 'Enviar arquivo') + it('nova-tarefa', 'tarefa', 'Nova tarefa') + it('novo-insight', 'insight', 'Adicionar insight') + it('mensagens', 'mensagem', 'Enviar mensagem') + it('portal-cliente', 'portal', 'Portal do cliente') + it('editar-ficha', 'editar', 'Editar ficha');
+  document.body.appendChild(m);
+  const r = bt.getBoundingClientRect(), cel = innerWidth <= 900;
+  if (cel){ m.classList.add('cel'); }
+  else { m.style.top = (r.bottom + scrollY + 6) + 'px'; m.style.left = Math.max(12, r.right - 230) + 'px'; }
+  setTimeout(() => document.addEventListener('click', function fora(ev){ if (!ev.target.closest('.cli-add-menu') || ev.target.closest('button')){ setTimeout(() => m.remove(), 0); document.removeEventListener('click', fora, true); } }, true), 0);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-acao]'); if (!b) return;
+  if (b.dataset.acao === 'cli-adicionar'){ e.preventDefault(); menuAdicionarCli(b); }
+  else if (b.dataset.acao === 'editar-ficha'){ e.preventDefault(); modalFichaCli(); }
+  else if (b.dataset.acao === 'ficha-ver'){ e.preventDefault(); const s = b.closest('.cli-ficha'); s.classList.toggle('aberta'); b.textContent = s.classList.contains('aberta') ? 'Ver menos' : 'Ver ficha completa'; }
+});
+window.addEventListener('hashchange', () => document.querySelector('.cli-add-menu')?.remove());
 
 iniciar();
 </script>
