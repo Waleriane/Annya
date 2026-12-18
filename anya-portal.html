@@ -877,6 +877,17 @@ body.pvs-corpo{background:#F5F4F1 radial-gradient(ellipse at 15% 10%,rgba(255,25
   .pvp-tres.n1{justify-content:center}
   .pvp-seta{display:none}
 }
+
+.bxp-folha{position:fixed;inset:0;z-index:400;background:rgba(15,18,17,.45);display:flex;align-items:flex-end;justify-content:center;font-family:inherit}
+.bxp-caixa{background:#fff;color:#1B1F1E;width:100%;max-width:480px;max-height:85vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+@media (min-width:700px){.bxp-folha{align-items:center}.bxp-caixa{border-radius:20px}}
+.bxp-topo{display:flex;justify-content:space-between;align-items:center;font-size:1.05rem}
+.bxp-x{width:40px;height:40px;border:0;border-radius:50%;background:#F1F2F1;font-size:24px;cursor:pointer}
+.bxp-caixa p{margin:0;font-size:.85rem;color:#5E6B68;line-height:1.45}
+.bxp-todos{min-height:48px;border:0;border-radius:14px;background:#0F766E;color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+.bxp-lista{display:flex;flex-direction:column;gap:6px}
+.bxp-lista a{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#F6F6F4;color:inherit;text-decoration:none;font-weight:600}
+.bxp-lista a.feito{background:#E3F2EE;color:#0F766E}
 </style>
 </head>
 <body>
@@ -2713,7 +2724,23 @@ async function baixarMidias(lista, base, botao){
   const drive = lista.filter(x => _BX_RE.test(x.url));
   const normais = lista.filter(x => !_BX_RE.test(x.url));
   // vídeos do Google Drive: abre o download do próprio Drive
-  drive.forEach(x => window.open(`https://drive.usercontent.google.com/download?id=${x.url.match(_BX_RE)[1]}&export=download`, '_blank'));
+  // vídeos do Google Drive: download normal do aparelho (várias janelas eram bloqueadas)
+  const lkD = x => `https://drive.usercontent.google.com/download?id=${x.url.match(_BX_RE)[1]}&export=download&confirm=t`;
+  const clicarD = h => { const a = document.createElement('a'); a.href = h; a.setAttribute('download', ''); a.rel = 'noopener'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000); };
+  if (drive.length === 1) clicarD(lkD(drive[0]));
+  else if (drive.length > 1){
+    document.querySelector('.bxp-folha')?.remove();
+    const f = document.createElement('div'); f.className = 'bxp-folha';
+    f.innerHTML = `<div class="bxp-caixa"><div class="bxp-topo"><b>Baixar ${drive.length} arquivos</b><button type="button" class="bxp-x" aria-label="Fechar">×</button></div><p>Toque em <b>Baixar todos</b>. Se o aparelho perguntar, permita vários downloads. Se algum não baixar, toque nele.</p><button type="button" class="bxp-todos">Baixar todos</button><div class="bxp-lista">${drive.map((x, i) => `<a href="${lkD(x)}" download rel="noopener">${x.tipo === 'imagem' ? 'Foto' : 'Vídeo'} ${i + 1} <span>↓</span></a>`).join('')}</div></div>`;
+    document.body.appendChild(f);
+    f.addEventListener('click', e => {
+      if (e.target === f || e.target.closest('.bxp-x')) { f.remove(); return; }
+      const l = e.target.closest('.bxp-lista a'); if (l) l.classList.add('feito');
+      const t = e.target.closest('.bxp-todos'); if (!t) return;
+      const as = [...f.querySelectorAll('.bxp-lista a')];
+      as.forEach((a, i) => setTimeout(() => { clicarD(a.href); a.classList.add('feito'); t.textContent = i === as.length - 1 ? 'Pronto! Veja em Downloads' : `Baixando ${i + 1} de ${as.length}…`; }, i * 1500));
+    });
+  }
   if (!normais.length) return;
   // já preparado num toque anterior (o celular pede um segundo toque)
   if (botao && botao._bxProntos){

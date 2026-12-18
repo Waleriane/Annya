@@ -2610,6 +2610,26 @@ body.visor-aberto{overflow:hidden}
   .visor-palco{padding:0}
   .visor-palco video,.visor-palco img{border-radius:0}
 }
+.bx-folha{position:fixed;inset:0;z-index:320;background:rgba(15,18,17,.45);display:flex;align-items:flex-end;justify-content:center}
+.bx-caixa{background:#fff;width:100%;max-width:480px;max-height:85vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+@media (min-width:700px){.bx-folha{align-items:center}.bx-caixa{border-radius:20px}}
+.bx-topo{display:flex;align-items:center;justify-content:space-between}.bx-topo b{font-size:1.05rem}
+.bx-x{width:40px;height:40px;border:0;border-radius:50%;background:#F1F2F1;font-size:24px;cursor:pointer}
+.bx-dica{margin:0;font-size:.85rem;color:#5E6B68;line-height:1.45}
+.bx-todos{min-height:48px;justify-content:center;font-size:1rem}
+.bx-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bx-lista a{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#F6F6F4;color:inherit;text-decoration:none}
+.bx-lista a span{font-weight:600;flex:none}.bx-lista a small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6B7572}
+.bx-lista a i{flex:none;display:grid}.bx-lista a i svg{width:18px;height:18px}
+.bx-lista li.feito a{background:#E3F2EE}.bx-lista li.feito a i{color:#0F766E}
+@media (max-width:640px){
+  .gv-takes{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  .gv-takes figure{min-width:0}
+  .gv-takes figcaption{font-size:11px}
+  .gv-thumb .gv-play{width:34px;height:34px;margin:-17px 0 0 -17px}.gv-thumb .gv-play svg{width:15px;height:15px}
+  .gv-grande-thumb .gv-thumb.grande{aspect-ratio:4/5;max-height:46vh}
+}
+@media (min-width:641px){.gv-takes{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}}
 </style>
 </head>
 <body>
@@ -12634,6 +12654,42 @@ baixarMidias = async function(lista, base, botao){
   }
   // celular e outros navegadores: baixa um por um com o endereço direto e salva/compartilha
   return _baixarMidiasOrig(lista.map(x => _BX_RE.test(x.url) ? { ...x, url:urlApi(x), _orig:x.url } : x), base, botao);
+};
+
+/* =====================================================================
+   BAIXAR DO DRIVE NO CELULAR (e para quem não é dono): download nativo
+   ===================================================================== */
+const linkBaixarDrive = url => { const id = (url.match(_BX_RE) || [])[1]; return id ? `https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t` : url; };
+function clicarLinkBx(href){ const a = document.createElement('a'); a.href = href; a.rel = 'noopener'; a.setAttribute('download', ''); document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000); }
+function folhaBaixar(lista, base){
+  document.querySelector('.bx-folha')?.remove();
+  const f = document.createElement('div'); f.className = 'bx-folha'; f.setAttribute('role', 'dialog'); f.setAttribute('aria-modal', 'true');
+  const nome = (x, i) => esc(nomeOrigDrive(x.url) || `${base || 'arquivo'} ${i + 1}`);
+  f.innerHTML = `<div class="bx-caixa"><div class="bx-topo"><b>Baixar ${lista.length} arquivos</b><button type="button" class="bx-x" aria-label="Fechar">×</button></div>
+    <p class="bx-dica">Toque em <b>Baixar todos</b>. Se o celular perguntar, permita <b>vários downloads</b>. Se algum não baixar, toque nele na lista.</p>
+    <button type="button" class="btn btn-verde bx-todos">${icone('baixar')}<span>Baixar todos</span></button>
+    <ul class="bx-lista">${lista.map((x, i) => `<li><a href="${esc(linkBaixarDrive(x.url))}" download rel="noopener" data-bx-i="${i}"><span>${x.tipo === 'imagem' ? 'Foto' : 'Vídeo'} ${i + 1}</span><small>${nome(x, i)}</small><i>${icone('baixar')}</i></a></li>`).join('')}</ul></div>`;
+  document.body.appendChild(f);
+  const fechar = () => f.remove();
+  f.addEventListener('click', e => {
+    if (e.target === f || e.target.closest('.bx-x')) { fechar(); return; }
+    const a = e.target.closest('[data-bx-i]'); if (a) a.closest('li').classList.add('feito');
+    if (e.target.closest('.bx-todos')){
+      const b = e.target.closest('.bx-todos'); b.disabled = true;
+      const as = [...f.querySelectorAll('[data-bx-i]')];
+      as.forEach((a, i) => setTimeout(() => { clicarLinkBx(a.href); a.closest('li').classList.add('feito'); b.querySelector('span').textContent = i === as.length - 1 ? 'Pronto! Veja em Downloads' : `Baixando ${i + 1} de ${as.length}…`; if (i === as.length - 1) b.disabled = false; }, i * 1500));
+    }
+  });
+}
+const _baixarMidiasV2 = baixarMidias;
+baixarMidias = async function(lista, base, botao){
+  lista = (lista || []).filter(x => x && x.url);
+  const drive = lista.filter(x => _BX_RE.test(x.url)), outros = lista.filter(x => !_BX_RE.test(x.url));
+  const pcComPasta = window.showDirectoryPicker && !/android|iphone|ipad/i.test(navigator.userAgent);
+  if (!drive.length || (pcComPasta && !MODO_DEMO && state.org?.drive_conectado)) return _baixarMidiasV2(lista, base, botao);
+  if (outros.length) _baixarMidiasOrig(outros, base, botao);
+  if (drive.length === 1) clicarLinkBx(linkBaixarDrive(drive[0].url));
+  else folhaBaixar(drive, base);
 };
 
 iniciar();
